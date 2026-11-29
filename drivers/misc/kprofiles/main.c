@@ -394,8 +394,8 @@ static struct kobj_attribute kp_mode_attribute =
 #ifdef CONFIG_CPU_FREQ
 static const char *kp_governor_map[] = {
 	[0] = NULL,
-	[1] = NULL,
-	[2] = NULL,
+	[1] = "moonbeam",
+	[2] = "schedutil",
 	[3] = "vorpal",
 };
 
