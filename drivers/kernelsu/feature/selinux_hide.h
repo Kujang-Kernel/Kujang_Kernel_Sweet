@@ -298,15 +298,17 @@ static __always_inline void replace_after_second_colon(char *str, size_t bound)
 
 static noinline void do_useless_alloc(size_t sz)
 {
-	volatile uint32_t random = get_random_u32();
-	volatile uint8_t *s = (volatile uint8_t *)&random;
-	volatile int n = ((s[0] ?: 64) + (s[1] ?: 32) + (s[2] ?: 16) + (s[3] ?: 8)) / 2;
-	volatile char *stack = __builtin_alloca(n);
+	char random[4];
+	get_random_bytes((void *)&random, 4);
+
+	uint8_t *s = (uint8_t *)&random;
+	int n = ((s[0] ?: 64) + (s[1] ?: 32) + (s[2] ?: 16) + (s[3] ?: 8)) / 2;
+	char *stack = __builtin_alloca(n);
 
 	if (sz > 256)
 		sz = 256;
 
-	volatile char *heap __zoffstack(sz * 4 + n);
+	char *heap __zoffstack(sz * 4 + n);
 	memset_explicit(heap, s[0], sz * 4 + n);
 	memset_explicit(stack, s[1], n);
 }
