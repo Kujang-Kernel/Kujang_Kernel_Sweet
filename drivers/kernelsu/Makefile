@@ -12,11 +12,11 @@ MDIR := $(realpath $(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
 $(info -- KDIR: $(KDIR))
 $(info -- MDIR: $(MDIR))
 
-# compliant to last upstream kernel change as of eeb3bbf83
+# compliant to last upstream kernel change as of b318656a8
 # Base version = KernelSU official. Downstream versions are derived from it
 # with an offset, so bumping KSU_VERSION moves every manager together.
 # Change an individual *_OFFSET only if one fork needs a different bump.
-KSU_VERSION := 32741
+KSU_VERSION := 32747
 KSU_VERSION_TAG := v3.3.1
 KSU_VERSION_FULL := $(KSU_VERSION_TAG)-$(KSU_VERSION)
 
