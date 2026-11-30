@@ -1,0 +1,21 @@
+name: Telegram Group Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kirim test ke group
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          RESP="$(curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=4349484816" \
+            --data-urlencode "text=Test koneksi bot ke grup Ngacapruk.")"
+          echo "$RESP"
+          echo "$RESP" | grep -q '"ok":true'
