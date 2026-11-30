@@ -125,3 +125,41 @@ jobs:
           name: Kujang-Gaming_${{ matrix.build_type }}-${{ github.ref_name }}-${{ env.BUILD_TIME }}
           path: Kujang-Gaming_*.zip
           if-no-files-found: error
+
+
+      - name: 📥 Download ZIP untuk SF
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*${{ matrix.build_type }}-${{ github.ref_name }}-${{ env.BUILD_TIME }}'
+          merge-multiple: true
+          path: /tmp/sf
+
+      - name: 🚀 Upload ke SourceForge
+        continue-on-error: true
+        env:
+          SF_USER: ${{ secrets.SF_USER }}
+          SF_PASS: ${{ secrets.SF_PASS }}
+          SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
+          SF_PATH: ${{ secrets.SF_PATH }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if [ -z "$SF_USER" ] || [ -z "$SF_PATH" ]; then
+            echo "SF secrets belum diisi - skip upload"
+            exit 0
+          fi
+          if ! command -v lftp >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          fi
+          cd /tmp/sf || exit 0
+          for f in *.zip; do
+            [ -e "$f" ] || continue
+            clean="${f//-$BRANCH/}"
+            clean="${clean//_$BRANCH/}"
+            if [ -n "$SF_SSH_KEY" ]; then
+              printf '%s' "$SF_SSH_KEY" > /tmp/sf_key
+              chmod 600 /tmp/sf_key
+              lftp -e "set sftp:connect-program 'ssh -a -x -i /tmp/sf_key -o StrictHostKeyChecking=no'; open -u '$SF_USER', sftp://frs.sourceforge.net; cd '$SF_PATH'; put '$f' '$clean'; bye"
+            else
+              lftp -e "open -u '$SF_USER','$SF_PASS' sftp://frs.sourceforge.net; cd '$SF_PATH'; put '$f' '$clean'; bye"
+            fi
+          done
