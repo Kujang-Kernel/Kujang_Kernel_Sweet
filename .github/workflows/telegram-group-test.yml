@@ -10,12 +10,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Kirim test ke group
+      - name: Cek bot dan chat
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
-          RESP="$(curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=4349484816" \
-            --data-urlencode "text=Test koneksi bot ke grup Ngacapruk.")"
-          echo "$RESP"
-          echo "$RESP" | grep -q '"ok":true'
+          ME="$(curl -sS "https://api.telegram.org/bot${TOKEN}/getMe")"
+          echo "ME: $ME"
+          UP="$(curl -sS "https://api.telegram.org/bot${TOKEN}/getUpdates")"
+          echo "$UP" | jq -r '.result[]? | "CHAT \(.message.chat.id) \(.message.chat.title // "-") \(.message.chat.type)"' | sort -u | head -20
