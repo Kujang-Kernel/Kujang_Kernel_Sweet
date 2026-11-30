@@ -352,6 +352,45 @@ jobs:
             fi
           done
 
+
+      - name: 🏷️ Publish di SourceForge Release API
+        continue-on-error: true
+        env:
+          SF_RELEASE_API_KEY: ${{ secrets.SF_RELEASE_API_KEY }}
+          SF_PROJECT: ${{ secrets.SF_PROJECT }}
+          SF_PATH: ${{ secrets.SF_PATH }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if [ -z "$SF_RELEASE_API_KEY" ]; then
+            echo "SF_RELEASE_API_KEY belum diisi - skip publish"
+            exit 0
+          fi
+          PROJECT="${SF_PROJECT:-kujang-project}"
+          case "$BRANCH" in
+            Kujang_Beta) SUB="Kujang" ;;
+            Kujang-kpgov|kujang_new_kpgov|Kujang_Reborn) SUB="Kujang X" ;;
+            Kujang-gaming) SUB="Kujang Gaming" ;;
+            Kujang-thermal) SUB="Kujang Thermal" ;;
+            non-bms) SUB="Kujang Non-BMS" ;;
+            Kujang-KSU-Update) SUB="Kujang KSU Update" ;;
+            *) SUB="$BRANCH" ;;
+          esac
+          REL="${SF_PATH#/home/frs/project/$PROJECT/}"
+          REL="${REL%/}/$SUB"
+          cd /tmp/sf || exit 0
+          for f in *.zip; do
+            [ -e "$f" ] || continue
+            clean="${f//-$BRANCH/}"
+            clean="${clean//_$BRANCH/}"
+            URL="https://sourceforge.net/projects/$PROJECT/files/$REL/$clean"
+            URL="$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=":/"))' "$URL")"
+            LABEL="$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$clean")"
+            curl -sS -H "Accept: application/json" -X PUT \
+              -d "default=others&stage=0&download_label=$LABEL" \
+              -d "api_key=$SF_RELEASE_API_KEY" \
+              "$URL"
+          done
+
   final:
     name: Final
     runs-on: ubuntu-latest
