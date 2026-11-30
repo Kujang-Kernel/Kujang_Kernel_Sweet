@@ -42,6 +42,7 @@
 #endif
 #include "version.h"
 #include <linux/notifier.h>
+#include <linux/workqueue.h>
 
 #ifdef CONFIG_AUTO_KPROFILES_MSM_DRM
 #define KP_EVENT_BLANK MSM_DRM_EVENT_BLANK
@@ -374,6 +375,9 @@ static inline ssize_t kp_mode_store(struct kobject *kobj,
 		return ret;
 	}
 
+	/* Sysfs writes (tile/app) must fire the same event as kp_set_mode(). */
+	kp_trigger_mode_change_event();
+
 	return count;
 }
 
@@ -442,10 +446,18 @@ static void kp_switch_governors(unsigned int mode)
 	}
 }
 
+static void kp_governor_reapply_fn(struct work_struct *work)
+{
+	kp_switch_governors(kp_active_mode());
+}
+static DECLARE_DELAYED_WORK(kp_governor_reapply_work, kp_governor_reapply_fn);
+
 static int kp_governor_event(struct notifier_block *nb,
 			     unsigned long action, void *data)
 {
 	kp_switch_governors((unsigned long)data);
+	/* Userspace may write scaling_governor after us - re-apply shortly. */
+	schedule_delayed_work(&kp_governor_reapply_work, msecs_to_jiffies(400));
 	return NOTIFY_OK;
 }
 
@@ -543,6 +555,7 @@ module_init(kp_init);
 static int __init kp_apply_initial_governor(void)
 {
 	kp_switch_governors(kp_active_mode());
+	schedule_delayed_work(&kp_governor_reapply_work, msecs_to_jiffies(1000));
 	return 0;
 }
 late_initcall(kp_apply_initial_governor);
@@ -551,6 +564,7 @@ late_initcall(kp_apply_initial_governor);
 static void __exit kp_exit(void)
 {
 #ifdef CONFIG_CPU_FREQ
+	cancel_delayed_work_sync(&kp_governor_reapply_work);
 	kp_governor_unregister();
 #endif
 	kp_unregister_display_notifier();
