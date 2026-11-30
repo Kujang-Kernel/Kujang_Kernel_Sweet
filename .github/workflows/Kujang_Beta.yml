@@ -147,6 +147,7 @@ jobs:
             echo "SF secrets belum diisi - skip upload"
             exit 0
           fi
+          SF_PATH="${SF_PATH%/}"
           if ! command -v lftp >/dev/null; then
             sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           fi
@@ -167,9 +168,9 @@ jobs:
             if [ -n "$SF_SSH_KEY" ]; then
               printf '%s' "$SF_SSH_KEY" > /tmp/sf_key
               chmod 600 /tmp/sf_key
-              lftp -e "set sftp:connect-program 'ssh -a -x -i /tmp/sf_key -o StrictHostKeyChecking=no'; open -u '$SF_USER', sftp://frs.sourceforge.net; mkdir -p '$SF_PATH/$SUB'; cd '$SF_PATH/$SUB'; put '$f' '$clean'; bye"
+              lftp -e "set sftp:connect-program 'ssh -a -x -i /tmp/sf_key -o StrictHostKeyChecking=no'; open -u '$SF_USER', sftp://frs.sourceforge.net; mkdir -p '$SF_PATH/$SUB'; cd '$SF_PATH/$SUB'; put '$f'; bye"
             else
-              lftp -e "open -u '$SF_USER','$SF_PASS' sftp://frs.sourceforge.net; mkdir -p '$SF_PATH/$SUB'; cd '$SF_PATH/$SUB'; put '$f' '$clean'; bye"
+              lftp -e "open -u '$SF_USER','$SF_PASS' sftp://frs.sourceforge.net; mkdir -p '$SF_PATH/$SUB'; cd '$SF_PATH/$SUB'; put '$f'; bye"
             fi
           done
 
