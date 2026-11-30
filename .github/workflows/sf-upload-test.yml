@@ -16,10 +16,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SF_USER: ${{ secrets.SF_USER }}
           SF_PASS: ${{ secrets.SF_PASS }}
+          SF_PATH: ${{ secrets.SF_PATH }}
           SF_RELEASE_API_KEY: ${{ secrets.SF_RELEASE_API_KEY }}
         run: |
           set -e
-          SF_PATH="/home/frs/project/kujang-project/Kernel Sweet/"
+          SF_PATH="${SF_PATH:-/home/frs/project/kujang-project/Kernel Sweet/}"
+          SF_PATH="${SF_PATH%/}"
           PROJECT="kujang-project"
           SUB="Kujang X"
           DEST="$SF_PATH/$SUB"
@@ -38,10 +40,11 @@ jobs:
             unzip -p /tmp/a.zip > "/tmp/${NAME}"
             echo "upload $NAME ($(stat -c%s "/tmp/${NAME}") bytes) -> $DEST"
 
-            lftp -e "set sftp:auto-confirm yes; open -u '$SF_USER','$SF_PASS' sftp://frs.sourceforge.net; mkdir -p '$DEST'; cd '$DEST'; put '/tmp/${NAME}' '${NAME}'; bye"
+            cd /tmp
+            lftp -e "set sftp:auto-confirm yes; open -u '$SF_USER','$SF_PASS' sftp://frs.sourceforge.net; mkdir -p '$DEST'; cd '$DEST'; put '$NAME'; bye"
 
             REL="${SF_PATH#/home/frs/project/$PROJECT/}"
-            URL="https://sourceforge.net/projects/$PROJECT/files/${REL}${SUB}/${NAME}"
+            URL="https://sourceforge.net/projects/$PROJECT/files/${REL}/${SUB}/${NAME}"
             URL="$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=":/"))' "$URL")"
             LABEL="$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$NAME")"
             RESP="$(curl -sS -H "Accept: application/json" -X PUT \
