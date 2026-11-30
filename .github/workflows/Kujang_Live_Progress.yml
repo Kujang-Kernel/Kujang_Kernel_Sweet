@@ -330,6 +330,15 @@ jobs:
             sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           fi
           cd /tmp/sf || exit 0
+          case "$BRANCH" in
+            Kujang_Beta) SUB="Kujang" ;;
+            Kujang-kpgov|kujang_new_kpgov|Kujang_Reborn) SUB="Kujang X" ;;
+            Kujang-gaming) SUB="Kujang Gaming" ;;
+            Kujang-thermal) SUB="Kujang Thermal" ;;
+            non-bms) SUB="Kujang Non-BMS" ;;
+            Kujang-KSU-Update) SUB="Kujang KSU Update" ;;
+            *) SUB="$BRANCH" ;;
+          esac
           for f in *.zip; do
             [ -e "$f" ] || continue
             clean="${f//-$BRANCH/}"
@@ -337,9 +346,9 @@ jobs:
             if [ -n "$SF_SSH_KEY" ]; then
               printf '%s' "$SF_SSH_KEY" > /tmp/sf_key
               chmod 600 /tmp/sf_key
-              lftp -e "set sftp:connect-program 'ssh -a -x -i /tmp/sf_key -o StrictHostKeyChecking=no'; open -u '$SF_USER', sftp://frs.sourceforge.net; cd '$SF_PATH'; put '$f' '$clean'; bye"
+              lftp -e "set sftp:connect-program 'ssh -a -x -i /tmp/sf_key -o StrictHostKeyChecking=no'; open -u '$SF_USER', sftp://frs.sourceforge.net; mkdir -p '$SF_PATH/$SUB'; cd '$SF_PATH/$SUB'; put '$f' '$clean'; bye"
             else
-              lftp -e "open -u '$SF_USER','$SF_PASS' sftp://frs.sourceforge.net; cd '$SF_PATH'; put '$f' '$clean'; bye"
+              lftp -e "open -u '$SF_USER','$SF_PASS' sftp://frs.sourceforge.net; mkdir -p '$SF_PATH/$SUB'; cd '$SF_PATH/$SUB'; put '$f' '$clean'; bye"
             fi
           done
 
