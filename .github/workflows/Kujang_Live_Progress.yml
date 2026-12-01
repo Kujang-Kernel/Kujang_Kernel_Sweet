@@ -349,7 +349,7 @@ jobs:
               chmod 600 /tmp/sf_key
               lftp -e "set sftp:connect-program 'ssh -a -x -i /tmp/sf_key -o StrictHostKeyChecking=no'; open -u '$SF_USER', sftp://frs.sourceforge.net; mkdir -p '$SF_PATH/$SUB'; cd '$SF_PATH/$SUB'; put '$f'; bye"
             else
-              lftp -e "open -u '$SF_USER','$SF_PASS' sftp://frs.sourceforge.net; mkdir -p '$SF_PATH/$SUB'; cd '$SF_PATH/$SUB'; put '$f'; bye"
+              lftp -e "set sftp:auto-confirm yes; open -u '$SF_USER','$SF_PASS' sftp://frs.sourceforge.net; mkdir -p '$SF_PATH/$SUB'; cd '$SF_PATH/$SUB'; put '$f'; bye"
             fi
           done
 
