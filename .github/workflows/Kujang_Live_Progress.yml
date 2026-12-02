@@ -217,7 +217,9 @@ jobs:
 
           echo "BUILD_TIME=$(TZ=Asia/Jakarta date '+%d%m%Y-%H%M')" >> "$GITHUB_ENV"
           echo "BUILD_DATE=\"$(TZ=Asia/Jakarta date '+%b %d %Y')\"" >> "$GITHUB_ENV"
-          echo "CLANG_PATH=$(dirname "$(dirname "$(find "$GITHUB_WORKSPACE/clang" -path '*/bin/clang' -type f | head -1)")")" >> "$GITHUB_ENV"
+          CLANG_BIN="$(find "$GITHUB_WORKSPACE/clang" -path '*/bin/clang' | head -1 | xargs dirname)"
+          echo "CLANG_PATH=$(dirname "$CLANG_BIN")" >> "$GITHUB_ENV"
+          ls "$CLANG_PATH/bin" | head -15
           if [ -f "$CLANG_PATH/bin/ld.lld" ]; then sudo ln -sf "$CLANG_PATH/bin/ld.lld" /usr/local/bin/ld.lld; fi
           echo "GCC64_PATH=$GITHUB_WORKSPACE/gcc64" >> "$GITHUB_ENV"
           echo "GCC32_PATH=$GITHUB_WORKSPACE/gcc32" >> "$GITHUB_ENV"
