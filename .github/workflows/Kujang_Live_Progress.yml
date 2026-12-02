@@ -206,9 +206,9 @@ jobs:
           mkdir -p clang
           cd clang
 
-          wget https://github.com/Neutron-Toolchains/clang-build-catalogue/releases/download/06092026/neutron-clang-06092026.tar.zst
-          tar -I zstd -xf neutron-clang-06092026.tar.zst
-          rm neutron-clang-06092026.tar.zst
+          wget https://github.com/Neutron-Toolchains/clang-build-catalogue/releases/download/10032024/neutron-clang-10032024.tar.zst
+          tar -I zstd -xf neutron-clang-10032024.tar.zst
+          rm neutron-clang-10032024.tar.zst
 
           cd "$GITHUB_WORKSPACE"
 
@@ -247,8 +247,8 @@ jobs:
 
           make O=out ARCH=arm64 vendor/sweet_defconfig
 
-          make -j"$(nproc --all)" O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 CC=clang \
-            CLANG_TRIPLE="$CLANG_PATH/aarch64-linux-gnu-" \
+          make -j"$(nproc --all)" O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld \
+            CLANG_TRIPLE=aarch64-linux-gnu- \
             CROSS_COMPILE="$GCC64_PATH/bin/aarch64-elf-" \
             CROSS_COMPILE_ARM32="$GCC32_PATH/bin/arm-eabi-"
 
@@ -278,8 +278,8 @@ jobs:
           export KBUILD_COMPILER_STRING="$CLANG_PATH/bin/clang"
           export CFLAGS_EXTRA="-DBUILD_DATE=$BUILD_DATE"
 
-          make -j"$(nproc --all)" O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 CC=clang \
-            CLANG_TRIPLE="$CLANG_PATH/aarch64-linux-gnu-" \
+          make -j"$(nproc --all)" O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld \
+            CLANG_TRIPLE=aarch64-linux-gnu- \
             CROSS_COMPILE="$GCC64_PATH/bin/aarch64-elf-" \
             CROSS_COMPILE_ARM32="$GCC32_PATH/bin/arm-eabi-"
 
