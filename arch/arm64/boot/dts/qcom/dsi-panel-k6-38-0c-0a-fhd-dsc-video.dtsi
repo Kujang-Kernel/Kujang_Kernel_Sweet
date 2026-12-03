@@ -180,7 +180,7 @@
 				qcom,mdss-dsi-dispparam-bc-90hz-command = [
 					/* Brightness Control - Freq Setting */
 					39 00 00 00 00 00 03 F0 5A 5A
-					39 00 00 00 00 00 02 60 01
+					39 00 00 00 00 00 02 60 11
 					39 00 00 00 00 00 02 F7 0B
 					39 01 00 00 00 00 03 F0 A5 A5];
 				qcom,mdss-dsi-dispparam-bc-90hz-command-state = "dsi_lp_mode";
