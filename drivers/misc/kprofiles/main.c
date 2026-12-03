@@ -374,6 +374,9 @@ static inline ssize_t kp_mode_store(struct kobject *kobj,
 		return ret;
 	}
 
+	/* Sysfs writes (tile/app) must fire the same event as kp_set_mode(). */
+	kp_trigger_mode_change_event();
+
 	return count;
 }
 
