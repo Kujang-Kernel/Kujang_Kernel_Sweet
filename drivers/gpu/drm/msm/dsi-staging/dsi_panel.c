@@ -992,16 +992,6 @@ static bool dc_set_backlight(struct dsi_panel *panel, u32 bl_lvl)
 				}
 			}
 			dsi_panel_tx_cmd_set(panel, DSI_CMD_SET_DISP_DC_CRC_SETTING_60HZ);
-		} else if (panel->cur_mode->timing.refresh_rate == 90) {
-			cmds = priv_info->cmd_sets[DSI_CMD_SET_DISP_DC_CRC_SETTING_90HZ].cmds;
-			if (cmds) {
-				tx_buf = (u8 *)cmds[4].msg.tx_buf;
-				for (i = 0; i < 21; i++) {
-					writeCmd[i] = writeCmd[i] * (int)crcValue;
-					tx_buf[1 + i] = writeCmd[i];
-				}
-			}
-			dsi_panel_tx_cmd_set(panel, DSI_CMD_SET_DISP_DC_CRC_SETTING_90HZ);
 		} else {
 			cmds = priv_info->cmd_sets[DSI_CMD_SET_DISP_DC_CRC_SETTING_120HZ].cmds;
 			if (cmds) {
@@ -2221,8 +2211,6 @@ const char *cmd_set_prop_map[DSI_CMD_SET_MAX] = {
 	"qcom,mdss-dsi-dispparam-120hz-dc-crc-setting-command",
 	"qcom,mdss-dsi-dispparam-bc-120hz-command",
 	"qcom,mdss-dsi-dispparam-bc-60hz-command",
-	"qcom,mdss-dsi-dispparam-bc-90hz-command",
-	"qcom,mdss-dsi-dispparam-90hz-dc-crc-setting-command",
 };
 
 const char *cmd_set_state_map[DSI_CMD_SET_MAX] = {
@@ -2317,8 +2305,6 @@ const char *cmd_set_state_map[DSI_CMD_SET_MAX] = {
 	"qcom,mdss-dsi-dispparam-120hz-dc-crc-setting-command-state",
 	"qcom,mdss-dsi-dispparam-bc-120hz-command-state",
 	"qcom,mdss-dsi-dispparam-bc-60hz-command-state",
-	"qcom,mdss-dsi-dispparam-bc-90hz-command-state",
-	"qcom,mdss-dsi-dispparam-90hz-dc-crc-setting-command-state",
 };
 
 
@@ -5776,10 +5762,6 @@ int panel_disp_param_send_lock(struct dsi_panel *panel, int param)
 	case DISPPARAM_BC_60HZ:
 		pr_info("BC 60hz\n");
 		rc = dsi_panel_tx_cmd_set(panel, DSI_CMD_SET_DISP_BC_60HZ);
-		break;
-	case DISPPARAM_BC_90HZ:
-		pr_info("BC 90hz\n");
-		rc = dsi_panel_tx_cmd_set(panel, DSI_CMD_SET_DISP_BC_90HZ);
 		break;
 	default:
 		break;
