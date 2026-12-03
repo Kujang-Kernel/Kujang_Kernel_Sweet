@@ -391,14 +391,14 @@ static struct kobj_attribute kp_mode_attribute =
  * Performance -> Balanced cannot leave the previous governor active.
  *
  *   0 (Disabled)   -> NULL, leave governor as the ROM set it
- *   1 (Battery)    -> powersave
+ *   1 (Battery)    -> NULL, ROM keeps its governor (no 300 MHz lock)
  *   2 (Balanced)   -> schedutil
  *   3 (Performance)-> vorpal
  */
 #ifdef CONFIG_CPU_FREQ
 static const char *kp_governor_map[] = {
 	[0] = NULL,
-	[1] = "powersave",
+	[1] = NULL,
 	[2] = "schedutil",
 	[3] = "vorpal",
 };
