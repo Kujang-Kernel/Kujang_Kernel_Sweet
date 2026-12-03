@@ -426,6 +426,15 @@ static void kp_switch_governors(unsigned int mode)
 	 * or init script sets at boot.
 	 */
 	gov = kp_governor_map[mode];
+#ifdef CONFIG_AUTO_KPROFILES
+	/*
+	 * Screen-off always drops to powersave regardless of the selected
+	 * profile. Battery itself stays on the ROM governor while the screen
+	 * is on (no 300 MHz lock), but standby still saves power.
+	 */
+	if (!screen_on && auto_kp)
+		gov = "powersave";
+#endif
 	if (!gov)
 		return;
 
