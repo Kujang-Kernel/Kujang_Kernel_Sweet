@@ -386,19 +386,20 @@ static struct kobj_attribute kp_mode_attribute =
 /*
  * KProfiles -> CPU governor mapping.
  *
- * Disabled leaves the ROM's default governor in place; KProfiles only
- * takes over the scheduler when it is actually enabled.
+ * Disabled leaves the ROM's default governor in place. The other modes
+ * select their governor explicitly, so a transition such as
+ * Performance -> Balanced cannot leave the previous governor active.
  *
  *   0 (Disabled)   -> NULL, leave governor as the ROM set it
- *   1 (Battery)    -> NULL, ROM keeps its governor
- *   2 (Balanced)   -> NULL, ROM keeps its governor
+ *   1 (Battery)    -> powersave
+ *   2 (Balanced)   -> schedutil
  *   3 (Performance)-> vorpal
  */
 #ifdef CONFIG_CPU_FREQ
 static const char *kp_governor_map[] = {
 	[0] = NULL,
-	[1] = NULL,
-	[2] = NULL,
+	[1] = "powersave",
+	[2] = "schedutil",
 	[3] = "vorpal",
 };
 
