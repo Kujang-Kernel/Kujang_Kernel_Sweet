@@ -201,14 +201,14 @@ jobs:
         run: |
           sudo ln -sf /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
           sudo apt update -y
-          sudo apt install -y bc cpio flex bison git python-is-python3 tar aria2 perl wget curl lz4 libssl-dev libxml2
+          sudo apt install -y bc cpio flex bison git python-is-python3 tar aria2 perl wget curl lz4 libssl-dev libxml2 zstd lld
 
           mkdir -p clang
           cd clang
 
-          wget https://github.com/ZyCromerZ/Clang/releases/download/17.0.0-20230725-release/Clang-17.0.0-20230725.tar.gz
-          tar -xzf Clang-17.0.0-20230725.tar.gz
-          rm Clang-17.0.0-20230725.tar.gz
+          wget https://github.com/Neutron-Toolchains/clang-build-catalogue/releases/download/10032024/neutron-clang-10032024.tar.zst
+          tar -I zstd -xf neutron-clang-10032024.tar.zst
+          rm neutron-clang-10032024.tar.zst
 
           cd "$GITHUB_WORKSPACE"
 
@@ -217,7 +217,10 @@ jobs:
 
           echo "BUILD_TIME=$(TZ=Asia/Jakarta date '+%d%m%Y-%H%M')" >> "$GITHUB_ENV"
           echo "BUILD_DATE=\"$(TZ=Asia/Jakarta date '+%b %d %Y')\"" >> "$GITHUB_ENV"
-          echo "CLANG_PATH=$GITHUB_WORKSPACE/clang" >> "$GITHUB_ENV"
+          CLANG_BIN="$(find "$GITHUB_WORKSPACE/clang" -path '*/bin/clang' | head -1 | xargs dirname)"
+          echo "CLANG_PATH=$(dirname "$CLANG_BIN")" >> "$GITHUB_ENV"
+          ls "$CLANG_PATH/bin" | head -15
+          if [ -f "$CLANG_PATH/bin/ld.lld" ]; then sudo ln -sf "$CLANG_PATH/bin/ld.lld" /usr/local/bin/ld.lld; fi
           echo "GCC64_PATH=$GITHUB_WORKSPACE/gcc64" >> "$GITHUB_ENV"
           echo "GCC32_PATH=$GITHUB_WORKSPACE/gcc32" >> "$GITHUB_ENV"
 
