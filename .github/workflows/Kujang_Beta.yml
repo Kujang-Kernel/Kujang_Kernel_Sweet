@@ -107,6 +107,12 @@ jobs:
 
           git apply -R arch/arm64/boot/dts/qcom/90hz-dtbo.patch
 
+      - name: 🪝 Use MIUI DTBO (Spiteful)
+        run: |
+          cp arch/arm64/boot/dts/qcom/dtbo-miui.img out/arch/arm64/boot/dtbo.img
+          cp arch/arm64/boot/dts/qcom/dtbo-miui.img "$RUNNER_TEMP/dtbo-90hz.img"
+          ls -lh out/arch/arm64/boot/dtbo.img "$RUNNER_TEMP/dtbo-90hz.img"
+
       - name: 📂 Prepare AnyKernel3
         run: |
           git clone --depth=1 -b Kujang-Kernel https://github.com/Kujang-Kernel/Anykernel3.git AnyKernel3
