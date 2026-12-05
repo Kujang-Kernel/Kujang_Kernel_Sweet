@@ -1842,6 +1842,26 @@ bool susfs_is_priority_uid_filtered(uid_t uid) {
 }
 #endif // #ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
 
+/*
+ * Compat shim for newer KernelSU snapshots. SUSFS v2.4.0+ defines a
+ * sus_path uid filter, but Kujang carries the older subset. Reuse the
+ * existing priority uid filter implementation until the full upstream
+ * feature is ported. No behaviour change for current users.
+ */
+#if defined(CONFIG_KSU_SUSFS_SUS_PATH) && defined(CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER)
+void susfs_set_sus_path_uid_filter(void __user **user_info)
+{
+	susfs_set_priority_uid_filter(user_info);
+}
+EXPORT_SYMBOL(susfs_set_sus_path_uid_filter);
+
+void susfs_parse_sus_path_app_strings(void)
+{
+	susfs_parse_priority_app_strings();
+}
+EXPORT_SYMBOL(susfs_parse_sus_path_app_strings);
+#endif
+
 /* susfs avc log spoofing */
 DEFINE_STATIC_KEY_FALSE(susfs_is_avc_log_spoofing_enabled);
 
