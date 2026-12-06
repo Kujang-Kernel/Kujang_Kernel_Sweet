@@ -104,13 +104,11 @@ enum print_reason {
 #define BATT_VERIFY_VOTER		"BATT_VERIFY_VOTER"
 
 #define PD_VERIFED_VOTER		"PD_VERIFED_VOTER"
-#define PD_UNVERIFED_VOTER  		"PD_UNVERIFED_VOTER"
 #define PD_REMOVE_COMP_VOTER		"PD_REMOVE_COMP_VOTER"
 
 /* used for bq charge pump solution */
 #define MAIN_CHG_VOTER			"MAIN_CHG_VOTER"
 #define HVDCP3_START_ICL_VOTER	"HVDCP3_START_ICL_VOTER"
-#define BATT_LN8000_VOTER		"BATT_LN8000_VOTER"
 #define DCIN_AICL_VOTER			"DCIN_AICL_VOTER"
 #define OVERHEAT_LIMIT_VOTER		"OVERHEAT_LIMIT_VOTER"
 #define GPIO_DCIN_VOTER			"GPIO_DCIN_VOTER"
@@ -137,7 +135,13 @@ enum print_reason {
 #define HIGH_NUM_PULSE_THR			12
 
 #define PD_UNVERIFED_CURRENT		4800000
+#define PD_UNVERIFED_VOTER		"PD_UNVERIFED_VOTER"
+#define BATT_LN8000_VOTER		"BATT_LN8000_VOTER"
+#ifdef CONFIG_K6_CHARGE
 #define PD_UNVERIFED_VOLTAGE		4450000
+#else
+#define PD_UNVERIFED_VOLTAGE		4400000
+#endif
 /* thermal micros */
 #define MAX_TEMP_LEVEL		16
 /* percent of ICL compared to base 5V for different PD voltage_min voltage */
@@ -151,7 +155,7 @@ enum print_reason {
 #define PD_MICRO_7P5V	7500000
 #define PD_MICRO_8P5V	8500000
 #define PD_MICRO_9V		9000000
-#define ICL_LIMIT_LEVEL_THR		15
+#define ICL_LIMIT_LEVEL_THR		4
 
 /* defined for qc2_unsupported */
 #define QC2_UNSUPPORTED_UA		1800000
@@ -175,7 +179,7 @@ enum print_reason {
 #define SDP_100_MA			100000
 #define SDP_CURRENT_UA			500000
 #define CDP_CURRENT_UA			1500000
-#define DCP_CURRENT_UA			2200000
+#define DCP_CURRENT_UA			2000000
 #define HVDCP_CURRENT_UA		3000000
 #define HVDCP_CLASS_B_CURRENT_UA		3100000
 #define HVDCP2_CURRENT_UA		1500000
@@ -195,8 +199,14 @@ enum print_reason {
 #define ROLE_REVERSAL_DELAY_MS		2000
 
 /* six pin new battery step charge micros */
+#ifdef CONFIG_K6_CHARGE
 #define MAX_STEP_ENTRIES			3
 #define MAX_COUNT_OF_IBAT_STEP			2
+#else
+#define MAX_STEP_ENTRIES			2
+#define MAX_COUNT_OF_IBAT_STEP			2
+#endif
+
 
 #define STEP_CHG_DELAYED_MONITOR_MS			15000
 #define STEP_CHG_DELAYED_QUICK_MONITOR_MS			5000
@@ -210,14 +220,22 @@ enum print_reason {
 
 /* ffc related */
 #define NON_FFC_VFLOAT_VOTER			"NON_FFC_VFLOAT_VOTER"
+#ifdef CONFIG_K6_CHARGE
 #define NON_FFC_VFLOAT_UV			4450000
+#else
+#define NON_FFC_VFLOAT_UV			4400000
+#endif
 
 #define CP_COOL_THRESHOLD		150
 #define CP_WARM_THRESHOLD		450
 #define SOFT_JEITA_HYSTERESIS		5
 
 /* used for bq charge pump solution */
+#ifdef CONFIG_K6_CHARGE
+#define MAIN_CHARGER_ICL	500000
+#else
 #define MAIN_CHARGER_ICL	2000000
+#endif
 #define QC3_CHARGER_ICL		500000
 #define QC3P5_CHARGER_ICL	200000
 
@@ -624,7 +642,7 @@ struct smb_charger {
 	struct delayed_work	reg_work;
 	struct delayed_work	six_pin_batt_step_chg_work;
 	struct delayed_work	reduce_fcc_work;
-	struct delayed_work     status_report_work;
+	struct delayed_work	status_report_work;
 	struct delayed_work	thermal_setting_work;
 
 	struct alarm		lpd_recheck_timer;
@@ -1030,6 +1048,8 @@ int smblib_get_prop_charger_temp(struct smb_charger *chg,
 int smblib_get_prop_die_health(struct smb_charger *chg);
 int smblib_get_prop_smb_health(struct smb_charger *chg);
 int smblib_get_prop_connector_health(struct smb_charger *chg);
+int smblib_get_prop_input_current_max(struct smb_charger *chg,
+				  union power_supply_propval *val);
 int smblib_set_prop_thermal_overheat(struct smb_charger *chg,
 			       int therm_overheat);
 int smblib_get_prop_connector_temp(struct smb_charger *chg);
