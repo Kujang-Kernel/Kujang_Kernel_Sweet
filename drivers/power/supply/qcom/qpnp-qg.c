@@ -47,7 +47,7 @@ static int default_rate_seq[2] = {0, 30};
 static bool is_batt_vendor_swd;
 static bool is_batt_vendor_nvt;
 
-static int qg_debug_mask;
+static int qg_debug_mask = QG_DEBUG_PON | QG_DEBUG_PROFILE;
 module_param_named(
 	debug_mask, qg_debug_mask, int, 0600
 );
@@ -1722,14 +1722,6 @@ static int qg_get_battery_capacity(struct qpnp_qg *chip, int *soc)
 	else
 		*soc = chip->msoc;
 
-	if (chip->charge_status == POWER_SUPPLY_STATUS_CHARGING) {
-		rc = qg_get_battery_current(chip, &ibat);
-		if ((rc >= 0) && (ibat < 0) && (*soc < pre_soc)) {
-			*soc = pre_soc;
-			pr_debug("lct rc=%d,ibat=%d,pre_soc=%d,*soc=%d\n", rc, ibat, pre_soc, *soc);
-		}
-	}
-
 	if (chip->dt.software_optimize_ffc_qg_iterm) {
 		if ((chip->fastcharge_mode_enabled) && (pre_soc == 99)
 			&& (*soc == 100) && (chip->charge_status == POWER_SUPPLY_STATUS_CHARGING)) {
@@ -1743,12 +1735,13 @@ static int qg_get_battery_capacity(struct qpnp_qg *chip, int *soc)
 						-ibat, ffc_100_ibat);
 			} else if ((rc >= 0) && (-ibat <= ffc_100_ibat)) {
 				ibat_count++;
-				pr_debug("ibat is smaller than ffc_100_ibat,ibat_count=%d\n", ibat_count);
+				pr_info("ibat is smaller than ffc_100_ibat,ibat_count=%d\n", ibat_count);
 				if (ibat_count >= 3) {
 					if (is_batt_available(chip))
 						rc = power_supply_get_property(chip->batt_psy,
 							POWER_SUPPLY_PROP_BATTERY_CHARGING_ENABLED, &prop);
-					if (prop.intval) {
+					if (prop.intval)
+					{
 						*soc = 100;
 						pre_soc = 100;
 					} else {
@@ -2101,9 +2094,17 @@ done:
 	return rc;
 }
 
+
+#ifdef CONFIG_K6_CHARGE
 #define FFC_CHG_TERM_SWD_CURRENT	-600
 #define FFC_CHG_TERM_NVT_CURRENT	-550
 #define FFC_BATT_FULL_CURRENT	920000
+#define FFC_BATT_FULL_NVT_CURRENT	925000
+#define FFC_BATT_FULL_SWD_CURRENT	880000
+#else
+#define FFC_CHG_TERM_CURRENT	-830
+#define FFC_BATT_FULL_CURRENT	1150000
+#endif
 #define LOW_TEMP_FFC_BATT_FULL_CURRENT	1480000
 #define HIGH_TEMP_FFC_BATT_FULL_CURRENT	1610000
 #define	LOW_TEMP_FFC_CHG_TERM_CURRENT	-980
@@ -2123,7 +2124,7 @@ static int qg_get_ffc_iterm_for_qg(struct qpnp_qg *chip)
 		else
 			ffc_full_current = chip->bp.ffc_current_cfg[HIGH_TEMP_FULL_CURRENT];
 
-		pr_debug("use dts config, temp = %d, ffc_full_current = %d\n", tbat, ffc_full_current);
+		pr_info("use dts config, temp = %d, ffc_full_current = %d\n", tbat, ffc_full_current);
 		return ffc_full_current;
 	}
 
@@ -2148,9 +2149,19 @@ static int qg_get_ffc_iterm_for_qg(struct qpnp_qg *chip)
 			ffc_full_current = LOW_TEMP_FFC_BATT_FULL_CURRENT;
 		}
 	} else {
+#ifdef CONFIG_K6_CHARGE
+		if (is_batt_vendor_nvt) {
+			ffc_full_current = FFC_BATT_FULL_NVT_CURRENT;
+			pr_err("ffc_FULL_current nvt is 925\n");
+		} else {
+			ffc_full_current = FFC_BATT_FULL_SWD_CURRENT;
+			pr_err("ffc_FULL_current swd is 880\n");
+		}
+#else
 		ffc_full_current = FFC_BATT_FULL_CURRENT;
+#endif
 	}
-	pr_debug("ffc_full_current = %d\n", ffc_full_current);
+	pr_info("ffc_full_current = %d\n", ffc_full_current);
 
 	return ffc_full_current;
 }
@@ -2175,7 +2186,7 @@ static int qg_get_ffc_iterm_for_chg(struct qpnp_qg *chip)
 
 	if (chip->dt.ffc_iterm_change_by_temp) {
 		rc = qg_get_battery_temp(chip, &tbat);
-		if (rc < 0) {
+		if (rc < 0){
 			pr_err("Failed to get battery-temp, rc = %d\n", rc);
 			return rc;
 		}
@@ -2184,13 +2195,18 @@ static int qg_get_ffc_iterm_for_chg(struct qpnp_qg *chip)
 		else
 			ffc_terminal_current = HIGH_TEMP_FFC_CHG_TERM_CURRENT;
 	} else {
-		if (is_batt_vendor_nvt) {
+#ifdef CONFIG_K6_CHARGE
+		if (is_batt_vendor_nvt){
 			ffc_terminal_current = FFC_CHG_TERM_NVT_CURRENT;
-			pr_debug("ffc_terminal_current nvt is 550\n", rc);
-		} else {
+			pr_err("ffc_terminal_current nvt is 550\n", rc);
+		}else{
 			ffc_terminal_current = FFC_CHG_TERM_SWD_CURRENT;
-			pr_debug("ffc_terminal_current swd is 600\n", rc);
+			pr_err("ffc_terminal_current swd is 600\n", rc);
 		}
+#else
+		ffc_terminal_current = FFC_CHG_TERM_CURRENT;
+		pr_err("ffc_terminal_current other is 830\n", rc);
+#endif
 	}
 	return ffc_terminal_current;
 }
@@ -2313,7 +2329,7 @@ static int qg_psy_get_property(struct power_supply *psy,
 	static bool last_shutdown_delay;
 
 #ifdef CONFIG_BATT_VERIFY_BY_DS28E16
-	union power_supply_propval b_val = {0, };
+	union power_supply_propval b_val = {0,};
 	if (chip->max_verify_psy == NULL)
 		chip->max_verify_psy = power_supply_get_by_name("batt_verify");
 	if ((psp == POWER_SUPPLY_PROP_AUTHENTIC)
@@ -2372,7 +2388,7 @@ static int qg_psy_get_property(struct power_supply *psy,
 		if (chip->dt.shutdown_delay_enable) {
 			if (pval->intval == 0) {
 				qg_get_battery_voltage(chip, &vbat_uv);
-				if (vbat_uv / 1000 > SHUTDOWN_DELAY_VOL
+				if (vbat_uv/1000 > SHUTDOWN_DELAY_VOL
 					&& chip->charge_status != POWER_SUPPLY_STATUS_CHARGING) {
 					chip->shutdown_delay = true;
 					pval->intval = 1;
@@ -2713,7 +2729,8 @@ static int qg_charge_full_update(struct qpnp_qg *chip)
 		 * force a recharge only if SOC <= recharge SOC and
 		 * we have not started charging.
 		 */
-		if (input_present && chip->msoc <= recharge_soc && chip->charge_status != POWER_SUPPLY_STATUS_CHARGING) {
+		if (input_present && chip->msoc <= recharge_soc &&
+				chip->charge_status != POWER_SUPPLY_STATUS_CHARGING) {
 			/* Force recharge */
 			prop.intval = 0;
 			rc = power_supply_set_property(chip->batt_psy,
@@ -2940,7 +2957,8 @@ int retry_ds_romid;
 static void ds_romid_work(struct work_struct *work)
 {
 	int rc;
-	union power_supply_propval pval = {0, };
+	union power_supply_propval pval = {0,};
+
 	struct qpnp_qg *chip = container_of(work,
 				struct qpnp_qg,
 				ds_romid_work.work);
@@ -2973,7 +2991,8 @@ int retry_ds_status;
 static void ds_status_work(struct work_struct *work)
 {
 	int rc;
-	union power_supply_propval pval = {0, };
+	union power_supply_propval pval = {0,};
+
 	struct qpnp_qg *chip = container_of(work,
 				struct qpnp_qg,
 				ds_status_work.work);
@@ -3006,7 +3025,8 @@ int retry_ds_page0;
 static void ds_page0_work(struct work_struct *work)
 {
 	int rc;
-	union power_supply_propval pval = {0, };
+	union power_supply_propval pval = {0,};
+
 	struct qpnp_qg *chip = container_of(work,
 				struct qpnp_qg,
 				ds_page0_work.work);
@@ -3076,13 +3096,13 @@ static void profile_load_work(struct work_struct *work)
 		qg_determine_pon_soc(chip);
 		qg_post_init(chip);
 		qg_get_battery_capacity(chip, &soc);
-		pr_debug("profile_load_work: QG initialized! battery_profile=%s SOC=%d QG_subtype=%d\n",
+		pr_info("profile_load_work: QG initialized! battery_profile=%s SOC=%d QG_subtype=%d\n",
 			qg_get_battery_type(chip), soc, chip->qg_subtype);
 	} else {
-		pr_err("profile_load_work is failed.\n");
+		pr_debug("profile_load_work is failed.\n");
 		retry_batt_profile++;
 		if (retry_batt_profile < BATT_PROFILE_RETRY_COUNT_MAX) {
-			pr_err("profile_load_work begin to restart.\n");
+			pr_debug("profile_load_work begin to restart.\n");
 			schedule_delayed_work(&chip->profile_load_work,
 					msecs_to_jiffies(profile_load_period_ms));
 		}
@@ -3116,7 +3136,7 @@ static void dynamic_config_ffc_iterm(struct qpnp_qg *chip)
 	else if (cur_iterm == chip->bp.ffc_current_cfg[HIGH_TEMP_TERMINAL_CURRENT] && tbat < chip->bp.ffc_current_cfg[TEMP_THRESHOLD] - 10)
 		pval.intval = chip->bp.ffc_current_cfg[LOW_TEMP_TERMINAL_CURRENT];
 
-	pr_debug("config new iterm: %d, tbat: %d\n", pval.intval, tbat);
+	pr_info("config new iterm: %d, tbat: %d\n", pval.intval, tbat);
 	rc = power_supply_set_property(chip->batt_psy, POWER_SUPPLY_PROP_CHARGE_TERM_CURRENT, &pval);
 	if (rc < 0)
 		pr_err("failed to set iterm, rc = %d\n", rc);
@@ -3223,8 +3243,9 @@ static int qg_notifier_cb(struct notifier_block *nb,
 		 */
 		pm_stay_awake(chip->dev);
 		schedule_work(&chip->qg_status_change_work);
-		if ((strcmp(psy->desc->name, "usb") == 0)) {
-			if (chip->qg_psy) {
+		if ((strcmp(psy->desc->name, "usb") == 0)){
+			if (chip->qg_psy)
+			{
 				power_supply_changed(chip->qg_psy);
 			}
 		}
@@ -3484,11 +3505,10 @@ static int get_batt_id_ohm(struct qpnp_qg *chip, u32 *batt_id_ohm)
 static int qg_load_battery_profile(struct qpnp_qg *chip)
 {
 	struct device_node *node = chip->dev->of_node;
-	struct device_node *batt_node, *profile_node;
+	struct device_node *profile_node;
 	int rc, tuple_len, len, i = 0;
 #ifdef CONFIG_BATT_VERIFY_BY_DS28E16
 	union power_supply_propval pval = {0, };
-
 	if (!chip->dt.qg_page0_unused) {
 		profile_node = ERR_PTR(-ENXIO);
 		if (chip->max_verify_psy == NULL)
@@ -3497,8 +3517,9 @@ static int qg_load_battery_profile(struct qpnp_qg *chip)
 #else
 	int avail_age_level = 0;
 #endif
-	batt_node = of_find_node_by_name(node, "qcom,battery-data");
-	if (!batt_node) {
+
+	chip->batt_node = of_find_node_by_name(node, "qcom,battery-data");
+	if (!chip->batt_node) {
 		pr_err("Batterydata not available\n");
 		return -ENXIO;
 	}
@@ -3512,29 +3533,56 @@ static int qg_load_battery_profile(struct qpnp_qg *chip)
 				pr_err("qg_load_battery_profile : get romid error.\n");
 			}
 		}
-
+#ifdef CONFIG_K6_CHARGE
 		if (is_batt_vendor_swd) {
 			pr_err("is_batt_vendor_swd is %d\n", is_batt_vendor_swd);
-			profile_node = of_batterydata_get_best_profile(batt_node,
+			profile_node = of_batterydata_get_best_profile(chip->batt_node,
 							chip->batt_id_ohm / 1000, "K6_sunwoda_5020mah");
 			chip->profile_judge_done = true;
 		} else if (is_batt_vendor_nvt) {
 			pr_err("is_batt_vendor_nvt is %d\n", is_batt_vendor_nvt);
-			profile_node = of_batterydata_get_best_profile(batt_node,
+			profile_node = of_batterydata_get_best_profile(chip->batt_node,
 							chip->batt_id_ohm / 1000, "K6_nvt_5020mah");
 			chip->profile_judge_done = true;
 		}
 
+#endif
+
+#ifndef CONFIG_K6_CHARGE
+		// the battery is xiaomi's batt; FC code, custom id
+		if (pval.intval == true) {
+			rc = power_supply_get_property(chip->max_verify_psy,
+					POWER_SUPPLY_PROP_PAGE0_DATA, &pval);
+			if (rc < 0) {
+				pr_err("qg_load_battery_profile : get page0 error.\n");
+			} else {
+				if ((pval.arrayval[0] == 'S') || (pval.arrayval[0] == 'X')) {
+					profile_node = of_batterydata_get_best_profile(chip->batt_node,
+						chip->batt_id_ohm / 1000, "G7BSWDBM4P_4500mAh");
+					chip->profile_judge_done = true;
+				} else if ((pval.arrayval[0] == 'N') || (pval.arrayval[0] == 'A')) {
+					profile_node = of_batterydata_get_best_profile(chip->batt_node,
+						chip->batt_id_ohm / 1000, "G7BNVTBM4P_4500mAh");
+					chip->profile_judge_done = true;
+				}
+			}
+		}
+#endif
 		if (chip->profile_judge_done == false) {
 			if (chip->profile_loaded == false) {
-				profile_node = of_batterydata_get_best_profile(batt_node,
+#ifdef CONFIG_K6_CHARGE
+				profile_node = of_batterydata_get_best_profile(chip->batt_node,
 					chip->batt_id_ohm / 1000, "K6_sunwoda_5020mah");
+#else
+				profile_node = of_batterydata_get_best_profile(chip->batt_node,
+					chip->batt_id_ohm / 1000, "G7BSWDBM4P_4500mAh");
+#endif
 			} else {
 				return 0;
 			}
 		}
 	} else {
-		profile_node = of_batterydata_get_best_profile(batt_node,
+		profile_node = of_batterydata_get_best_profile(chip->batt_node,
 			chip->batt_id_ohm / 1000, NULL);
 		if (IS_ERR(profile_node)) {
 			rc = PTR_ERR(profile_node);
@@ -3574,6 +3622,7 @@ static int qg_load_battery_profile(struct qpnp_qg *chip)
 		return rc;
 	}
 #endif
+
 	rc = of_property_read_string(profile_node, "qcom,battery-type",
 				&chip->bp.batt_type_str);
 	if (rc < 0) {
@@ -3625,7 +3674,6 @@ static int qg_load_battery_profile(struct qpnp_qg *chip)
 		pr_err("battery nominal capacity unavailable, rc:%d\n", rc);
 		chip->bp.nom_cap_uah = -EINVAL;
 	}
-
 	/*
 	 * Update the max fcc values based on QG subtype including
 	 * error margins.
@@ -3753,7 +3801,7 @@ static int qg_load_battery_profile(struct qpnp_qg *chip)
 
 		if (chip->temp_comp_cfg_valid) {
 			for (i = 0; i < tuple_len; i++)
-				pr_debug("Ibat_low: %d Ibat_high: %d comp_value: %d\n",
+				pr_info("Ibat_low: %d Ibat_high: %d comp_value: %d\n",
 				chip->temp_comp_cfg[i].low_threshold,
 				chip->temp_comp_cfg[i].high_threshold,
 				chip->temp_comp_cfg[i].value);
@@ -3877,27 +3925,24 @@ static int qg_determine_pon_soc(struct qpnp_qg *chip)
 	 * 2. Batt temp has not changed more than shutdown_temp_diff
 	 */
 	if (!shutdown[SDAM_VALID]) {
-		pr_debug("SDAM_VALID\n");
+		pr_err("SDAM_VALID\n");
 		goto use_pon_ocv;
 	}
-
 	if (!is_between(0, chip->dt.ignore_shutdown_soc_secs,
 			(rtc_sec - shutdown[SDAM_TIME_SEC]))) {
 		state = 1;
-		pr_debug("ignore_shutdown_soc_secs\n");
+		pr_err("ignore_shutdown_soc_secs\n");
 	}
-
 	if (!is_between(0, chip->dt.shutdown_temp_diff,
 			abs(shutdown_temp -  batt_temp)) &&
 			(shutdown_temp < 0 || batt_temp < 0)) {
-		pr_debug("shutdown_temp_diff\n");
+		pr_err("shutdown_temp_diff\n");
 		goto use_pon_ocv;
 	}
-
 	if ((state == 1) && (chip->dt.shutdown_soc_threshold != -EINVAL) &&
 			!is_between(0, chip->dt.shutdown_soc_threshold,
 			abs(pon_soc - shutdown[SDAM_SOC]))) {
-		pr_debug("shutdown_soc_threshold\n");
+		pr_err("shutdown_soc_threshold\n");
 		goto use_pon_ocv;
 	}
 
@@ -3976,6 +4021,7 @@ use_pon_ocv:
 			calcualte_soc = pon_soc;
 			soc_raw = pon_soc * 100;
 		}
+//	}
 
 	if (use_pon_ocv == false) {
 		soc = calcualte_soc < shutdown[SDAM_SOC] ? (shutdown[SDAM_SOC] - 1) : shutdown[SDAM_SOC];
@@ -4494,7 +4540,6 @@ static int qg_alg_init(struct qpnp_qg *chip)
 
 	chip->dt.temp_battery_id = of_property_read_bool(node,
 					"qcom,temp-battery-id");
-
 	/*Return if capacity learning is disabled*/
 	if (chip->dt.cl_disable)
 		return 0;
@@ -4980,7 +5025,7 @@ static int qg_parse_dt(struct qpnp_qg *chip)
 			pr_err("error allocating memory for dec_rate_seq\n");
 		}
 	} else {
-		pr_debug("use default soc_decimal_rate.\n");
+		pr_info("use default soc_decimal_rate.\n");
 		chip->dt.dec_rate_seq = &default_rate_seq[0];
 		chip->dt.dec_rate_len = 2;
 	}
@@ -5036,9 +5081,10 @@ static void calculate_average_current(struct qpnp_qg *chip)
 	}
 
 unchanged:
-	pr_debug("current_now_ma = %d, averaged_iavg_ma = %d\n",
+	pr_info("current_now_ma = %d, averaged_iavg_ma = %d\n",
 			chip->param.batt_ma, chip->param.batt_ma_avg);
 }
+
 
 #define LOW_TBAT_THRESHOLD		150
 #define CHANGE_SOC_TIME_LIMIT_10S	10
@@ -5054,6 +5100,7 @@ static void qg_battery_soc_smooth_tracking(struct qpnp_qg *chip)
 	int soc_changed;
 	int last_batt_soc = chip->param.batt_soc;
 	int time_since_last_change_sec;
+
 	struct timespec last_change_time = chip->param.last_soc_change_time;
 
 	calculate_delta_time(&last_change_time, &time_since_last_change_sec);
@@ -5089,16 +5136,14 @@ static void qg_battery_soc_smooth_tracking(struct qpnp_qg *chip)
 			/* Unlikely status */
 			last_batt_soc = chip->param.update_now ? FULL_SOC : last_batt_soc + soc_changed;
 		else if (last_batt_soc < chip->param.batt_raw_soc && chip->param.batt_ma < MIN_CHARGING_CURRENT)
-			/*
-			 * Battery in charging status
-			 * update the soc when resuming device
-			 */
+			/* Battery in charging status
+			* update the soc when resuming device
+			*/
 			last_batt_soc = chip->param.update_now ? chip->param.batt_raw_soc : last_batt_soc + soc_changed;
 		else if (last_batt_soc > chip->param.batt_raw_soc && chip->param.batt_ma > MIN_DISCHARGE_CURRENT)
-			/*
-			 * Battery in discharging status
-			 * update the soc when resuming device
-			 */
+			/* Battery in discharging status
+			* update the soc when resuming device
+			*/
 			last_batt_soc = chip->param.update_now ? chip->param.batt_raw_soc : last_batt_soc - soc_changed;
 
 		chip->param.update_now = false;
@@ -5449,7 +5494,7 @@ static int qpnp_qg_resume(struct device *dev)
 	chip->param.update_now = true;
 	schedule_delayed_work(&chip->soc_monitor_work, msecs_to_jiffies(MONITOR_SOC_WAIT_MS));
 
-	chip->force_shutdown = false;
+	chip->force_shutdown == false;
 	schedule_delayed_work(&chip->force_shutdown_work, msecs_to_jiffies(URGENT_DELAY_MS));
 	return 0;
 }
@@ -5683,7 +5728,7 @@ static int qpnp_qg_probe(struct platform_device *pdev)
 	chip->param.batt_soc = -EINVAL;
 	schedule_delayed_work(&chip->soc_monitor_work, msecs_to_jiffies(MONITOR_SOC_WAIT_MS));
 
-	chip->force_shutdown = false;
+	chip->force_shutdown == false;
 	schedule_delayed_work(&chip->force_shutdown_work, msecs_to_jiffies(URGENT_DELAY_MS));
 
 	qg_get_battery_capacity(chip, &soc);
@@ -5757,6 +5802,7 @@ static struct platform_driver qpnp_qg_driver = {
 	.shutdown	= qpnp_qg_shutdown,
 };
 
+
 static int __init early_parse_batt_profile_vendor_id(char *p)
 {
 	if (p) {
@@ -5769,6 +5815,7 @@ static int __init early_parse_batt_profile_vendor_id(char *p)
 	return 0;
 }
 early_param("androidboot.profile_vendor_id", early_parse_batt_profile_vendor_id);
+
 
 module_platform_driver(qpnp_qg_driver);
 
