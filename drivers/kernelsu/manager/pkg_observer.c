@@ -21,9 +21,9 @@
  * reuses code from: https://github.com/tiann/KernelSU/blob/v1.0.5/kernel/core_hook.c#L188
  */
 
-#ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
+#if defined(CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER) || defined(CONFIG_KSU_SUSFS_SUS_PATH)
 #include <linux/susfs.h>
-#endif // #ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
+#endif // shared uid filter headers
 
 static void *system_dir_inode_ptr = nullptr;
 
@@ -61,6 +61,10 @@ static noinline void ksu_rename_observer_slow(struct dentry *old_dentry, struct 
 	// Renew the priority uid bitmap filter
 	susfs_parse_priority_app_strings();
 #endif // #ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
+#ifdef CONFIG_KSU_SUSFS_SUS_PATH
+	// Renew the sus path uid bitmap filter
+	susfs_parse_sus_path_app_strings();
+#endif // #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 	return;
 }
 
@@ -114,6 +118,10 @@ static inline void ksu_rename_observer(struct dentry *old_dentry, struct dentry 
 	// Renew the priority uid bitmap filter
 	susfs_parse_priority_app_strings();
 #endif // #ifdef CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER
+#ifdef CONFIG_KSU_SUSFS_SUS_PATH
+	// Renew the sus path uid bitmap filter
+	susfs_parse_sus_path_app_strings();
+#endif // #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 	return;
 
 slow_path:
