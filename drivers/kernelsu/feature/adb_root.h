@@ -1,13 +1,15 @@
 #ifndef __KSU_H_ADB_ROOT
 #define __KSU_H_ADB_ROOT
+#include <asm/ptrace.h>
 
-#ifdef CONFIG_KSU_FEATURE_ADBROOT
+struct user_arg_ptr;
+
+long ksu_adb_root_handle_execve(struct pt_regs *regs);
+long ksu_adb_root_handle_execveat(struct pt_regs *regs);
+long ksu_adb_root_handle_execve_direct(const char *filename, struct user_arg_ptr *envp);
+
 void ksu_adb_root_init(void);
+
 void ksu_adb_root_exit(void);
-#else
-
-#define ksu_adb_root_execve(...) do { } while (0)
-
-#endif
 
 #endif

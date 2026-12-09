@@ -1,114 +1,148 @@
+#include <linux/compiler.h>
+#include <linux/version.h>
+#include <linux/slab.h>
+#include <linux/task_work.h>
+#include <linux/thread_info.h>
+#include <linux/seccomp.h>
+#include <linux/printk.h>
+#include <linux/sched.h>
+#include <linux/sched/signal.h>
+#include <linux/string.h>
+#include <linux/types.h>
+#include <linux/uaccess.h>
+#include <linux/uidgid.h>
 #ifdef CONFIG_KSU_SUSFS
 #include <linux/susfs_def.h>
-#endif // #ifdef CONFIG_KSU_SUSFS
+#include <linux/workqueue.h>
+#include "selinux/selinux.h"
+#endif
+
+#include "policy/allowlist.h"
+#include "hook/setuid_hook.h"
+#include "klog.h" // IWYU pragma: keep
+#include "manager/manager_identity.h"
+#include "infra/seccomp_cache.h"
+#include "supercall/supercall.h"
+#include "hook/tp_marker.h"
+#include "feature/kernel_umount.h"
+#include "feature/uts_view.h"
 
 #ifdef CONFIG_KSU_SUSFS
-static inline bool is_zygote_isolated_service_uid(uid_t uid)
-{
-    uid %= 100000;
-    return (uid >= 99000 && uid < 100000);
-}
-
-static inline bool is_zygote_normal_app_uid(uid_t uid)
-{
-    uid %= 100000;
-    return (uid >= 10000 && uid < 19999);
-}
-
-extern u32 susfs_zygote_sid;
-extern struct cred *ksu_cred;
 extern struct work_struct susfs_extra_works;
 
-struct susfs_handle_setuid_tw {
-    struct callback_head cb;
-};
-
-static void susfs_handle_setuid_tw_func(struct callback_head *cb)
+static void ksu_susfs_queue_extra_work(void)
 {
-    struct susfs_handle_setuid_tw *tw = container_of(cb, struct susfs_handle_setuid_tw, cb);
-    const struct cred *saved = override_creds(ksu_cred);
-
-    revert_creds(saved);
-    kfree(tw);
-}
-
-static void ksu_handle_extra_susfs_work(void)
-{
-    struct susfs_handle_setuid_tw *tw;
-
-    if (work_pending(&susfs_extra_works))
-        return;
-
-    tw = kzalloc(sizeof(*tw), GFP_ATOMIC);
-    if (!tw) {
-        pr_err("susfs: No enough memory\n");
-        return;
-    }
-
-    tw->cb.func = susfs_handle_setuid_tw_func;
     schedule_work(&susfs_extra_works);
-
-    int err = task_work_add(current, &tw->cb, TWA_RESUME);
-    if (err) {
-        kfree(tw);
-        pr_err("susfs: Failed adding task_work 'susfs_handle_setuid_tw', err: %d\n", err);
-    }
 }
-#endif // #ifdef CONFIG_KSU_SUSFS
 
-static __always_inline void ksu_handle_setresuid_cred(struct cred *new, const struct cred *old)
+static void ksu_susfs_mark_umounted(bool zygote_next)
 {
-	if (!new || !old)
-		return;
-
-	uid_t new_uid = ksu_get_uid_t(new->uid);
-	uid_t old_uid = ksu_get_uid_t(old->uid);
-
-	// old process is not root, ignore it.
-	if (unlikely(!!old_uid))
-		return;
-#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
-    // Check if spawned process is isolated service first, and force to do umount if so
-    if (is_zygote_isolated_service_uid(new_uid)) {
-        goto do_umount;
-    }
-#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
-
-	if (IS_ENABLED(CONFIG_KSU_DEBUG))
-		pr_info("handle_setresuid from %d to %d\n", old_uid, new_uid);
-
-	// we dont have those new fancy things upstream has
-	// lets just do the original thing where we disable seccomp
-	if (unlikely(is_uid_manager(new_uid)))
-		goto install_ksu_fd;
-
-	if (ksu_is_allow_uid_for_current(new_uid))
-		goto kill_seccomp;
-
-	// Handle kernel umount
-do_umount:
-    // Handle kernel umount
-    ksu_handle_umount(new, old);
-
-#ifdef CONFIG_KSU_SUSFS_SUS_PATH
-    //susfs_run_sus_path_loop(new_uid);
-#endif // #ifdef CONFIG_KSU_SUSFS_SUS_PATH
-
-#ifdef CONFIG_KSU_SUSFS
-    ksu_handle_extra_susfs_work();
-
+    susfs_set_current_proc_no_su();
     susfs_set_current_proc_umounted();
+    if (zygote_next)
+        susfs_set_current_proc_umounted_for_zygote_next();
+}
 
-    return;
-#endif // #ifdef CONFIG_KSU_SUSFS
-	return;
+static void ksu_handle_susfs_setresuid(uid_t old_uid, uid_t new_uid, bool zygote_next)
+{
+    if (is_isolated_process(new_uid)) {
+        ksu_susfs_mark_umounted(zygote_next);
+        if (!zygote_next)
+            ksu_handle_umount(old_uid, new_uid);
+        ksu_susfs_queue_extra_work();
+        return;
+    }
 
-install_ksu_fd:
-	pr_info("install fd for manager: %d\n", new_uid);
-	ksu_install_fd();
+    if (unlikely(is_uid_manager(new_uid))) {
+        spin_lock_irq(&current->sighand->siglock);
+        ksu_seccomp_allow_cache(current->seccomp.filter, __NR_reboot);
+        ksu_set_task_tracepoint_flag(current);
+        spin_unlock_irq(&current->sighand->siglock);
 
-kill_seccomp:
-	disable_seccomp();
-	set_thread_flag(TIF_KSU_MANAGED); // sucompat fast-path
-	return;
+        ksu_install_fd();
+        return;
+    }
+
+    if (likely((is_appuid(new_uid) || new_uid == WEBVIEW_ZYGOTE_UID) && ksu_uid_should_umount(new_uid))) {
+        ksu_susfs_mark_umounted(zygote_next);
+        if (!zygote_next)
+            ksu_handle_umount(old_uid, new_uid);
+        ksu_susfs_queue_extra_work();
+        return;
+    }
+
+    if (ksu_is_allow_uid_for_current(new_uid)) {
+        if (current->seccomp.mode == SECCOMP_MODE_FILTER && current->seccomp.filter) {
+            spin_lock_irq(&current->sighand->siglock);
+            ksu_seccomp_allow_cache(current->seccomp.filter, __NR_reboot);
+            spin_unlock_irq(&current->sighand->siglock);
+        }
+        return;
+    }
+
+    susfs_set_current_proc_no_su();
+}
+#endif
+
+int ksu_handle_setresuid(uid_t ruid, uid_t euid, uid_t suid)
+{
+    (void)suid;
+#ifdef CONFIG_KSU_SUSFS
+    uid_t old_uid = current_uid().val;
+
+    if (susfs_is_current_zygote_domain())
+        ksu_handle_susfs_setresuid(old_uid, ruid, false);
+    else if (susfs_is_current_zygote_next_domain())
+        ksu_handle_susfs_setresuid(old_uid, ruid, true);
+    else
+        return 0;
+
+    ksu_uts_view_on_setresuid(old_uid, ruid);
+    return 0;
+#else
+    uid_t old_uid = ruid;
+    uid_t new_uid = euid;
+
+    // we rely on the fact that zygote always call setresuid(3) with same uids
+
+    if (unlikely(is_uid_manager(new_uid))) {
+        spin_lock_irq(&current->sighand->siglock);
+        ksu_seccomp_allow_cache(current->seccomp.filter, __NR_reboot);
+        ksu_set_task_tracepoint_flag(current);
+        spin_unlock_irq(&current->sighand->siglock);
+
+        ksu_install_fd();
+        ksu_uts_view_on_setresuid(old_uid, new_uid);
+        return 0;
+    }
+
+    if (ksu_is_allow_uid_for_current(new_uid)) {
+        if (current->seccomp.mode == SECCOMP_MODE_FILTER && current->seccomp.filter) {
+            spin_lock_irq(&current->sighand->siglock);
+            ksu_seccomp_allow_cache(current->seccomp.filter, __NR_reboot);
+            spin_unlock_irq(&current->sighand->siglock);
+        }
+        ksu_set_task_tracepoint_flag(current);
+    } else {
+        ksu_clear_task_tracepoint_flag_if_needed(current);
+    }
+
+    // Handle kernel umount
+    ksu_handle_umount(old_uid, new_uid);
+
+    ksu_uts_view_on_setresuid(old_uid, new_uid);
+
+    return 0;
+#endif
+}
+
+void __init ksu_setuid_hook_init(void)
+{
+    ksu_kernel_umount_init();
+}
+
+void __exit ksu_setuid_hook_exit(void)
+{
+    pr_info("ksu_core_exit\n");
+    ksu_kernel_umount_exit();
 }
