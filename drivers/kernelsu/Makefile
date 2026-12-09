@@ -28,7 +28,6 @@ ccflags-y += -DFINASU_TRUSTED_SIZE=0x2cc
 ccflags-y += -DFINASU_TRUSTED_HASH=\"2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458\"
 ccflags-y += -DKSU_PRESET_MANAGER_MASK=0xff
 ccflags-y += -I$(srctree)/drivers/kernelsu -I$(srctree)/drivers/kernelsu/include
-ccflags-y += -include $(srctree)/include/uapi/asm-generic/errno.h
 ccflags-y += -Wno-declaration-after-statement -Wno-int-conversion -Wno-missing-prototypes
 ccflags-y += -Wno-strict-prototypes -Wno-unused-function
 
@@ -211,8 +210,6 @@ endif
 # we skip gnu2x here due to its inconsistency
 ccflags-y += $(call cc-option, -std=gnu11)
 ccflags-y += $(call cc-option, -std=gnu17)
-ccflags-y += $(call cc-option, -std=gnu23)
-ccflags-y += $(call cc-option, -std=gnu2y)
 
 #ifeq ($(shell $(CC) -v 2>&1 | grep -q 'clang'; echo $$?),0)
 # $(info -- KernelSU/CC: clang!)
