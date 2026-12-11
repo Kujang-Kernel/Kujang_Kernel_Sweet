@@ -15,7 +15,7 @@ Berdasarkan **Strixotic-personal** di tree **Linux 4.14.357**.
 | Defconfig | `arch/arm64/configs/vendor/sweet_defconfig` |
 | SUSFS | **v2.4.0 full** (uid-filter), sudah di 13 branch aktif |
 | KSU | snapshot mandiri 106 file, dukungan 8 manager — sumber: `Kujang-Kernel/Kujang-KernelSU-SUSFS` |
-| Reporting FinaSU | **`v2.4.0-33447`** di `kujang_susfs_full`, `kujang_miui`, `Kujang-X-Personal`; `kujang_charge` tetap `v1.8.3-33247` |
+| Reporting FinaSU | dipin, tidak dipublikasikan di sini |
 | Turbo charging | `K6_CHARGE` + `cp_qc30` Spiteful — ada di `kujang_susfs_full` & `kujang_miui` |
 
 ## Fitur
@@ -49,4 +49,6 @@ Flash ZIP AnyKernel3 dari recovery. Untuk uji pertama, pilih DTBO **stock** (buk
 - **Strixotic-personal** — base kernel
 - **osm0sis** — AnyKernel3
 - **Dakkshesh** — Kprofiles
+- **@MasMasBertelur** — kontribusi & dukungan
+- **@slipzsix** — kontribusi & dukungan
 - **Qualcomm / Xiaomi / LineageOS** — upstream kernel sources
