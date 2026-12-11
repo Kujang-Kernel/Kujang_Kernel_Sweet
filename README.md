@@ -3,50 +3,46 @@
 [![Telegram](https://img.shields.io/badge/Telegram-Kujang%20Project-2AABEE?logo=telegram&logoColor=white)](https://t.me/kujang_project)
 [![Build](https://github.com/Kujang-Kernel/Kujang_Kernel_Sweet/actions/workflows/Kujang_Beta.yml/badge.svg?branch=Kujang_Beta)](https://github.com/Kujang-Kernel/Kujang_Kernel_Sweet/actions/workflows/Kujang_Beta.yml)
 
-Custom kernel for **Redmi Note 10 Pro** (`sweet` / `sweetin`) — Snapdragon 732G (SM7150), Android 11–17.
+Custom kernel untuk **Redmi Note 10 Pro** (`sweet` / `sweetin`, M2101K6G) — Snapdragon 732G / **SM7150**, Android **11–17**.
+Berdasarkan **Strixotic-personal** di tree **Linux 4.14.357**.
 
-**Kujang Kernel** is based on **Strixotic-personal**, built on the Linux 4.14 tree. It keeps the clean and minimal philosophy of its base, with Kujang branding, a dedicated build pipeline, and device-specific tweaks.
+## Status saat ini
 
-> **Base:** Strixotic-personal · **Kernel:** `4.14.357-Kujang-Beta` · **Device:** sweet
+| Item | Nilai |
+| --- | --- |
+| Versi kernel | `4.14.357-Kujang-X` |
+| Toolchain build | Neutron Clang `10032024` (**Clang 19**) + GCC greenforce-project |
+| Defconfig | `arch/arm64/configs/vendor/sweet_defconfig` |
+| SUSFS | **v2.4.0 full** (uid-filter), sudah di 13 branch aktif |
+| KSU | snapshot mandiri 106 file, dukungan 8 manager — sumber: `Kujang-Kernel/Kujang-KernelSU-SUSFS` |
+| Reporting FinaSU | **`v2.4.0-33447`** di `kujang_susfs_full`, `kujang_miui`, `Kujang-X-Personal`; `kujang_charge` tetap `v1.8.3-33247` |
+| Turbo charging | `K6_CHARGE` + `cp_qc30` Spiteful — ada di `kujang_susfs_full` & `kujang_miui` |
 
-## Highlights
+## Fitur
 
-- Based on **Strixotic-personal** (Linux 4.14.357)
-- **Kprofiles** — four switchable profiles through `/sys/kernel/kprofiles/kp_mode`:
-
-  | Mode | Profile |
-  | ---- | ------- |
-  | 0 | Disabled |
-  | 1 | Battery Saver |
-  | 2 | Balanced |
-  | 3 | Performance |
-
-  Auto profile switching on screen-off can be toggled at runtime via `/sys/module/kprofiles/parameters/auto_kp`.
-
-- **90 Hz DTBO** selector inside the flashable ZIP (volume keys in recovery)
-- **KernelSU / NoMount** support — CI builds both `KSU-AOSP` and `Non-KSU` variants
-- AnyKernel3 packaging from [Kujang-Kernel/Anykernel3](https://github.com/Kujang-Kernel/Anykernel3) (branch `Kujang-Kernel`)
-- Thermally aware charging and DVFS — mitigation tables are kept intentionally for safety
+- **Kprofiles** — toggle via `/sys/kernel/kprofiles/kp_mode`; `0/1/2` → `schedutil` (ROM), `3` → `vorpal` + gaming mode; layar mati → `powersave`.
+- **90 Hz DTBO** — pemilih di ZIP via volume key di recovery. Perbaikan warna **masih di branch uji `kujang_90hz`**, belum dipropagasi.
+- **KernelSU / NoMount** — build menghasilkan varian `KSU-AOSP` dan `Non-KSU`.
+- **AnyKernel3** dari [Kujang-Kernel/Anykernel3](https://github.com/Kujang-Kernel/Anykernel3) (branch `Kujang-Kernel`).
+- **Sensor SSC** — perbaikan untuk AOSP A11/12/13 sedang diuji di branch `kujang_ssc_test`.
 
 ## Build
 
-GitHub Actions workflow: `.github/workflows/Kujang_Beta.yml` (manual `workflow_dispatch`).
-
-- **Toolchain:** Clang 17.0.0 (ZyCromerZ) + GCC from greenforce-project
-- **Defconfig:** `arch/arm64/configs/vendor/sweet_defconfig`
-- **Output:** `Kujang-Beta_<build_type>-<branch>-<timestamp>.zip`
-
-For local builds, run `./build.sh`.
+Workflow: `.github/workflows/Kujang_Beta.yml` (manual `workflow_dispatch`).
+Output: `Kujang-X_<variant>-<branch>-<timestamp>.zip`.
 
 ## Flash
 
-Flash the AnyKernel3 ZIP from recovery. Wipe cache before the first boot after flashing.
+Flash ZIP AnyKernel3 dari recovery. Untuk uji pertama, pilih DTBO **stock** (bukan 90 Hz).
 
-## Community
+## Distribusi & komunikasi
 
-Join the discussion, ask questions, and get build updates:
+- Download: [SourceForge / Kujang Project](https://sourceforge.net/projects/kujang-project/files/Kernel%20Sweet/) — **upload manual**.
+- Changelog & live tracker: grup Telegram **Ngacapruk**; diskusi: [@kujang_project](https://t.me/kujang_project).
 
-- Telegram: [@kujang_project](https://t.me/kujang_project)
+## Port 6.1 (eksperimen, terpisah)
+
+`Kujang-Kernel/Kujang-6.1` — GKI 6.1.182, panel/touch/audio/thermal/WiFi/BT sudah ter-compile, tapi **belum boot** (mentok splashscreen). Bukan build harian.
 
 ## Credits
 
@@ -54,5 +50,3 @@ Join the discussion, ask questions, and get build updates:
 - **osm0sis** — AnyKernel3
 - **Dakkshesh** — Kprofiles
 - **Qualcomm / Xiaomi / LineageOS** — upstream kernel sources
-
-<!-- workflow refresh -->
