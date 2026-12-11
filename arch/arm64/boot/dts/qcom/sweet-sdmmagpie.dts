@@ -21,3 +21,11 @@
 	compatible = "qcom,sdmmagpie-qrd", "qcom,sdmmagpie", "qcom,qrd";
 	qcom,board-id = <46 0>;
 };
+
+/ {
+	ssc_sensors: qcom,msm-ssc-sensors {
+		compatible = "qcom,msm-ssc-sensors";
+		status = "okay";
+		qcom,firmware-name = "slpi";
+	};
+};
