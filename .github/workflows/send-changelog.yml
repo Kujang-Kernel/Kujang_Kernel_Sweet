@@ -1,0 +1,33 @@
+name: Send Kujang English Changelog
+
+on:
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Send changelog to Telegram group
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          cat > message.txt <<'EOF'
+          #Kujang #Kernel #SM6150 #Sweet
+          Kujang Kernel - Changelog 12/12/26
+
+          • KernelSU UAPI 7 is now enabled on all production branches: Kujang X, Kujang X MIUI, and Kujang X Personal.
+          • Full UID-policy support ported (snapshot + event-fd), not only the UAPI surface.
+          • SUSFS symbol hiding re-synced from the GKI 5.10 source: exact symbol matching, updated hidden-symbol list, and all new UAPI 7 symbols included.
+          • Fixed the KSTAT_SPOOF_CTIME_TV_SEC macro and explicitly enabled CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS.
+          • Verified on the test build: the banking app detection issue (SeBank) is gone.
+          • FinaSU reporting: v2.4.0-33594.
+          • Builds: KSU-AOSP succeeded on all three branches. Non-KSU succeeded for susfs_full and MIUI; Personal Non-KSU is rebuilding after a transient package mirror error (not a code issue).
+          • Build artifacts are available from the GitHub Actions runs. SourceForge uploads remain manual and are not done yet.
+
+          By @Zain_servicer
+          Follow @Tobrut_Exotic
+          EOF
+          curl -fsS -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT}" \
+            --data-urlencode "text@message.txt"
