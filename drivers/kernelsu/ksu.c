@@ -107,6 +107,7 @@
 #endif
 
 // unity build
+#include "policy/uid_policy.h"
 #include "policy/allowlist.c"
 #include "policy/app_profile.c"
 #include "policy/feature.c"
