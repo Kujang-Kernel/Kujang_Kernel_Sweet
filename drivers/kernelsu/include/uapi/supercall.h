@@ -257,10 +257,44 @@ static const __u32 KSU_IOCTL_GET_UID_POLICY_EVENT_FD = _IOW('K', 25, struct ksu_
 
 
 /* Kujang/FinaSU downstream ABI retained */
+#define KSU_GET_INFO_FLAG_HOOK_TRACEPOINT	(1U << 6)
+#define KSU_GET_INFO_FLAG_HOOK_SUSFS_INLINE	(1U << 7)
+#define KSU_GET_INFO_FLAG_HOOK_READY		(1U << 8)
+
+struct ksu_get_hook_mode_cmd {
+	char mode[16];
+};
+
+struct ksu_get_version_tag_cmd {
+	char tag[32];
+};
+
 #define KSU_FULL_VERSION_STRING 255
+
+struct ksu_get_full_version_cmd {
+	char version_full[KSU_FULL_VERSION_STRING];
+};
+
+/* FinaSU uses a 64-byte command 29 variant */
 struct ksu_get_full_version_cmd_legacy {
 	char version_full[64];
 };
+
+struct ksu_manager_entry {
+	__u32 uid;
+	__u8 signature_index;
+} __attribute__((packed));
+
+struct ksu_get_managers_cmd {
+	__u16 count; /* Input / Output: number of managers in array */
+	__u16 total_count; /* Output: total number of managers in requested list */
+	struct ksu_manager_entry managers[]; /* Output: array of active managers */
+} __attribute__((packed));
+
+struct ksu_hook_type_cmd {
+	char hook_type[32];
+};
+
 static const __u32 KSU_IOCTL_GET_HOOK_MODE = _IOC(_IOC_READ, 'K', 98, 0);
 static const __u32 KSU_IOCTL_GET_VERSION_TAG = _IOC(_IOC_READ, 'K', 99, 0);
 static const __u32 KSU_IOCTL_GET_FULL_VERSION = _IOC(_IOC_READ, 'K', 100, 0);
