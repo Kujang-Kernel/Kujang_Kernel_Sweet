@@ -935,9 +935,11 @@ out:
 	return ret;
 }
 
+#include "policy/uid_policy.h"
+
 static int do_check_fastbootd(void __user *arg) { return -ENOSYS; }
-static int do_get_uid_policy_snapshot(void __user *arg) { return -ENOSYS; }
-static int do_get_uid_policy_event_fd(void __user *arg) { return -ENOSYS; }
+static int do_get_uid_policy_snapshot(void __user *arg) { return ksu_uid_policy_get_snapshot(arg); }
+static int do_get_uid_policy_event_fd(void __user *arg) { return ksu_uid_policy_get_event_fd(arg); }
 
 // IOCTL handlers mapping table
 static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
