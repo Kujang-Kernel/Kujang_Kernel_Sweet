@@ -23,34 +23,34 @@
  * ============================================================================ */
 
 /* These should be implemented based on your current Kujang KernelSU codebase */
-int ksu_grant_root(void __user *arg) { return -ENOSYS; }
-int ksu_get_info(void __user *arg) { return -ENOSYS; }
-int ksu_report_event(void __user *arg) { return -ENOSYS; }
-int ksu_set_sepolicy(void __user *arg) { return -ENOSYS; }
-int ksu_check_safemode(void __user *arg) { return -ENOSYS; }
-int ksu_new_get_allow_list(void __user *arg) { return -ENOSYS; }
-int ksu_new_get_deny_list(void __user *arg) { return -ENOSYS; }
-int ksu_uid_granted_root(void __user *arg) { return -ENOSYS; }
-int ksu_uid_should_umount(void __user *arg) { return -ENOSYS; }
-int ksu_get_manager_appid(void __user *arg) { return -ENOSYS; }
-int ksu_get_app_profile(void __user *arg) { return -ENOSYS; }
-int ksu_set_app_profile(void __user *arg) { return -ENOSYS; }
-int ksu_get_feature(void __user *arg) { return -ENOSYS; }
-int ksu_set_feature(void __user *arg) { return -ENOSYS; }
-int ksu_get_wrapper_fd(void __user *arg) { return -ENOSYS; }
-int ksu_manage_mark(void __user *arg) { return -ENOSYS; }
-int ksu_nuke_ext4_sysfs(void __user *arg) { return -ENOSYS; }
-int ksu_add_try_umount(void __user *arg) { return -ENOSYS; }
-int ksu_set_init_pgrp(void) { return -ENOSYS; }
-int ksu_get_sulog_fd(void __user *arg) { return -ENOSYS; }
-int ksu_disable_escape_to_root(void) { return -ENOSYS; }
-int ksu_lookup_symbols(void __user *arg) { return -ENOSYS; }
-int ksu_get_hook_mode(void __user *arg) { return -ENOSYS; }
-int ksu_get_version_tag(void __user *arg) { return -ENOSYS; }
-int ksu_get_full_version(void __user *arg) { return -ENOSYS; }
-int ksu_hook_type(void __user *arg) { return -ENOSYS; }
-int ksu_get_managers(void __user *arg) { return -ENOSYS; }
-int ksu_get_full_version_finasu(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_grant_root(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_get_info(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_report_event(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_set_sepolicy(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_check_safemode(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_new_get_allow_list(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_new_get_deny_list(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_uid_granted_root(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_uid_should_umount(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_get_manager_appid(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_get_app_profile(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_set_app_profile(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_get_feature(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_set_feature(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_get_wrapper_fd(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_manage_mark(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_nuke_ext4_sysfs(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_add_try_umount(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_set_init_pgrp(void) { return -ENOSYS; }
+int ksu_ioctl_get_sulog_fd(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_disable_escape_to_root(void) { return -ENOSYS; }
+int ksu_ioctl_lookup_symbols(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_get_hook_mode(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_get_version_tag(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_get_full_version(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_hook_type(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_get_managers(void __user *arg) { return -ENOSYS; }
+int ksu_ioctl_get_full_version_finasu(void __user *arg) { return -ENOSYS; }
 
 /* ============================================================================
  * UAPI 7 New Handlers
@@ -128,7 +128,7 @@ u64 ksu_uid_policy_get_current_generation(void)
  * IOCTL 23: CHECK_FASTBOOTD
  * Check if fastbootd rescue was requested (e.g. via property or file marker)
  */
-int ksu_check_fastbootd(void __user *arg)
+int ksu_ioctl_check_fastbootd(void __user *arg)
 {
     struct ksu_check_fastbootd_cmd cmd;
 
@@ -150,7 +150,7 @@ int ksu_check_fastbootd(void __user *arg)
  * Returns all recorded UID policies except default (UID 9999).
  * Userspace can poll generation to detect changes.
  */
-int ksu_get_uid_policy_snapshot(void __user *arg)
+int ksu_ioctl_get_uid_policy_snapshot(void __user *arg)
 {
     struct ksu_get_uid_policy_snapshot_cmd cmd;
     struct ksu_uid_policy_entry *entry;
@@ -213,7 +213,7 @@ out:
  * IOCTL 25: GET_UID_POLICY_EVENT_FD
  * Returns a CLOEXEC fd. poll reports POLLIN when generation changes.
  */
-int ksu_get_uid_policy_event_fd(void __user *arg)
+int ksu_ioctl_get_uid_policy_event_fd(void __user *arg)
 {
     struct ksu_get_uid_policy_event_fd_cmd cmd;
     int fd;
