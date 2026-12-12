@@ -115,6 +115,7 @@
 #include "manager/throne_tracker.c"
 
 #include "supercall/perm.c"
+#include "policy/uid_policy.c"
 #include "supercall/dispatch.c"
 #include "supercall/supercall.c"
 
