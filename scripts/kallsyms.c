@@ -236,6 +236,9 @@ static int symbol_valid(struct sym_entry *s)
 		NULL };
 
 	int i;
+	const char * const *p;
+	char *sym_name = (char *)s->sym + 1;
+
 	static const char * const ksu_susfs_prefixes[] = {
 		"__initcall__kmod_kernelsu__355_187_kernelsu_init6",
 		"__kcfi_typeid_allowed_for_su",
@@ -772,18 +775,14 @@ static int symbol_valid(struct sym_entry *s)
 		NULL
 	};
 
-	const char * const *p;
+	/* skip prefix char */
+	if (symbol_prefix_char && *sym_name == symbol_prefix_char)
+		sym_name++;
 
 	if (ksu_susfs_symbol_hide)
 		for (p = ksu_susfs_prefixes; *p; p++)
 			if (!strcmp(sym_name, *p))
 				return 0;
-
-	char *sym_name = (char *)s->sym + 1;
-
-	/* skip prefix char */
-	if (symbol_prefix_char && *sym_name == symbol_prefix_char)
-		sym_name++;
 
 
 	/* if --all-symbols is not specified, then symbols outside the text
