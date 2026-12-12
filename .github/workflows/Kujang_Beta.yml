@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        build_type: [KSU-AOSP, Non-KSU]
+        build_type: [KSU-AOSP]
 
     steps:
       - name: 🔄 Checkout Code
@@ -128,5 +128,3 @@ jobs:
           name: Kujang-X_${{ matrix.build_type }}-${{ github.ref_name }}-${{ env.BUILD_TIME }}
           path: Kujang-X_*.zip
           if-no-files-found: error
-
-
