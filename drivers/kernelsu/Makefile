@@ -3,6 +3,7 @@
 obj-$(CONFIG_KSU) := kernelsu.o
 kernelsu-y := ksu.o
 
+CFLAGS_ksu.o += -I$(srctree)/drivers/kernelsu/include
 CFLAGS_ksu.o += -I$(srctree)/security/selinux -I$(srctree)/security/selinux/include
 CFLAGS_ksu.o += -I$(objtree)/security/selinux
 
