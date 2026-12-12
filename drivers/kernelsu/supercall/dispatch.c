@@ -863,9 +863,6 @@ static int do_disable_escape_to_root(void __user *arg)
  */
 static int do_lookup_symbols(void __user *arg)
 
-static int do_check_fastbootd(void __user *arg) { return -ENOSYS; }
-static int do_get_uid_policy_snapshot(void __user *arg) { return -ENOSYS; }
-static int do_get_uid_policy_event_fd(void __user *arg) { return -ENOSYS; }
 {
 	struct ksu_lookup_symbols_cmd cmd;
 	const u64 __user *unames;
@@ -937,6 +934,10 @@ out:
 	kvfree(addrs);
 	return ret;
 }
+
+static int do_check_fastbootd(void __user *arg) { return -ENOSYS; }
+static int do_get_uid_policy_snapshot(void __user *arg) { return -ENOSYS; }
+static int do_get_uid_policy_event_fd(void __user *arg) { return -ENOSYS; }
 
 // IOCTL handlers mapping table
 static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
