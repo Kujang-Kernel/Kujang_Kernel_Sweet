@@ -1,0 +1,42 @@
+name: Send Kujang Changelog With Banner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Send banner + changelog to Telegram group
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          cat > caption.txt <<'EOF'
+          #Kujang #Kernel #SM6150 #Sweet
+          Kujang Kernel | Android 13 - 17
+          Updated: 12/12/26
+          ▪️[Download](https://sourceforge.net/projects/kujang-project/files/Kernel%20Sweet/)
+
+          Changelog
+          • KernelSU UAPI 7 is now enabled on all production builds: Kujang X, Kujang X MIUI, and Kujang X Personal.
+          • Full UID-policy support ported (snapshot + event-fd), not just the UAPI surface.
+          • SUSFS symbol hiding re-synced from the GKI 5.10 source: exact symbol matching, updated hidden-symbol list, and all new UAPI 7 symbols included.
+          • Fixed the ctime kstat spoof macro and enabled SUSFS symbol hiding explicitly in the defconfig.
+          • Banking app detection (SeBank) verified fixed on the test build.
+          • FinaSU reporting: v2.4.0-33594.
+          • Builds: KSU-AOSP and Non-KSU succeeded on all three branches.
+
+          Special thanks to @MasMasBertelur, @slipzsix and @AmbadeuZ - your encouragement keeps me going 😊
+
+          By @Zain_servicer
+          Follow @Tobrut_Exotic
+          EOF
+          curl -fsS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" \
+            -F "chat_id=${CHAT}" \
+            -F "photo=@telegram/banner.jpg" \
+            -F "parse_mode=Markdown" \
+            -F "caption=$(cat caption.txt)"
