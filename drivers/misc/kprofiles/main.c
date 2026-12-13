@@ -392,19 +392,19 @@ static struct kobj_attribute kp_mode_attribute =
  *
  * All transitions must be deterministic: a toggle from Performance
  * (vorpal) to any lower mode has to restore the ROM default governor.
- * The ROM default is schedutil, so modes 0/1/2 all select it explicitly.
+ * Modes 0/1 use the ROM default (schedutil), Balanced (2) uses moonbeam.
  * Screen-off is handled separately in kp_switch_governors().
  *
  *   0 (Disabled)   -> schedutil (ROM default)
  *   1 (Battery)    -> schedutil (ROM default, smooth)
- *   2 (Balanced)   -> schedutil
+ *   2 (Balanced)   -> moonbeam
  *   3 (Performance)-> vorpal
  */
 #ifdef CONFIG_CPU_FREQ
 static const char *kp_governor_map[] = {
 	[0] = "schedutil",
 	[1] = "schedutil",
-	[2] = "schedutil",
+	[2] = "moonbeam",
 	[3] = "vorpal",
 };
 
