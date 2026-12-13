@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        build_type: [KSU-AOSP]
+        build_type: [Non-KSU]
 
     steps:
       - name: 🔄 Checkout Code
