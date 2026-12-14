@@ -68,6 +68,6 @@ void ksu_seccomp_allow_cache(struct seccomp_filter *filter, int nr)
 }
 
 #else
-void ksu_seccomp_clear_cache(void *filter, int nr) {}
-void ksu_seccomp_allow_cache(void *filter, int nr) {}
+void ksu_seccomp_clear_cache(struct seccomp_filter *filter, int nr) {}
+void ksu_seccomp_allow_cache(struct seccomp_filter *filter, int nr) {}
 #endif
