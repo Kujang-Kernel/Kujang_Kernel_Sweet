@@ -29,6 +29,7 @@ u64 ksu_uid_policy_generation(void)
 
 void ksu_uid_policy_changed(void)
 {
+    lockdep_assert_held(&ksu_uid_policy_mutex);
     atomic64_inc(&policy_generation);
 }
 
