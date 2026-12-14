@@ -5,7 +5,6 @@
 
 #ifdef __aarch64__
 
-#include <linux/version.h>
 #include "../patch_memory.h"
 #include "klog.h" // IWYU pragma: keep
 #include "linux/cpumask.h"
@@ -70,11 +69,7 @@ unsigned long phys_from_virt(unsigned long addr, int *err)
     if (!pte_present(*pte))
         goto fail;
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0)
     return __pte_to_phys(*pte) + ((addr & ~PAGE_MASK));
-#else
-    return PFN_PHYS(pte_pfn(*pte)) + ((addr & ~PAGE_MASK));
-#endif
 
 fail:
     *err = -ENOENT;
@@ -97,7 +92,7 @@ fail:
 #define ksu_flush_icache(start, end) caches_clean_inval_pou(start, end)
 #else
 #define ksu_flush_dcache(start, sz) __flush_dcache_area((void *)start, sz)
-#define ksu_flush_icache(start, end) flush_icache_range(start, end)
+#define ksu_flush_icache(start, end) __flush_icache_range(start, end)
 #endif
 
 struct patch_text_info {
@@ -141,11 +136,7 @@ static int ksu_patch_text_nosync(void *dst, void *src, size_t len, int flags)
 
     void *map = set_fixmap_offset(FIX_TEXT_POKE0, phy);
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0)
     ret = (int)copy_to_kernel_nofault(map, src, len);
-#else
-    ret = (int)probe_kernel_write(map, src, len);
-#endif
 
     clear_fixmap(FIX_TEXT_POKE0);
 

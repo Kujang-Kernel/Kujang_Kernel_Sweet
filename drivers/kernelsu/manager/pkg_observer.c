@@ -11,8 +11,6 @@
 #include "klog.h" // IWYU pragma: keep
 #include "manager/throne_tracker.h"
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0)
-
 #define MASK_SYSTEM (FS_CREATE | FS_MOVE | FS_EVENT_ON_CHILD)
 
 struct watch_dir {
@@ -164,8 +162,3 @@ void __exit ksu_observer_exit(void)
     fsnotify_destroy_group(g);
     pr_info("observer exit done\n");
 }
-
-#else
-int ksu_observer_init(void) { return 0; }
-void ksu_observer_exit(void) {}
-#endif
