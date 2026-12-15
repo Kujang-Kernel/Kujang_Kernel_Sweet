@@ -18,16 +18,14 @@ jobs:
           cat > caption.txt <<'EOF'
           #Kujang #Kernel #SM6150 #Sweet
           Kujang Kernel | Android 13 - 17
-          Updated: 13/12/26
+          Updated: 16/12/26
           ▪️[Download](https://sourceforge.net/projects/kujang-project/files/Kernel%20Sweet/)
 
           Kujang X Changelog
-          • KernelSU UAPI 7 is now live on all production builds: Kujang X, Kujang X MIUI and Kujang X Personal.
-          • Full UID-policy support (snapshot + event-fd), not just the UAPI surface.
-          • SUSFS symbol hiding re-synced from the GKI 5.10 source: exact symbol matching, updated hidden-symbol list and all new UAPI 7 symbols included. Banking app detection (SeBank) verified fixed.
-          • New "no kprofil" branch: kprofiles disabled for users who prefer manual governor control in TCCM, fully manual even when the screen is off.
-          • New "moonbeam" branch: Balanced profile now uses the moonbeam governor, Performance stays on vorpal.
-          • FinaSU reporting: v2.4.0-33594.
+          • FinaSU reporting updated to v2.4.1-33602 on all four 4.14 branches: Kujang X, Kujang X MIUI, Kujang X Personal and no-kprofil.
+          • KernelSU UAPI 7 and full UID-policy support stay enabled, with fresh SUSFS symbol hiding from GKI 5.10. Banking app detection (SeBank) verified fixed.
+          • New "balanced vorpal" branch: Balanced now uses the vorpal governor without gaming mode, while Performance keeps vorpal + gaming mode - a clearer difference between the two profiles.
+          • Existing options remain: "no kprofil" for fully manual governor control in TCCM, and "moonbeam" with moonbeam as the Balanced governor.
           • Builds: KSU-AOSP and Non-KSU available on all production branches.
 
           Special thanks to @MasMasBertelur, @slipzsix and @AmbadeuZ - your encouragement keeps me going 😊
@@ -35,6 +33,7 @@ jobs:
           By @Zain_servicer
           Follow @Tobrut_Exotic
           EOF
+F
           curl -fsS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" \
             -F "chat_id=${CHAT}" \
             -F "photo=@telegram/banner.jpg" \
