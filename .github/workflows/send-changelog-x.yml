@@ -33,7 +33,6 @@ jobs:
           By @Zain_servicer
           Follow @Tobrut_Exotic
           EOF
-F
           curl -fsS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" \
             -F "chat_id=${CHAT}" \
             -F "photo=@telegram/banner.jpg" \
