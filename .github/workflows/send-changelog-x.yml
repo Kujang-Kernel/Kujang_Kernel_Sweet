@@ -21,12 +21,13 @@ jobs:
           Updated: 16/12/26
           ▪️[Download](https://sourceforge.net/projects/kujang-project/files/Kernel%20Sweet/)
 
-          Kujang X Changelog
-          • FinaSU reporting updated to v2.4.1-33602 on all four 4.14 branches: Kujang X, Kujang X MIUI, Kujang X Personal and no-kprofil.
-          • KernelSU UAPI 7 and full UID-policy support stay enabled, with fresh SUSFS symbol hiding from GKI 5.10. Banking app detection (SeBank) verified fixed.
-          • New "balanced vorpal" branch: Balanced now uses the vorpal governor without gaming mode, while Performance keeps vorpal + gaming mode - a clearer difference between the two profiles.
-          • Existing options remain: "no kprofil" for fully manual governor control in TCCM, and "moonbeam" with moonbeam as the Balanced governor.
-          • Builds: KSU-AOSP and Non-KSU available on all production branches.
+          Kujang X Personal - Multi Governor Update
+          • FinaSU reporting: v2.4.1-33602.
+          • New per-cluster governor setup: Balanced = moonbeam on little CPUs (cpu0-5) + vorpal daily on big CPUs (cpu6-7).
+          • Performance = schedutil on little CPUs + vorpal gaming on big CPUs. Gaming band is off in Balanced and on in Performance.
+          • Screen-off drops both clusters to powersave for standby saving.
+          • KernelSU UAPI 7, full UID-policy support and fresh SUSFS symbol hiding from GKI 5.10 remain enabled. Banking app detection (SeBank) verified safe.
+          • Builds: KSU-AOSP and Non-KSU.
 
           Special thanks to @MasMasBertelur, @slipzsix and @AmbadeuZ - your encouragement keeps me going 😊
 
