@@ -7,6 +7,10 @@
 
 struct inode_security_struct;
 
+/* 4.14 SELinux globals (used when KSU_COMPAT_USE_SELINUX_STATE is off). */
+extern int selinux_enforcing;
+extern int selinux_disabled;
+
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)) || defined(KSU_COMPAT_HAS_SELINUX_STATE)
 #define KSU_COMPAT_USE_SELINUX_STATE
 #endif
