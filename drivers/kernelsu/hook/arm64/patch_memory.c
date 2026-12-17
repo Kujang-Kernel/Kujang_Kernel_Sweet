@@ -1,1 +1,238 @@
-{"name":"patch_memory.c","path":"kernelsu/hook/arm64/patch_memory.c","sha":"7433236dc8280192cf3c89601b7e12a94e6ce090","size":8064,"url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/arm64/patch_memory.c?ref=main","html_url":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/arm64/patch_memory.c","git_url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/7433236dc8280192cf3c89601b7e12a94e6ce090","download_url":"https://raw.githubusercontent.com/Kujang-Kernel/KernelSU-Tiann-414/main/kernelsu/hook/arm64/patch_memory.c","type":"file","content":"LyogU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0yLjAtb25seSAqLwov\nKgogKiBDb3B5cmlnaHQgKEMpIDIwMjMgYm1heDEyMS4gQWxsIFJpZ2h0cyBS\nZXNlcnZlZC4KICovCgojaWZkZWYgX19hYXJjaDY0X18KCiNpbmNsdWRlIDxs\naW51eC92ZXJzaW9uLmg+CiNpbmNsdWRlICIuLi9wYXRjaF9tZW1vcnkuaCIK\nI2luY2x1ZGUgImtsb2cuaCIgLy8gSVdZVSBwcmFnbWE6IGtlZXAKI2luY2x1\nZGUgImxpbnV4L2NwdW1hc2suaCIKI2luY2x1ZGUgImxpbnV4L2dmcC5oIiAv\nLyBJV1lVIHByYWdtYToga2VlcAojaW5jbHVkZSAibGludXgvdWFjY2Vzcy5o\nIgojaW5jbHVkZSAibGludXgvc3RvcF9tYWNoaW5lLmgiCiNpbmNsdWRlICJh\nc20vY2FjaGVmbHVzaC5oIgojaW5jbHVkZSAiYXNtLWdlbmVyaWMvZml4bWFw\nLmgiCgovLyBodHRwczovL2dpdGh1Yi5jb20vZnVxaXVsdW8vb3ZvL2Jsb2Iv\nZjdkYTQxMTQ1OGU4N2QzMjQzOGRjMTRmY2U1YTMzMTNlZDBjOTY3ZS9vdm8v\nbW11aGFjay5jI0wyMQoKLy8gVHJhbnNsYXRlIGEga2VybmVsIHZpcnR1YWwg\nYWRkcmVzcyB0byBhIHBoeXNpY2FsIGFkZHJlc3MgYnkgd2Fsa2luZyB0aGUK\nLy8gaW5pdF9tbSBwYWdlIHRhYmxlcy4gUmV0dXJucyB0aGUgcGh5c2ljYWwg\nYWRkcmVzcyBvbiBzdWNjZXNzLCBvciB3cml0ZXMKLy8gYSBub24temVybyBl\ncnJvciB0byAqZXJyLiBDYWxsZXJzIG11c3QgY2hlY2sgKmVyciBiZWZvcmUg\ndXNpbmcgdGhlIHJlc3VsdCwKLy8gc2luY2UgcGh5c2ljYWwgYWRkcmVzcyAw\nIGlzIGEgdmFsaWQgYWRkcmVzcy4KdW5zaWduZWQgbG9uZyBwaHlzX2Zyb21f\ndmlydCh1bnNpZ25lZCBsb25nIGFkZHIsIGludCAqZXJyKQp7CiAgICBzdHJ1\nY3QgbW1fc3RydWN0ICptbSA9ICZpbml0X21tOwogICAgcGdkX3QgKnBnZDsK\nICAgIHA0ZF90ICpwNGQ7CiAgICBwdWRfdCAqcHVkOwogICAgcG1kX3QgKnBt\nZDsKICAgIHB0ZV90ICpwdGU7CgogICAgKmVyciA9IDA7CgogICAgcGdkID0g\ncGdkX29mZnNldChtbSwgYWRkcik7CiAgICBpZiAocGdkX25vbmUoKnBnZCkg\nfHwgcGdkX2JhZCgqcGdkKSkKICAgICAgICBnb3RvIGZhaWw7CgogICAgcDRk\nID0gcDRkX29mZnNldChwZ2QsIGFkZHIpOwogICAgaWYgKHA0ZF9ub25lKCpw\nNGQpIHx8IHA0ZF9iYWQoKnA0ZCkpCiAgICAgICAgZ290byBmYWlsOwojaWYg\nZGVmaW5lZChwNGRfbGVhZikKICAgIGlmIChwNGRfbGVhZigqcDRkKSkgewog\nICAgICAgIHJldHVybiBfX3A0ZF90b19waHlzKCpwNGQpICsgKChhZGRyICYg\nflA0RF9NQVNLKSk7CiAgICB9CiNlbmRpZgoKICAgIHB1ZCA9IHB1ZF9vZmZz\nZXQocDRkLCBhZGRyKTsKICAgIGlmIChwdWRfbm9uZSgqcHVkKSB8fCBwdWRf\nYmFkKCpwdWQpKQogICAgICAgIGdvdG8gZmFpbDsKI2lmIGRlZmluZWQocHVk\nX2xlYWYpCiAgICBpZiAocHVkX2xlYWYoKnB1ZCkpIHsKICAgICAgICByZXR1\ncm4gX19wdWRfdG9fcGh5cygqcHVkKSArICgoYWRkciAmIH5QVURfTUFTSykp\nOwogICAgfQojZW5kaWYKCiAgICBwbWQgPSBwbWRfb2Zmc2V0KHB1ZCwgYWRk\ncik7CiNpZiBkZWZpbmVkKHBtZF9sZWFmKQogICAgaWYgKHBtZF9sZWFmKCpw\nbWQpKSB7CiAgICAgICAgcmV0dXJuIF9fcG1kX3RvX3BoeXMoKnBtZCkgKyAo\nKGFkZHIgJiB+UE1EX01BU0spKTsKICAgIH0KI2VuZGlmCgogICAgaWYgKHBt\nZF9ub25lKCpwbWQpIHx8IHBtZF9iYWQoKnBtZCkpCiAgICAgICAgZ290byBm\nYWlsOwoKICAgIHB0ZSA9IHB0ZV9vZmZzZXRfa2VybmVsKHBtZCwgYWRkcik7\nCiAgICBpZiAoIXB0ZSkKICAgICAgICBnb3RvIGZhaWw7CiAgICBpZiAoIXB0\nZV9wcmVzZW50KCpwdGUpKQogICAgICAgIGdvdG8gZmFpbDsKCiNpZiBMSU5V\nWF9WRVJTSU9OX0NPREUgPj0gS0VSTkVMX1ZFUlNJT04oNSwgMCwgMCkKICAg\nIHJldHVybiBfX3B0ZV90b19waHlzKCpwdGUpICsgKChhZGRyICYgflBBR0Vf\nTUFTSykpOwojZWxzZQogICAgcmV0dXJuIFBGTl9QSFlTKHB0ZV9wZm4oKnB0\nZSkpICsgKChhZGRyICYgflBBR0VfTUFTSykpOwojZW5kaWYKCmZhaWw6CiAg\nICAqZXJyID0gLUVOT0VOVDsKICAgIHJldHVybiAwOwp9CgovLyBUaGlzIGZ1\nbmN0aW9uIGFwcGVhcnMgaW4gNS4xNDoKLy8gaHR0cHM6Ly9naXRodWIuY29t\nL3RvcnZhbGRzL2xpbnV4L2NvbW1pdC9mYWRlOWMyYzZlZTJiYWVhN2RmOGU2\nMDU5YjNmMTQzYzY4MWU1Y2U0I2RpZmYtZmM5ZWYyNDU3MmUxODNjNmMwNDli\nNWFlODAyOTc2MjE1OTc4N2Y4NjY5ZDkwOTQ1MmJkZjQwZGI3NDhmOTRhN0w1\nMgovLyBodHRwczovL2dpdGh1Yi5jb20vdG9ydmFsZHMvbGludXgvY29tbWl0\nLzgxNGIxODYwNzljZDU0ZDNmZTNiNmI4YWI1MzljYmQ0NDcwNWVmOWQjZGlm\nZi1mYzllZjI0NTcyZTE4M2M2YzA0OWI1YWU4MDI5NzYyMTU5Nzg3Zjg2Njlk\nOTA5NDUyYmRmNDBkYjc0OGY5NGE3UjUzCi8vIEhvd2V2ZXIsIGl0J3MgYmFj\na3BvcnQgdG8gYW5kcm9pZDEzLTUuMTAgYnV0IG5vdCB0byBhbmRyb2lkMTIt\nNS4xMC4KLy8gaHR0cHM6Ly9jcy5hbmRyb2lkLmNvbS9hbmRyb2lkL18vYW5k\ncm9pZC9rZXJuZWwvY29tbW9uLysvNmQ5ZjA3ZDhmMWZmYzMxMGE2ODc3MTUz\nZmU4ODJmMzVhZTM4MDc5OQovLyBTbyB3ZSBuZWVkIHRvIGdyZXAga2VybmVs\nIHNvdXJjZSBjb2RlIHRvIGRldGVjdCB3aGljaCBvbmUgdG8gdXNlLgojaWYg\nS1NVX05FV19EQ0FDSEVfRkxVU0gKI2RlZmluZSBrc3VfZmx1c2hfZGNhY2hl\nKHN0YXJ0LCBzeikgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg\nICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg\nICAgICBcCiAgICAoeyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg\nICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg\nICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXAogICAgICAg\nIHVuc2lnbmVkIGxvbmcgX19zdGFydCA9IChzdGFydCk7ICAgICAgICAgICAg\nICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg\nICAgICAgICAgICAgICAgICAgICAgIFwKICAgICAgICB1bnNpZ25lZCBsb25n\nIF9fZW5kID0gX19zdGFydCArIChzeik7ICAgICAgICAgICAgICAgICAgICAg\nICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg\nICAgICAgICBcCiAgICAgICAgZGNhY2hlX2NsZWFuX2ludmFsX3BvYyhfX3N0\nYXJ0LCBfX2VuZCk7ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg\nICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXAogICAg\nfSkKI2RlZmluZSBrc3VfZmx1c2hfaWNhY2hlKHN0YXJ0LCBlbmQpIGNhY2hl\nc19jbGVhbl9pbnZhbF9wb3Uoc3RhcnQsIGVuZCkKI2Vsc2UKI2RlZmluZSBr\nc3VfZmx1c2hfZGNhY2hlKHN0YXJ0LCBzeikgX19mbHVzaF9kY2FjaGVfYXJl\nYSgodm9pZCAqKXN0YXJ0LCBzeikKI2RlZmluZSBrc3VfZmx1c2hfaWNhY2hl\nKHN0YXJ0LCBlbmQpIGZsdXNoX2ljYWNoZV9yYW5nZShzdGFydCwgZW5kKQoj\nZW5kaWYKCnN0cnVjdCBwYXRjaF90ZXh0X2luZm8gewogICAgdm9pZCAqZHN0\nOwogICAgdm9pZCAqc3JjOwogICAgc2l6ZV90IGxlbjsKICAgIGF0b21pY190\nIGNwdV9jb3VudDsKICAgIGludCBmbGFnczsKfTsKCi8vIEltcGxlbWVudGF0\naW9uIG9mIGFyYml0cmFyeSBrZXJuZWwgYWRkcmVzcyBtb2RpZmljYXRpb24u\nCi8vIFdlIGNvdWxkIGNlcnRhaW5seSBtb2RpZnkgdGhlIFBURSBvZiB0aGUg\ndGFyZ2V0IGFkZHJlc3MgdG8gbWFrZSBpdCB3cml0YWJsZSwKLy8gYnV0IHRo\naXMgd291bGQgdmlvbGF0ZSB0aGUgcHJvdGVjdGlvbiBtZWNoYW5pc21zIG9m\nIHNvbWUgdmVuZG9yIGNvbXBvbmVudHMKLy8gKHN1Y2ggYXMgTVRLJ3MgTUtQ\nLCBzZWUgXjEpIGF0IGhpZ2hlciBFTCBsZXZlbHMuIEZvcnR1bmF0ZWx5LCB0\naGUga2VybmVsJ3MKLy8gYGFhcmNoNjRfaW5zbl93cml0ZWAgZnVuY3Rpb24g\nd29ya3MgZmluZSwgd2hpY2ggSSBiZWxpZXZlIGlzIGFjaGlldmVkIGJ5Ci8v\nIG1vZGlmeWluZyBtZW1vcnkgdXNpbmcgZml4bWFwcyAoTUtQJ3Mga2VybmVs\nIG1vZHVsZSByZXBvcnRzIHRoZSBmaXhtYXAgYWRkcmVzcwovLyB0byBpdHMg\naHlwZXJ2aXNvciwgd2hpY2ggbWlnaHQgYmUgdXNlZCB0byBkZXRlcm1pbmUg\nd2hldGhlciBzdWNoIG1lbW9yeQovLyBtb2RpZmljYXRpb24gaXMgIm5vcm1h\nbCIga2VybmVsIGJlaGF2aW9yLCBzZWUgXjEpLiBIb3dldmVyLCB3ZSBjYW5u\nb3QgdXNlIHRoZQovLyBgYWFyY2g2NF9pbnNuX3dyaXRlYCBmdW5jdGlvbiBk\naXJlY3RseS4gRmlyc3QsIGl0IGNhbiBvbmx5IHdyaXRlIDQgYnl0ZXMKLy8g\nYXQgYSB0aW1lLiBTZWNvbmRseSwgdGhlcmUncyBhIGJ1ZyBpbiBtb2RpZnlp\nbmcgdGhlIGtlcm5lbCdzIHJvZGF0YSAoaW4gb3VyCi8vIGNhc2UsIHN5c2Nh\nbGwgdGFibGUpLiBUaGUgYHBhdGNoX21hcGAgZnVuY3Rpb24gdXNlcyBgdm1h\nbGxvY190b19wYWdlYCB0bwovLyBvYnRhaW4gdGhlIHRhcmdldCdzIHBoeXNp\nY2FsIGFkZHJlc3MsIGJ1dCBgdm1hbGxvY190b19wYWdlYCBkb2Vzbid0IGhh\nbmRsZQovLyBodWdlIHBhZ2UgbWFwcGluZyBjb3JyZWN0bHkgKGJlZm9yZSB2\nZXJzaW9uIDUuMTMsIHNlZSBeMikuCi8vIFRoZXJlZm9yZSwgd2UgbmVlZCB0\nbyBvYnRhaW4gdGhlIHRhcmdldCdzIHBoeXNpY2FsIGFkZHJlc3MgYW5kIHVz\nZSBgZml4bWFwYCB0bwovLyBtYXAgYW5kIHBva2UgaXQgbWFudWFsbHkuIEN1\ncnJlbnRseSwgbm8gcGF0Y2hfbG9jayBpcyBoZWxkLCBzaW5jZSBJIHRoaW5r\nIGl0J3MKLy8gbm90IGEgYmlnIHByb2JsZW0gYmVjYXVzZSB3ZSBhcmUgaW4g\nc3RvcF9tYWNoaW5lLgovLyBeMTogaHR0cHM6Ly9naXRodWIuY29tL05vdGhp\nbmdPU1MvYW5kcm9pZF9rZXJuZWxfZGV2aWNlX21vZHVsZXNfNi4xX25vdGhp\nbmdfbXQ2ODc4L2Jsb2IvOTU3ZGFjMTg1ZWZlNDZjYmY2MzM2YjBmZmY5NTE2\nZDg0YzhjZDc4Zi9kcml2ZXJzL21pc2MvbWVkaWF0ZWsvbWtwL21rcF9tYWlu\nLmMjTDI5Ci8vIF4yOiBodHRwczovL2dpdGh1Yi5jb20vdG9ydmFsZHMvbGlu\ndXgvY29tbWl0L2MwZWIzMTVhZDk3MTllNDFjZTQ0NzA4NDU1Y2M2OWRmN2Fj\nOWYzZjgKLy8gUnVucyB1bmRlciBzdG9wX21hY2hpbmU7IHByb3BhZ2F0ZSBl\ncnJvcnMgd2l0aG91dCBjb25zb2xlIG91dHB1dC4Kc3RhdGljIGludCBrc3Vf\ncGF0Y2hfdGV4dF9ub3N5bmModm9pZCAqZHN0LCB2b2lkICpzcmMsIHNpemVf\ndCBsZW4sIGludCBmbGFncykKewogICAgdW5zaWduZWQgbG9uZyBwID0gKHVu\nc2lnbmVkIGxvbmcpZHN0OwogICAgaW50IHJldDsKCiAgICBpbnQgcGh5X2Vy\ncjsKICAgIHVuc2lnbmVkIGxvbmcgcGh5ID0gcGh5c19mcm9tX3ZpcnQocCwg\nJnBoeV9lcnIpOwogICAgaWYgKHBoeV9lcnIpIHsKICAgICAgICByZXQgPSBw\naHlfZXJyOwogICAgICAgIGdvdG8gZXJyOwogICAgfQoKICAgIHZvaWQgKm1h\ncCA9IHNldF9maXhtYXBfb2Zmc2V0KEZJWF9URVhUX1BPS0UwLCBwaHkpOwoK\nI2lmIExJTlVYX1ZFUlNJT05fQ09ERSA+PSBLRVJORUxfVkVSU0lPTig1LCAw\nLCAwKQogICAgcmV0ID0gKGludCljb3B5X3RvX2tlcm5lbF9ub2ZhdWx0KG1h\ncCwgc3JjLCBsZW4pOwojZWxzZQogICAgcmV0ID0gKGludClwcm9iZV9rZXJu\nZWxfd3JpdGUobWFwLCBzcmMsIGxlbik7CiNlbmRpZgoKICAgIGNsZWFyX2Zp\neG1hcChGSVhfVEVYVF9QT0tFMCk7CgogICAgaWYgKCFyZXQpIHsKICAgICAg\nICBpZiAoZmxhZ3MgJiBLU1VfUEFUQ0hfVEVYVF9GTFVTSF9JQ0FDSEUpCiAg\nICAgICAgICAgIGtzdV9mbHVzaF9pY2FjaGUoKHVpbnRwdHJfdClkc3QsICh1\naW50cHRyX3QpZHN0ICsgbGVuKTsKICAgICAgICBpZiAoZmxhZ3MgJiBLU1Vf\nUEFUQ0hfVEVYVF9GTFVTSF9EQ0FDSEUpCiAgICAgICAgICAgIGtzdV9mbHVz\naF9kY2FjaGUoZHN0LCBsZW4pOwogICAgfQoKZXJyOgogICAgcmV0dXJuIHJl\ndDsKfQoKc3RhdGljIGludCBrc3VfcGF0Y2hfdGV4dF9jYih2b2lkICphcmcp\nCnsKICAgIHN0cnVjdCBwYXRjaF90ZXh0X2luZm8gKnBwID0gYXJnOwogICAg\ndm9pZCAqZHN0ID0gcHAtPmRzdCwgKnNyYyA9IHBwLT5zcmM7CiAgICBzaXpl\nX3QgbGVuID0gcHAtPmxlbjsKICAgIGludCBmbGFncyA9IHBwLT5mbGFnczsK\nCiAgICBpbnQgcmV0ID0gMDsKCiAgICAvKiBUaGUgbGFzdCBDUFUgYmVjb21l\ncyBtYXN0ZXIgKi8KICAgIGlmIChhdG9taWNfaW5jX3JldHVybigmcHAtPmNw\ndV9jb3VudCkgPT0gbnVtX29ubGluZV9jcHVzKCkpIHsKICAgICAgICByZXQg\nPSBrc3VfcGF0Y2hfdGV4dF9ub3N5bmMoZHN0LCBzcmMsIGxlbiwgZmxhZ3Mp\nOwogICAgICAgIC8qIE5vdGlmeSBvdGhlciBwcm9jZXNzb3JzIHdpdGggYW4g\nYWRkaXRpb25hbCBpbmNyZW1lbnQuICovCiAgICAgICAgYXRvbWljX2luYygm\ncHAtPmNwdV9jb3VudCk7CiAgICB9IGVsc2UgewogICAgICAgIHdoaWxlIChh\ndG9taWNfcmVhZCgmcHAtPmNwdV9jb3VudCkgPD0gbnVtX29ubGluZV9jcHVz\nKCkpCiAgICAgICAgICAgIGNwdV9yZWxheCgpOwogICAgICAgIGlzYigpOwog\nICAgfQoKICAgIHJldHVybiByZXQ7Cn0KCmludCBrc3VfcGF0Y2hfdGV4dCh2\nb2lkICpkc3QsIHZvaWQgKnNyYywgc2l6ZV90IGxlbiwgaW50IGZsYWdzKQp7\nCiAgICBpbnQgcmV0OwogICAgc3RydWN0IHBhdGNoX3RleHRfaW5mbyBpbmZv\nID0gewogICAgICAgIC5kc3QgPSBkc3QsCiAgICAgICAgLnNyYyA9IHNyYywK\nICAgICAgICAubGVuID0gbGVuLAogICAgICAgIC5jcHVfY291bnQgPSBBVE9N\nSUNfSU5JVCgwKSwKICAgICAgICAuZmxhZ3MgPSBmbGFncywKICAgIH07Cgog\nICAgcmV0ID0gc3RvcF9tYWNoaW5lKGtzdV9wYXRjaF90ZXh0X2NiLCAmaW5m\nbywgY3B1X29ubGluZV9tYXNrKTsKICAgIGlmIChyZXQpCiAgICAgICAgcHJf\nZXJyKCJmYWlsZWQgdG8gcGF0Y2gga2VybmVsIGFkZHJlc3MgMHglbHg6ICVk\nXG4iLCAodW5zaWduZWQgbG9uZylkc3QsIHJldCk7CiAgICByZXR1cm4gcmV0\nOwp9CgovKgogKiBTY2FuIHRoZSBtZW1vcnkgcmVnaW9uIFtzdGFydCwgc3Rh\ncnQrc2l6ZSkgZm9yIGEgQkwgaW5zdHJ1Y3Rpb24gd2hvc2UKICogYnJhbmNo\nIHRhcmdldCBlcXVhbHMgYHRhcmdldGAuICBSZXR1cm5zIHRoZSBhZGRyZXNz\nIG9mIHRoZSBmaXJzdCBtYXRjaGluZwogKiBpbnN0cnVjdGlvbiwgb3IgTlVM\nTCBpZiBub25lIGlzIGZvdW5kLgogKgogKiBBQXJjaDY0IEJMIGVuY29kaW5n\nOiBiaXRzWzMxOjI2XSA9IDBiMTAwMTAxLCBiaXRzWzI1OjBdID0gaW1tMjYu\nCiAqIEJyYW5jaCB0YXJnZXQgPSBQQyArIFNpZ25FeHRlbmQoaW1tMjYsIDI2\nKSAqIDQuCiAqLwp2b2lkICpzY2FuX2NhbGxfdG8odm9pZCAqc3RhcnQsIHNp\nemVfdCBzaXplLCB2b2lkICp0YXJnZXQpCnsKICAgIGNvbnN0IHVpbnQzMl90\nICppbnNuID0gKGNvbnN0IHVpbnQzMl90ICopc3RhcnQ7CiAgICBzaXplX3Qg\nY291bnQgPSBzaXplIC8gc2l6ZW9mKHVpbnQzMl90KTsKICAgIHNpemVfdCBp\nOwoKICAgIGZvciAoaSA9IDA7IGkgPCBjb3VudDsgaSsrKSB7CiAgICAgICAg\naW50MzJfdCBpbW0yNjsKICAgICAgICB2b2lkICpicmFuY2hfdGFyZ2V0OwoK\nICAgICAgICAvKiBDaGVjayBCTCBvcGNvZGU6IGJpdHNbMzE6MjZdID09IDBi\nMTAwMTAxICovCiAgICAgICAgaWYgKChpbnNuW2ldICYgMHhGQzAwMDAwMFUp\nICE9IDB4OTQwMDAwMDBVKQogICAgICAgICAgICBjb250aW51ZTsKCiAgICAg\nICAgLyogU2lnbi1leHRlbmQgdGhlIDI2LWJpdCBpbW1lZGlhdGUgdG8gMzIg\nYml0cyAqLwogICAgICAgIGltbTI2ID0gKGludDMyX3QpKChpbnNuW2ldICYg\nMHgwM0ZGRkZGRlUpIDw8IDYpID4+IDY7CgogICAgICAgIC8qIEJyYW5jaCB0\nYXJnZXQgPSBQQyArIGltbTI2ICogNCAqLwogICAgICAgIGJyYW5jaF90YXJn\nZXQgPSAodm9pZCAqKSgodWludHB0cl90KSgmaW5zbltpXSkgKyAoKGludDY0\nX3QpaW1tMjYgPDwgMikpOwoKICAgICAgICBpZiAoYnJhbmNoX3RhcmdldCA9\nPSB0YXJnZXQpCiAgICAgICAgICAgIHJldHVybiAodm9pZCAqKSZpbnNuW2ld\nOwogICAgfQoKICAgIHJldHVybiBOVUxMOwp9CgojZW5kaWYgLyogX19hYXJj\naDY0X18gKi8K\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/arm64/patch_memory.c?ref=main","git":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/7433236dc8280192cf3c89601b7e12a94e6ce090","html":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/arm64/patch_memory.c"}}
+/* SPDX-License-Identifier: GPL-2.0-only */
+/*
+ * Copyright (C) 2023 bmax121. All Rights Reserved.
+ */
+
+#ifdef __aarch64__
+
+#include <linux/version.h>
+#include "../patch_memory.h"
+#include "klog.h" // IWYU pragma: keep
+#include "linux/cpumask.h"
+#include "linux/gfp.h" // IWYU pragma: keep
+#include "linux/uaccess.h"
+#include "linux/stop_machine.h"
+#include "asm/cacheflush.h"
+#include "asm-generic/fixmap.h"
+
+// https://github.com/fuqiuluo/ovo/blob/f7da411458e87d32438dc14fce5a3313ed0c967e/ovo/mmuhack.c#L21
+
+// Translate a kernel virtual address to a physical address by walking the
+// init_mm page tables. Returns the physical address on success, or writes
+// a non-zero error to *err. Callers must check *err before using the result,
+// since physical address 0 is a valid address.
+unsigned long phys_from_virt(unsigned long addr, int *err)
+{
+    struct mm_struct *mm = &init_mm;
+    pgd_t *pgd;
+    p4d_t *p4d;
+    pud_t *pud;
+    pmd_t *pmd;
+    pte_t *pte;
+
+    *err = 0;
+
+    pgd = pgd_offset(mm, addr);
+    if (pgd_none(*pgd) || pgd_bad(*pgd))
+        goto fail;
+
+    p4d = p4d_offset(pgd, addr);
+    if (p4d_none(*p4d) || p4d_bad(*p4d))
+        goto fail;
+#if defined(p4d_leaf)
+    if (p4d_leaf(*p4d)) {
+        return __p4d_to_phys(*p4d) + ((addr & ~P4D_MASK));
+    }
+#endif
+
+    pud = pud_offset(p4d, addr);
+    if (pud_none(*pud) || pud_bad(*pud))
+        goto fail;
+#if defined(pud_leaf)
+    if (pud_leaf(*pud)) {
+        return __pud_to_phys(*pud) + ((addr & ~PUD_MASK));
+    }
+#endif
+
+    pmd = pmd_offset(pud, addr);
+#if defined(pmd_leaf)
+    if (pmd_leaf(*pmd)) {
+        return __pmd_to_phys(*pmd) + ((addr & ~PMD_MASK));
+    }
+#endif
+
+    if (pmd_none(*pmd) || pmd_bad(*pmd))
+        goto fail;
+
+    pte = pte_offset_kernel(pmd, addr);
+    if (!pte)
+        goto fail;
+    if (!pte_present(*pte))
+        goto fail;
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0)
+    return __pte_to_phys(*pte) + ((addr & ~PAGE_MASK));
+#else
+    return PFN_PHYS(pte_pfn(*pte)) + ((addr & ~PAGE_MASK));
+#endif
+
+fail:
+    *err = -ENOENT;
+    return 0;
+}
+
+// This function appears in 5.14:
+// https://github.com/torvalds/linux/commit/fade9c2c6ee2baea7df8e6059b3f143c681e5ce4#diff-fc9ef24572e183c6c049b5ae8029762159787f8669d909452bdf40db748f94a7L52
+// https://github.com/torvalds/linux/commit/814b186079cd54d3fe3b6b8ab539cbd44705ef9d#diff-fc9ef24572e183c6c049b5ae8029762159787f8669d909452bdf40db748f94a7R53
+// However, it's backport to android13-5.10 but not to android12-5.10.
+// https://cs.android.com/android/_/android/kernel/common/+/6d9f07d8f1ffc310a6877153fe882f35ae380799
+// So we need to grep kernel source code to detect which one to use.
+#if KSU_NEW_DCACHE_FLUSH
+#define ksu_flush_dcache(start, sz)                                                                                    \
+    ({                                                                                                                 \
+        unsigned long __start = (start);                                                                               \
+        unsigned long __end = __start + (sz);                                                                          \
+        dcache_clean_inval_poc(__start, __end);                                                                        \
+    })
+#define ksu_flush_icache(start, end) caches_clean_inval_pou(start, end)
+#else
+#define ksu_flush_dcache(start, sz) __flush_dcache_area((void *)start, sz)
+#define ksu_flush_icache(start, end) flush_icache_range(start, end)
+#endif
+
+struct patch_text_info {
+    void *dst;
+    void *src;
+    size_t len;
+    atomic_t cpu_count;
+    int flags;
+};
+
+// Implementation of arbitrary kernel address modification.
+// We could certainly modify the PTE of the target address to make it writable,
+// but this would violate the protection mechanisms of some vendor components
+// (such as MTK's MKP, see ^1) at higher EL levels. Fortunately, the kernel's
+// `aarch64_insn_write` function works fine, which I believe is achieved by
+// modifying memory using fixmaps (MKP's kernel module reports the fixmap address
+// to its hypervisor, which might be used to determine whether such memory
+// modification is "normal" kernel behavior, see ^1). However, we cannot use the
+// `aarch64_insn_write` function directly. First, it can only write 4 bytes
+// at a time. Secondly, there's a bug in modifying the kernel's rodata (in our
+// case, syscall table). The `patch_map` function uses `vmalloc_to_page` to
+// obtain the target's physical address, but `vmalloc_to_page` doesn't handle
+// huge page mapping correctly (before version 5.13, see ^2).
+// Therefore, we need to obtain the target's physical address and use `fixmap` to
+// map and poke it manually. Currently, no patch_lock is held, since I think it's
+// not a big problem because we are in stop_machine.
+// ^1: https://github.com/NothingOSS/android_kernel_device_modules_6.1_nothing_mt6878/blob/957dac185efe46cbf6336b0fff9516d84c8cd78f/drivers/misc/mediatek/mkp/mkp_main.c#L29
+// ^2: https://github.com/torvalds/linux/commit/c0eb315ad9719e41ce44708455cc69df7ac9f3f8
+// Runs under stop_machine; propagate errors without console output.
+static int ksu_patch_text_nosync(void *dst, void *src, size_t len, int flags)
+{
+    unsigned long p = (unsigned long)dst;
+    int ret;
+
+    int phy_err;
+    unsigned long phy = phys_from_virt(p, &phy_err);
+    if (phy_err) {
+        ret = phy_err;
+        goto err;
+    }
+
+    void *map = set_fixmap_offset(FIX_TEXT_POKE0, phy);
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0)
+    ret = (int)copy_to_kernel_nofault(map, src, len);
+#else
+    ret = (int)probe_kernel_write(map, src, len);
+#endif
+
+    clear_fixmap(FIX_TEXT_POKE0);
+
+    if (!ret) {
+        if (flags & KSU_PATCH_TEXT_FLUSH_ICACHE)
+            ksu_flush_icache((uintptr_t)dst, (uintptr_t)dst + len);
+        if (flags & KSU_PATCH_TEXT_FLUSH_DCACHE)
+            ksu_flush_dcache(dst, len);
+    }
+
+err:
+    return ret;
+}
+
+static int ksu_patch_text_cb(void *arg)
+{
+    struct patch_text_info *pp = arg;
+    void *dst = pp->dst, *src = pp->src;
+    size_t len = pp->len;
+    int flags = pp->flags;
+
+    int ret = 0;
+
+    /* The last CPU becomes master */
+    if (atomic_inc_return(&pp->cpu_count) == num_online_cpus()) {
+        ret = ksu_patch_text_nosync(dst, src, len, flags);
+        /* Notify other processors with an additional increment. */
+        atomic_inc(&pp->cpu_count);
+    } else {
+        while (atomic_read(&pp->cpu_count) <= num_online_cpus())
+            cpu_relax();
+        isb();
+    }
+
+    return ret;
+}
+
+int ksu_patch_text(void *dst, void *src, size_t len, int flags)
+{
+    int ret;
+    struct patch_text_info info = {
+        .dst = dst,
+        .src = src,
+        .len = len,
+        .cpu_count = ATOMIC_INIT(0),
+        .flags = flags,
+    };
+
+    ret = stop_machine(ksu_patch_text_cb, &info, cpu_online_mask);
+    if (ret)
+        pr_err("failed to patch kernel address 0x%lx: %d\n", (unsigned long)dst, ret);
+    return ret;
+}
+
+/*
+ * Scan the memory region [start, start+size) for a BL instruction whose
+ * branch target equals `target`.  Returns the address of the first matching
+ * instruction, or NULL if none is found.
+ *
+ * AArch64 BL encoding: bits[31:26] = 0b100101, bits[25:0] = imm26.
+ * Branch target = PC + SignExtend(imm26, 26) * 4.
+ */
+void *scan_call_to(void *start, size_t size, void *target)
+{
+    const uint32_t *insn = (const uint32_t *)start;
+    size_t count = size / sizeof(uint32_t);
+    size_t i;
+
+    for (i = 0; i < count; i++) {
+        int32_t imm26;
+        void *branch_target;
+
+        /* Check BL opcode: bits[31:26] == 0b100101 */
+        if ((insn[i] & 0xFC000000U) != 0x94000000U)
+            continue;
+
+        /* Sign-extend the 26-bit immediate to 32 bits */
+        imm26 = (int32_t)((insn[i] & 0x03FFFFFFU) << 6) >> 6;
+
+        /* Branch target = PC + imm26 * 4 */
+        branch_target = (void *)((uintptr_t)(&insn[i]) + ((int64_t)imm26 << 2));
+
+        if (branch_target == target)
+            return (void *)&insn[i];
+    }
+
+    return NULL;
+}
+
+#endif /* __aarch64__ */

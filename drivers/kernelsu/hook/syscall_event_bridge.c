@@ -1,1 +1,143 @@
-{"name":"syscall_event_bridge.c","path":"kernelsu/hook/syscall_event_bridge.c","sha":"16e266dedef987337d34dcc25d932679aa519a7b","size":4626,"url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/syscall_event_bridge.c?ref=main","html_url":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/syscall_event_bridge.c","git_url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/16e266dedef987337d34dcc25d932679aa519a7b","download_url":"https://raw.githubusercontent.com/Kujang-Kernel/KernelSU-Tiann-414/main/kernelsu/hook/syscall_event_bridge.c","type":"file","content":"I2luY2x1ZGUgImxpbnV4L2NvbXBpbGVyLmgiCiNpbmNsdWRlICJsaW51eC9j\ncmVkLmgiCiNpbmNsdWRlICJsaW51eC9qdW1wX2xhYmVsLmgiCiNpbmNsdWRl\nICJsaW51eC9wcmludGsuaCIKI2luY2x1ZGUgInNlbGludXgvc2VsaW51eC5o\nIgojaW5jbHVkZSA8YXNtL3N5c2NhbGwuaD4KI2luY2x1ZGUgPGxpbnV4L2Zj\nbnRsLmg+CiNpbmNsdWRlIDxsaW51eC9wdHJhY2UuaD4KI2luY2x1ZGUgPGxp\nbnV4L3N0YXRpY19rZXkuaD4KCiNpbmNsdWRlICJhcmNoLmgiCiNpbmNsdWRl\nICJrbG9nLmgiIC8vIElXWVUgcHJhZ21hOiBrZWVwCiNpbmNsdWRlICJob29r\nL3RwX21hcmtlci5oIgojaW5jbHVkZSAiZmVhdHVyZS9zdWNvbXBhdC5oIgoj\naW5jbHVkZSAiaG9vay9zZXR1aWRfaG9vay5oIgojaW5jbHVkZSAicG9saWN5\nL2FwcF9wcm9maWxlLmgiCiNpbmNsdWRlICJydW50aW1lL2tzdWQuaCIKI2lu\nY2x1ZGUgInN1bG9nL2V2ZW50LmgiCiNpbmNsdWRlICJob29rL3N5c2NhbGxf\naG9vay5oIgojaW5jbHVkZSAiaG9vay9zeXNjYWxsX2V2ZW50X2JyaWRnZS5o\nIgojaW5jbHVkZSAiZmVhdHVyZS9hZGJfcm9vdC5oIgojaW5jbHVkZSAicHJl\naW5pdC9wcmVpbml0LmgiCgpzdGF0aWMgaW50IGtzdV9oYW5kbGVfaW5pdF9t\nYXJrX3RyYWNrZXIoY29uc3QgY2hhciBfX3VzZXIgKipmaWxlbmFtZV91c2Vy\nKQp7CiAgICBjaGFyIHBhdGhbNjRdOwogICAgdW5zaWduZWQgbG9uZyBhZGRy\nOwogICAgY29uc3QgY2hhciBfX3VzZXIgKmZuOwogICAgbG9uZyByZXQ7Cgog\nICAgaWYgKHVubGlrZWx5KCFmaWxlbmFtZV91c2VyKSkKICAgICAgICByZXR1\ncm4gMDsKCiAgICBhZGRyID0gdW50YWdnZWRfYWRkcigodW5zaWduZWQgbG9u\nZykqZmlsZW5hbWVfdXNlcik7CiAgICBmbiA9IChjb25zdCBjaGFyIF9fdXNl\nciAqKWFkZHI7CiAgICByZXQgPSBzdHJuY3B5X2Zyb21fdXNlcihwYXRoLCBm\nbiwgc2l6ZW9mKHBhdGgpKTsKICAgIGlmIChyZXQgPCAwKQogICAgICAgIHJl\ndHVybiAwOwoKICAgIHBhdGhbc2l6ZW9mKHBhdGgpIC0gMV0gPSAnXDAnOwog\nICAgaWYgKHVubGlrZWx5KHN0cmNtcChwYXRoLCBLU1VEX1BBVEgpID09IDAp\nKSB7CiAgICAgICAgZXNjYXBlX3RvX3Jvb3RfZm9yX2luaXQoKTsKICAgIH0g\nZWxzZSBpZiAobGlrZWx5KHN0cnN0cihwYXRoLCAiL2FwcF9wcm9jZXNzIikg\nPT0gTlVMTCAmJiBzdHJzdHIocGF0aCwgIi9hZGJkIikgPT0gTlVMTCAmJgog\nICAgICAgICAgICAgICAgICAgICAgc3Ryc3RyKHBhdGgsICIvc3R1Yl96eWdv\ndGUiKSA9PSBOVUxMKSkgewogICAgICAgIGtzdV91bm1hcmtfY3VycmVudCgp\nOwogICAgfQoKICAgIHJldHVybiAwOwp9Cgpsb25nIF9fbm9jZmkga3N1X2hv\nb2tfbmV3ZnN0YXRhdChpbnQgb3JpZ19uciwgY29uc3Qgc3RydWN0IHB0X3Jl\nZ3MgKnJlZ3MpCnsKICAgIGlmICgha3N1X3N1X2NvbXBhdF9lbmFibGVkKQog\nICAgICAgIHJldHVybiBrc3Vfc3lzY2FsbF90YWJsZVtvcmlnX25yXShyZWdz\nKTsKCiAgICByZXR1cm4ga3N1X2hhbmRsZV9zdGF0X3N1Y29tcGF0KG9yaWdf\nbnIsIChzdHJ1Y3QgcHRfcmVncyAqKXJlZ3MpOwp9Cgpsb25nIF9fbm9jZmkg\na3N1X2hvb2tfZmFjY2Vzc2F0KGludCBvcmlnX25yLCBjb25zdCBzdHJ1Y3Qg\ncHRfcmVncyAqcmVncykKewogICAgaWYgKCFrc3Vfc3VfY29tcGF0X2VuYWJs\nZWQpCiAgICAgICAgcmV0dXJuIGtzdV9zeXNjYWxsX3RhYmxlW29yaWdfbnJd\nKHJlZ3MpOwoKICAgIHJldHVybiBrc3VfaGFuZGxlX2ZhY2Nlc3NhdF9zdWNv\nbXBhdChvcmlnX25yLCAoc3RydWN0IHB0X3JlZ3MgKilyZWdzKTsKfQoKREVG\nSU5FX1NUQVRJQ19LRVlfVFJVRShrc3VkX2V4ZWN2ZV9rZXkpOwoKdm9pZCBr\nc3Vfc3RvcF9rc3VkX2V4ZWN2ZV9ob29rKCkKewogICAgc3RhdGljX2JyYW5j\naF9kaXNhYmxlKCZrc3VkX2V4ZWN2ZV9rZXkpOwp9CgpzdGF0aWMgbG9uZyBf\nX25vY2ZpIGtzdV9ob29rX2V4ZWN2ZV9jb21tb24oaW50IG9yaWdfbnIsIGNv\nbnN0IHN0cnVjdCBwdF9yZWdzICpyZWdzLCBib29sIGV4ZWN2ZWF0KQp7CiAg\nICBjb25zdCBjaGFyIF9fdXNlciAqKmZpbGVuYW1lX3VzZXIgPQogICAgICAg\nIGV4ZWN2ZWF0ID8gKGNvbnN0IGNoYXIgX191c2VyICoqKSZQVF9SRUdTX1BB\nUk0yKHJlZ3MpIDogKGNvbnN0IGNoYXIgX191c2VyICoqKSZQVF9SRUdTX1NZ\nU0NBTExfUEFSTTEocmVncyk7CiAgICBjb25zdCBjaGFyIF9fdXNlciAqY29u\nc3QgX191c2VyICphcmd2X3VzZXIgPSBleGVjdmVhdCA/IChjb25zdCBjaGFy\nIF9fdXNlciAqY29uc3QgX191c2VyICopUFRfUkVHU19QQVJNMyhyZWdzKSA6\nCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg\nICAgICAgICAgICAgICAgIChjb25zdCBjaGFyIF9fdXNlciAqY29uc3QgX191\nc2VyICopUFRfUkVHU19QQVJNMihyZWdzKTsKICAgIGJvb2wgY3VycmVudF9p\nc19pbml0ID0gaXNfaW5pdChjdXJyZW50X2NyZWQoKSk7CiAgICBzdHJ1Y3Qg\na3N1X3N1bG9nX3BlbmRpbmdfZXZlbnQgKnBlbmRpbmdfcm9vdF9leGVjdmUg\nPSBOVUxMOwogICAgbG9uZyByZXQ7CgogICAgaWYgKHN0YXRpY19icmFuY2hf\ndW5saWtlbHkoJmtzdWRfZXhlY3ZlX2tleSkpIHsKICAgICAgICBpZiAoZXhl\nY3ZlYXQpIHsKICAgICAgICAgICAga3N1X2V4ZWN2ZWF0X2hvb2tfa3N1ZChy\nZWdzKTsKICAgICAgICB9IGVsc2UgewogICAgICAgICAgICBrc3VfZXhlY3Zl\nX2hvb2tfa3N1ZChyZWdzKTsKICAgICAgICB9CiAgICB9CgogICAgLyoKICAg\nICAqIE5ld2VyIEFuZHJvaWQgcmVsZWFzZXMnIGluaXQgZXhlY3Mgc2VsaW51\neF9zZXR1cCB3aXRoIGV4ZWN2ZWF0KCkKICAgICAqIHJhdGhlciB0aGFuIGV4\nZWN2ZSgpLiBPbmx5IGFuIEFUX0VNUFRZX1BBVEggZXhlYyBvZiBhbiBmZCBo\nYXMgbm8KICAgICAqIHBhdGggZm9yIHByZWluaXQgdG8gc3dhcC4KICAgICAq\nLwogICAgaWYgKHVubGlrZWx5KGN1cnJlbnQtPnBpZCA9PSAxKSAmJiAoIWV4\nZWN2ZWF0IHx8ICEoUFRfUkVHU19QQVJNNShyZWdzKSAmIEFUX0VNUFRZX1BB\nVEgpKSAmJgogICAgICAgIGtzdV9wcmVpbml0X2hhbmRsZV9leGVjdmUoZmls\nZW5hbWVfdXNlciwgYXJndl91c2VyLCBvcmlnX25yLCAoc3RydWN0IHB0X3Jl\nZ3MgKilyZWdzLCAmcmV0KSkKICAgICAgICByZXR1cm4gcmV0OwoKICAgIGlm\nIChjdXJyZW50X2V1aWQoKS52YWwgPT0gMCkKICAgICAgICBwZW5kaW5nX3Jv\nb3RfZXhlY3ZlID0ga3N1X3N1bG9nX2NhcHR1cmVfcm9vdF9leGVjdmUoKmZp\nbGVuYW1lX3VzZXIsIGFyZ3ZfdXNlciwgR0ZQX0tFUk5FTCk7CgogICAgaWYg\nKGN1cnJlbnQtPnBpZCAhPSAxICYmIGN1cnJlbnRfaXNfaW5pdCkgewogICAg\nICAgIGtzdV9oYW5kbGVfaW5pdF9tYXJrX3RyYWNrZXIoZmlsZW5hbWVfdXNl\ncik7CiAgICAgICAgcmV0ID0gZXhlY3ZlYXQgPyBrc3VfYWRiX3Jvb3RfaGFu\nZGxlX2V4ZWN2ZWF0KChzdHJ1Y3QgcHRfcmVncyAqKXJlZ3MpIDoKICAgICAg\nICAgICAgICAgICAgICAgICAgIGtzdV9hZGJfcm9vdF9oYW5kbGVfZXhlY3Zl\nKChzdHJ1Y3QgcHRfcmVncyAqKXJlZ3MpOwogICAgICAgIGlmIChyZXQpIHsK\nICAgICAgICAgICAgcHJfZXJyKCJhZGIgcm9vdCBmYWlsZWQ6ICVsZFxuIiwg\ncmV0KTsKICAgICAgICB9CiAgICB9IGVsc2UgaWYgKGtzdV9zdV9jb21wYXRf\nZW5hYmxlZCkgewogICAgICAgIHJldCA9IGV4ZWN2ZWF0ID8ga3N1X2hhbmRs\nZV9leGVjdmVhdF9zdWNvbXBhdChmaWxlbmFtZV91c2VyLCBvcmlnX25yLCAo\nc3RydWN0IHB0X3JlZ3MgKilyZWdzKSA6CiAgICAgICAgICAgICAgICAgICAg\nICAgICBrc3VfaGFuZGxlX2V4ZWN2ZV9zdWNvbXBhdChmaWxlbmFtZV91c2Vy\nLCBvcmlnX25yLCAoc3RydWN0IHB0X3JlZ3MgKilyZWdzKTsKICAgICAgICBr\nc3Vfc3Vsb2dfZW1pdF9wZW5kaW5nKHBlbmRpbmdfcm9vdF9leGVjdmUsIHJl\ndCwgR0ZQX0tFUk5FTCk7CiAgICAgICAgcmV0dXJuIHJldDsKICAgIH0KCiAg\nICByZXQgPSBrc3Vfc3lzY2FsbF90YWJsZVtvcmlnX25yXShyZWdzKTsKICAg\nIGtzdV9zdWxvZ19lbWl0X3BlbmRpbmcocGVuZGluZ19yb290X2V4ZWN2ZSwg\ncmV0LCBHRlBfS0VSTkVMKTsKICAgIHJldHVybiByZXQ7Cn0KCmxvbmcgX19u\nb2NmaSBrc3VfaG9va19leGVjdmUoaW50IG9yaWdfbnIsIGNvbnN0IHN0cnVj\ndCBwdF9yZWdzICpyZWdzKQp7CiAgICByZXR1cm4ga3N1X2hvb2tfZXhlY3Zl\nX2NvbW1vbihvcmlnX25yLCByZWdzLCBmYWxzZSk7Cn0KCmxvbmcgX19ub2Nm\naSBrc3VfaG9va19leGVjdmVhdChpbnQgb3JpZ19uciwgY29uc3Qgc3RydWN0\nIHB0X3JlZ3MgKnJlZ3MpCnsKICAgIHJldHVybiBrc3VfaG9va19leGVjdmVf\nY29tbW9uKG9yaWdfbnIsIHJlZ3MsIHRydWUpOwp9Cgpsb25nIF9fbm9jZmkg\na3N1X2hvb2tfc2V0cmVzdWlkKGludCBvcmlnX25yLCBjb25zdCBzdHJ1Y3Qg\ncHRfcmVncyAqcmVncykKewogICAgdWlkX3Qgb2xkX3VpZCA9IGN1cnJlbnRf\ndWlkKCkudmFsOwogICAgbG9uZyByZXQgPSBrc3Vfc3lzY2FsbF90YWJsZVtv\ncmlnX25yXShyZWdzKTsKCiAgICBpZiAocmV0IDwgMCkKICAgICAgICByZXR1\ncm4gcmV0OwoKICAgIGtzdV9oYW5kbGVfc2V0cmVzdWlkKG9sZF91aWQsIGN1\ncnJlbnRfdWlkKCkudmFsKTsKICAgIHJldHVybiByZXQ7Cn0K\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/syscall_event_bridge.c?ref=main","git":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/16e266dedef987337d34dcc25d932679aa519a7b","html":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/syscall_event_bridge.c"}}
+#include "linux/compiler.h"
+#include "linux/cred.h"
+#include "linux/jump_label.h"
+#include "linux/printk.h"
+#include "selinux/selinux.h"
+#include <asm/syscall.h>
+#include <linux/fcntl.h>
+#include <linux/ptrace.h>
+#include <linux/static_key.h>
+
+#include "arch.h"
+#include "klog.h" // IWYU pragma: keep
+#include "hook/tp_marker.h"
+#include "feature/sucompat.h"
+#include "hook/setuid_hook.h"
+#include "policy/app_profile.h"
+#include "runtime/ksud.h"
+#include "sulog/event.h"
+#include "hook/syscall_hook.h"
+#include "hook/syscall_event_bridge.h"
+#include "feature/adb_root.h"
+#include "preinit/preinit.h"
+
+static int ksu_handle_init_mark_tracker(const char __user **filename_user)
+{
+    char path[64];
+    unsigned long addr;
+    const char __user *fn;
+    long ret;
+
+    if (unlikely(!filename_user))
+        return 0;
+
+    addr = untagged_addr((unsigned long)*filename_user);
+    fn = (const char __user *)addr;
+    ret = strncpy_from_user(path, fn, sizeof(path));
+    if (ret < 0)
+        return 0;
+
+    path[sizeof(path) - 1] = '\0';
+    if (unlikely(strcmp(path, KSUD_PATH) == 0)) {
+        escape_to_root_for_init();
+    } else if (likely(strstr(path, "/app_process") == NULL && strstr(path, "/adbd") == NULL &&
+                      strstr(path, "/stub_zygote") == NULL)) {
+        ksu_unmark_current();
+    }
+
+    return 0;
+}
+
+long __nocfi ksu_hook_newfstatat(int orig_nr, const struct pt_regs *regs)
+{
+    if (!ksu_su_compat_enabled)
+        return ksu_syscall_table[orig_nr](regs);
+
+    return ksu_handle_stat_sucompat(orig_nr, (struct pt_regs *)regs);
+}
+
+long __nocfi ksu_hook_faccessat(int orig_nr, const struct pt_regs *regs)
+{
+    if (!ksu_su_compat_enabled)
+        return ksu_syscall_table[orig_nr](regs);
+
+    return ksu_handle_faccessat_sucompat(orig_nr, (struct pt_regs *)regs);
+}
+
+DEFINE_STATIC_KEY_TRUE(ksud_execve_key);
+
+void ksu_stop_ksud_execve_hook()
+{
+    static_branch_disable(&ksud_execve_key);
+}
+
+static long __nocfi ksu_hook_execve_common(int orig_nr, const struct pt_regs *regs, bool execveat)
+{
+    const char __user **filename_user =
+        execveat ? (const char __user **)&PT_REGS_PARM2(regs) : (const char __user **)&PT_REGS_SYSCALL_PARM1(regs);
+    const char __user *const __user *argv_user = execveat ? (const char __user *const __user *)PT_REGS_PARM3(regs) :
+                                                            (const char __user *const __user *)PT_REGS_PARM2(regs);
+    bool current_is_init = is_init(current_cred());
+    struct ksu_sulog_pending_event *pending_root_execve = NULL;
+    long ret;
+
+    if (static_branch_unlikely(&ksud_execve_key)) {
+        if (execveat) {
+            ksu_execveat_hook_ksud(regs);
+        } else {
+            ksu_execve_hook_ksud(regs);
+        }
+    }
+
+    /*
+     * Newer Android releases' init execs selinux_setup with execveat()
+     * rather than execve(). Only an AT_EMPTY_PATH exec of an fd has no
+     * path for preinit to swap.
+     */
+    if (unlikely(current->pid == 1) && (!execveat || !(PT_REGS_PARM5(regs) & AT_EMPTY_PATH)) &&
+        ksu_preinit_handle_execve(filename_user, argv_user, orig_nr, (struct pt_regs *)regs, &ret))
+        return ret;
+
+    if (current_euid().val == 0)
+        pending_root_execve = ksu_sulog_capture_root_execve(*filename_user, argv_user, GFP_KERNEL);
+
+    if (current->pid != 1 && current_is_init) {
+        ksu_handle_init_mark_tracker(filename_user);
+        ret = execveat ? ksu_adb_root_handle_execveat((struct pt_regs *)regs) :
+                         ksu_adb_root_handle_execve((struct pt_regs *)regs);
+        if (ret) {
+            pr_err("adb root failed: %ld\n", ret);
+        }
+    } else if (ksu_su_compat_enabled) {
+        ret = execveat ? ksu_handle_execveat_sucompat(filename_user, orig_nr, (struct pt_regs *)regs) :
+                         ksu_handle_execve_sucompat(filename_user, orig_nr, (struct pt_regs *)regs);
+        ksu_sulog_emit_pending(pending_root_execve, ret, GFP_KERNEL);
+        return ret;
+    }
+
+    ret = ksu_syscall_table[orig_nr](regs);
+    ksu_sulog_emit_pending(pending_root_execve, ret, GFP_KERNEL);
+    return ret;
+}
+
+long __nocfi ksu_hook_execve(int orig_nr, const struct pt_regs *regs)
+{
+    return ksu_hook_execve_common(orig_nr, regs, false);
+}
+
+long __nocfi ksu_hook_execveat(int orig_nr, const struct pt_regs *regs)
+{
+    return ksu_hook_execve_common(orig_nr, regs, true);
+}
+
+long __nocfi ksu_hook_setresuid(int orig_nr, const struct pt_regs *regs)
+{
+    uid_t old_uid = current_uid().val;
+    long ret = ksu_syscall_table[orig_nr](regs);
+
+    if (ret < 0)
+        return ret;
+
+    ksu_handle_setresuid(old_uid, current_uid().val);
+    return ret;
+}

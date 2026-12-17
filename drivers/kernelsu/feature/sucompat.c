@@ -1,1 +1,278 @@
-{"name":"sucompat.c","path":"kernelsu/feature/sucompat.c","sha":"ad394f1ffd32523330edf31d5a9993abcbb3840e","size":8234,"url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/feature/sucompat.c?ref=main","html_url":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/feature/sucompat.c","git_url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/ad394f1ffd32523330edf31d5a9993abcbb3840e","download_url":"https://raw.githubusercontent.com/Kujang-Kernel/KernelSU-Tiann-414/main/kernelsu/feature/sucompat.c","type":"file","content":"I2luY2x1ZGUgImxpbnV4L2ZpbGUuaCIKI2luY2x1ZGUgImxpbnV4L2ZjbnRs\nLmgiCiNpbmNsdWRlICJsaW51eC9uYW1laS5oIgojaW5jbHVkZSA8bGludXgv\nY29tcGlsZXJfdHlwZXMuaD4KI2luY2x1ZGUgPGxpbnV4L3ByZWVtcHQuaD4K\nI2luY2x1ZGUgPGxpbnV4L3ByaW50ay5oPgojaW5jbHVkZSA8bGludXgvbW0u\naD4KI2luY2x1ZGUgPGxpbnV4L3ZlcnNpb24uaD4KI2lmIExJTlVYX1ZFUlNJ\nT05fQ09ERSA+PSBLRVJORUxfVkVSU0lPTig1LCAwLCAwKQojaW5jbHVkZSA8\nbGludXgvcGd0YWJsZS5oPgojZWxzZQojaW5jbHVkZSA8YXNtL3BndGFibGUu\naD4KI2VuZGlmCiNpbmNsdWRlIDxsaW51eC91YWNjZXNzLmg+CiNpbmNsdWRl\nIDxhc20vY3VycmVudC5oPgojaW5jbHVkZSA8bGludXgvY3JlZC5oPgojaW5j\nbHVkZSA8bGludXgvZnMuaD4KI2luY2x1ZGUgPGxpbnV4L3R5cGVzLmg+CiNp\nbmNsdWRlIDxsaW51eC92ZXJzaW9uLmg+CiNpbmNsdWRlIDxsaW51eC9zY2hl\nZC90YXNrX3N0YWNrLmg+CiNpbmNsdWRlIDxsaW51eC9wdHJhY2UuaD4KCiNp\nbmNsdWRlICJhcmNoLmgiCiNpbmNsdWRlICJwb2xpY3kvYWxsb3dsaXN0Lmgi\nCiNpbmNsdWRlICJwb2xpY3kvZmVhdHVyZS5oIgojaW5jbHVkZSAia2xvZy5o\nIiAvLyBJV1lVIHByYWdtYToga2VlcAojaW5jbHVkZSAicnVudGltZS9rc3Vk\nLmgiCiNpbmNsdWRlICJmZWF0dXJlL3N1Y29tcGF0LmgiCiNpbmNsdWRlICJw\nb2xpY3kvYXBwX3Byb2ZpbGUuaCIKI2luY2x1ZGUgImhvb2svc3lzY2FsbF9o\nb29rLmgiCiNpbmNsdWRlICJzdXBlcmNhbGwvc3VwZXJjYWxsLmgiCiNpbmNs\ndWRlICJzdWxvZy9ldmVudC5oIgojaW5jbHVkZSAia3N1LmgiCiNpbmNsdWRl\nICJ1dGlsLmgiCgojZGVmaW5lIFNVX1BBVEggIi9zeXN0ZW0vYmluL3N1Igoj\nZGVmaW5lIFNIX1BBVEggIi9zeXN0ZW0vYmluL3NoIgoKYm9vbCBrc3Vfc3Vf\nY29tcGF0X2VuYWJsZWQgX19yZWFkX21vc3RseSA9IHRydWU7CgpzdGF0aWMg\naW50IHN1X2NvbXBhdF9mZWF0dXJlX2dldCh1NjQgKnZhbHVlKQp7CiAgICAq\ndmFsdWUgPSBrc3Vfc3VfY29tcGF0X2VuYWJsZWQgPyAxIDogMDsKICAgIHJl\ndHVybiAwOwp9CgpzdGF0aWMgaW50IHN1X2NvbXBhdF9mZWF0dXJlX3NldCh1\nNjQgdmFsdWUpCnsKICAgIGJvb2wgZW5hYmxlID0gdmFsdWUgIT0gMDsKICAg\nIGtzdV9zdV9jb21wYXRfZW5hYmxlZCA9IGVuYWJsZTsKICAgIHByX2luZm8o\nInN1X2NvbXBhdDogc2V0IHRvICVkXG4iLCBlbmFibGUpOwogICAgcmV0dXJu\nIDA7Cn0KCnN0YXRpYyBjb25zdCBzdHJ1Y3Qga3N1X2ZlYXR1cmVfaGFuZGxl\nciBzdV9jb21wYXRfaGFuZGxlciA9IHsKICAgIC5mZWF0dXJlX2lkID0gS1NV\nX0ZFQVRVUkVfU1VfQ09NUEFULAogICAgLm5hbWUgPSAic3VfY29tcGF0IiwK\nICAgIC5nZXRfaGFuZGxlciA9IHN1X2NvbXBhdF9mZWF0dXJlX2dldCwKICAg\nIC5zZXRfaGFuZGxlciA9IHN1X2NvbXBhdF9mZWF0dXJlX3NldCwKfTsKCnN0\nYXRpYyBjaGFyIF9fdXNlciAqa3N1ZF91c2VyX3BhdGgodm9pZCkKewogICAg\nc3RhdGljIGNvbnN0IGNoYXIga3N1ZF9wYXRoW10gPSBLU1VEX1BBVEg7Cgog\nICAgcmV0dXJuIHVzZXJzcGFjZV9zdGFja19idWZmZXIoa3N1ZF9wYXRoLCBz\naXplb2Yoa3N1ZF9wYXRoKSk7Cn0KCnN0YXRpYyBjaGFyIF9fdXNlciAqZW1w\ndHlfdXNlcl9wYXRoKHZvaWQpCnsKICAgIHJldHVybiB1c2Vyc3BhY2Vfc3Rh\nY2tfYnVmZmVyKCIiLCBzaXplb2YoIiIpKTsKfQoKc3RhdGljIGNvbnN0IGNo\nYXIgc3VfcGF0aFtdID0gU1VfUEFUSDsKCnN0YXRpYyBib29sIGlzX2tzdWRf\nZXhpc3RzKCkKewogICAgc3RydWN0IHBhdGggcGF0aDsKCiAgICBpZiAoa2Vy\nbl9wYXRoKEtTVURfUEFUSCwgMCwgJnBhdGgpIDwgMCkgewogICAgICAgIHJl\ndHVybiBmYWxzZTsKICAgIH0KICAgIHBhdGhfcHV0KCZwYXRoKTsKICAgIHJl\ndHVybiB0cnVlOwp9Cgpsb25nIGtzdV9oYW5kbGVfZmFjY2Vzc2F0X3N1Y29t\ncGF0KGludCBvcmlnX25yLCBzdHJ1Y3QgcHRfcmVncyAqcmVncykKewogICAg\nY29uc3QgY2hhciBfX3VzZXIgKipmaWxlbmFtZV91c2VyLCAqb3JpZ19maWxl\nbmFtZTsKICAgIGxvbmcgcmV0OwogICAgY29uc3Qgc3RydWN0IGNyZWQgKm9s\nZF9jcmVkOwoKICAgIGlmICgha3N1X2lzX2FsbG93X3VpZF9mb3JfY3VycmVu\ndChjdXJyZW50X3VpZCgpLnZhbCkpIHsKICAgICAgICBnb3RvIGRvX29yaWdf\nZmFjZXNzYXQ7CiAgICB9CgogICAgZmlsZW5hbWVfdXNlciA9IChjb25zdCBj\naGFyIF9fdXNlciAqKikmUFRfUkVHU19QQVJNMihyZWdzKTsKCiAgICBjaGFy\nIHBhdGhbc2l6ZW9mKHN1X3BhdGgpICsgMV07CiAgICBtZW1zZXQocGF0aCwg\nMCwgc2l6ZW9mKHBhdGgpKTsKICAgIHN0cm5jcHlfZnJvbV91c2VyX25vZmF1\nbHQocGF0aCwgKmZpbGVuYW1lX3VzZXIsIHNpemVvZihwYXRoKSk7CgogICAg\naWYgKHVubGlrZWx5KCFtZW1jbXAocGF0aCwgc3VfcGF0aCwgc2l6ZW9mKHN1\nX3BhdGgpKSkpIHsKICAgICAgICBvbGRfY3JlZCA9IG92ZXJyaWRlX2NyZWRz\nKGtzdV9jcmVkKTsKICAgICAgICBpZiAoaXNfa3N1ZF9leGlzdHMoKSkgewog\nICAgICAgICAgICBwcl9pbmZvKCJmYWNjZXNzYXQgc3UtPmtzdWQhXG4iKTsK\nICAgICAgICAgICAgb3JpZ19maWxlbmFtZSA9ICpmaWxlbmFtZV91c2VyOwog\nICAgICAgICAgICAqZmlsZW5hbWVfdXNlciA9IGtzdWRfdXNlcl9wYXRoKCk7\nCiAgICAgICAgICAgIHJldCA9IGtzdV9zeXNjYWxsX3RhYmxlW29yaWdfbnJd\nKHJlZ3MpOwogICAgICAgICAgICByZXZlcnRfY3JlZHMob2xkX2NyZWQpOwog\nICAgICAgICAgICAqZmlsZW5hbWVfdXNlciA9IG9yaWdfZmlsZW5hbWU7CiAg\nICAgICAgICAgIHJldHVybiByZXQ7CiAgICAgICAgfSBlbHNlIHsKICAgICAg\nICAgICAgcmV2ZXJ0X2NyZWRzKG9sZF9jcmVkKTsKICAgICAgICB9CiAgICB9\nCgpkb19vcmlnX2ZhY2Vzc2F0OgogICAgcmV0dXJuIGtzdV9zeXNjYWxsX3Rh\nYmxlW29yaWdfbnJdKHJlZ3MpOwp9Cgpsb25nIGtzdV9oYW5kbGVfc3RhdF9z\ndWNvbXBhdChpbnQgb3JpZ19uciwgc3RydWN0IHB0X3JlZ3MgKnJlZ3MpCnsK\nICAgIGNvbnN0IGNoYXIgX191c2VyICoqZmlsZW5hbWVfdXNlciwgKm9yaWdf\nZmlsZW5hbWU7CiAgICBsb25nIHJldDsKICAgIGNvbnN0IHN0cnVjdCBjcmVk\nICpvbGRfY3JlZDsKCiAgICBpZiAoIWtzdV9pc19hbGxvd191aWRfZm9yX2N1\ncnJlbnQoY3VycmVudF91aWQoKS52YWwpKSB7CiAgICAgICAgZ290byBkb19v\ncmlnX3N0YXQ7CiAgICB9CgogICAgZmlsZW5hbWVfdXNlciA9IChjb25zdCBj\naGFyIF9fdXNlciAqKikmUFRfUkVHU19QQVJNMihyZWdzKTsKCiAgICBjaGFy\nIHBhdGhbc2l6ZW9mKHN1X3BhdGgpICsgMV07CiAgICBtZW1zZXQocGF0aCwg\nMCwgc2l6ZW9mKHBhdGgpKTsKICAgIHN0cm5jcHlfZnJvbV91c2VyX25vZmF1\nbHQocGF0aCwgKmZpbGVuYW1lX3VzZXIsIHNpemVvZihwYXRoKSk7CgogICAg\naWYgKHVubGlrZWx5KCFtZW1jbXAocGF0aCwgc3VfcGF0aCwgc2l6ZW9mKHN1\nX3BhdGgpKSkpIHsKICAgICAgICBvbGRfY3JlZCA9IG92ZXJyaWRlX2NyZWRz\nKGtzdV9jcmVkKTsKICAgICAgICBpZiAoaXNfa3N1ZF9leGlzdHMoKSkgewog\nICAgICAgICAgICBwcl9pbmZvKCJuZXdmc3RhdGF0IHN1LT5rc3VkIVxuIik7\nCiAgICAgICAgICAgIG9yaWdfZmlsZW5hbWUgPSAqZmlsZW5hbWVfdXNlcjsK\nICAgICAgICAgICAgKmZpbGVuYW1lX3VzZXIgPSBrc3VkX3VzZXJfcGF0aCgp\nOwogICAgICAgICAgICByZXQgPSBrc3Vfc3lzY2FsbF90YWJsZVtvcmlnX25y\nXShyZWdzKTsKICAgICAgICAgICAgcmV2ZXJ0X2NyZWRzKG9sZF9jcmVkKTsK\nICAgICAgICAgICAgKmZpbGVuYW1lX3VzZXIgPSBvcmlnX2ZpbGVuYW1lOwog\nICAgICAgICAgICByZXR1cm4gcmV0OwogICAgICAgIH0gZWxzZSB7CiAgICAg\nICAgICAgIHJldmVydF9jcmVkcyhvbGRfY3JlZCk7CiAgICAgICAgfQogICAg\nfQoKZG9fb3JpZ19zdGF0OgogICAgcmV0dXJuIGtzdV9zeXNjYWxsX3RhYmxl\nW29yaWdfbnJdKHJlZ3MpOwp9CgpzdGF0aWMgbG9uZyBrc3VfaGFuZGxlX2V4\nZWN2ZV9zdWNvbXBhdF9jb21tb24oY29uc3QgY2hhciBfX3VzZXIgKipmaWxl\nbmFtZV91c2VyLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg\nICAgICAgICAgICAgY29uc3QgY2hhciBfX3VzZXIgKmNvbnN0IF9fdXNlciAq\nYXJndl91c2VyLCB1bnNpZ25lZCBsb25nIGVudnAsCiAgICAgICAgICAgICAg\nICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBib29sIGV4ZWN2ZWF0\nLCBpbnQgb3JpZ19uciwgc3RydWN0IHB0X3JlZ3MgKnJlZ3MpCnsKICAgIGNv\nbnN0IGNoYXIgX191c2VyICpmbjsKICAgIHN0cnVjdCBrc3Vfc3Vsb2dfcGVu\nZGluZ19ldmVudCAqcGVuZGluZ19zdWNvbXBhdCA9IE5VTEw7CiAgICBjaGFy\nIHBhdGhbc2l6ZW9mKHN1X3BhdGgpICsgMV07CiAgICBsb25nIHJldCwgb3Jp\nZ19yZWdzWzVdOwogICAgdW5zaWduZWQgbG9uZyBhZGRyOwogICAgaW50IHN1\nX2ZkID0gLTE7CiAgICBpbnQgdG1wX2ZkOwogICAgc3RydWN0IGZpbGUgKmtz\ndWRfZmlsZTsKICAgIGNvbnN0IHN0cnVjdCBjcmVkICpvbGRfY3JlZDsKCiAg\nICBpZiAoZXhlY3ZlYXQgJiYgKChpbnQpUFRfUkVHU19TWVNDQUxMX1BBUk0x\nKHJlZ3MpICE9IEFUX0ZEQ1dEIHx8IChpbnQpUFRfUkVHU19QQVJNNShyZWdz\nKSAhPSAwKSkKICAgICAgICBnb3RvIGRvX29yaWdfZXhlY3ZlOwoKICAgIGlm\nICh1bmxpa2VseSghZmlsZW5hbWVfdXNlcikpCiAgICAgICAgZ290byBkb19v\ncmlnX2V4ZWN2ZTsKCiAgICBpZiAoIWtzdV9pc19hbGxvd191aWRfZm9yX2N1\ncnJlbnQoY3VycmVudF91aWQoKS52YWwpKQogICAgICAgIGdvdG8gZG9fb3Jp\nZ19leGVjdmU7CgogICAgYWRkciA9IHVudGFnZ2VkX2FkZHIoKHVuc2lnbmVk\nIGxvbmcpKmZpbGVuYW1lX3VzZXIpOwogICAgZm4gPSAoY29uc3QgY2hhciBf\nX3VzZXIgKilhZGRyOwogICAgbWVtc2V0KHBhdGgsIDAsIHNpemVvZihwYXRo\nKSk7CgogICAgcmV0ID0gc3RybmNweV9mcm9tX3VzZXIocGF0aCwgZm4sIHNp\nemVvZihwYXRoKSk7CgogICAgaWYgKHJldCA8IDApIHsKICAgICAgICBwcl93\nYXJuKCJBY2Nlc3MgZmlsZW5hbWUgd2hlbiBleGVjdmUgZmFpbGVkOiAlbGQi\nLCByZXQpOwogICAgICAgIGdvdG8gZG9fb3JpZ19leGVjdmU7CiAgICB9Cgog\nICAgaWYgKGxpa2VseShtZW1jbXAocGF0aCwgc3VfcGF0aCwgc2l6ZW9mKHN1\nX3BhdGgpKSkpCiAgICAgICAgZ290byBkb19vcmlnX2V4ZWN2ZTsKCiAgICBw\ncl9pbmZvKCJzeXNfZXhlY3ZlIHN1IGZvdW5kXG4iKTsKCiAgICB0bXBfZmQg\nPSBnZXRfdW51c2VkX2ZkX2ZsYWdzKE9fQ0xPRVhFQyk7CiAgICBpZiAodG1w\nX2ZkIDwgMCkgewogICAgICAgIHByX2VycigiYWxsb2MgdG1wIGZkIGVycjog\nJWRcbiIsIHRtcF9mZCk7CiAgICAgICAgZ290byBkb19vcmlnX2V4ZWN2ZTsK\nICAgIH0KCiAgICBvbGRfY3JlZCA9IG92ZXJyaWRlX2NyZWRzKGtzdV9jcmVk\nKTsKICAgIGtzdWRfZmlsZSA9IGZpbHBfb3BlbihLU1VEX1BBVEgsIE9fUEFU\nSCwgMCk7CiAgICByZXZlcnRfY3JlZHMob2xkX2NyZWQpOwogICAgaWYgKElT\nX0VSUihrc3VkX2ZpbGUpKSB7CiAgICAgICAgcHJfZXJyKCJvcGVuIGtzdWQg\nZXJyOiAlbGRcbiIsIFBUUl9FUlIoa3N1ZF9maWxlKSk7CiAgICAgICAgcHV0\nX3VudXNlZF9mZCh0bXBfZmQpOwogICAgICAgIGdvdG8gZG9fb3JpZ19leGVj\ndmU7CiAgICB9CgogICAgZmRfaW5zdGFsbCh0bXBfZmQsIGtzdWRfZmlsZSk7\nCgogICAgcGVuZGluZ19zdWNvbXBhdCA9IGtzdV9zdWxvZ19jYXB0dXJlX3N1\nY29tcGF0KCpmaWxlbmFtZV91c2VyLCBhcmd2X3VzZXIsIEdGUF9LRVJORUwp\nOwogICAgLy8gZXhlY3ZlKGZpbGUsIGFyZ3YsIGVudmlyb24pCiAgICAvLyBl\neGVjdmVhdChmZCwgZmlsZSwgYXJndiwgZW52aXJvbiwgZmxhZ3MpCiAgICBv\ncmlnX3JlZ3NbMF0gPSBQVF9SRUdTX1NZU0NBTExfUEFSTTEocmVncyk7CiAg\nICBvcmlnX3JlZ3NbMV0gPSByZWdzLT5fX1BUX1BBUk0yX1JFRzsKICAgIG9y\naWdfcmVnc1syXSA9IHJlZ3MtPl9fUFRfUEFSTTNfUkVHOwogICAgb3JpZ19y\nZWdzWzNdID0gcmVncy0+X19QVF9TWVNDQUxMX1BBUk00X1JFRzsKICAgIG9y\naWdfcmVnc1s0XSA9IHJlZ3MtPl9fUFRfUEFSTTVfUkVHOwogICAgcmVncy0+\nX19QVF9QQVJNNV9SRUcgPSBBVF9FTVBUWV9QQVRIOwogICAgcmVncy0+X19Q\nVF9TWVNDQUxMX1BBUk00X1JFRyA9IGVudnA7CiAgICByZWdzLT5fX1BUX1BB\nUk0zX1JFRyA9ICh1bnNpZ25lZCBsb25nKWFyZ3ZfdXNlcjsKICAgIHJlZ3Mt\nPl9fUFRfUEFSTTJfUkVHID0gZW1wdHlfdXNlcl9wYXRoKCk7CiAgICBQVF9S\nRUdTX1NZU0NBTExfUEFSTTEocmVncykgPSB0bXBfZmQ7CgogICAgcmV0ID0g\nZXNjYXBlX3dpdGhfcm9vdF9wcm9maWxlKCk7CiAgICBpZiAocmV0KSB7CiAg\nICAgICAgcHJfZXJyKCJlc2NhcGVfd2l0aF9yb290X3Byb2ZpbGUgZmFpbGVk\nOiAlbGRcbiIsIHJldCk7CiAgICB9CiAgICBrc3Vfc3Vsb2dfZW1pdF9wZW5k\naW5nKHBlbmRpbmdfc3Vjb21wYXQsIHJldCwgR0ZQX0tFUk5FTCk7CgogICAg\ncmV0ID0ga3N1X3N5c2NhbGxfdGFibGVbX19OUl9leGVjdmVhdF0ocmVncyk7\nCiAgICBpZiAocmV0IDwgMCkgewogICAgICAgIGtzdV9jbG9zZV9mZCh0bXBf\nZmQpOwogICAgICAgIFBUX1JFR1NfU1lTQ0FMTF9QQVJNMShyZWdzKSA9IG9y\naWdfcmVnc1swXTsKICAgICAgICByZWdzLT5fX1BUX1BBUk0yX1JFRyA9IG9y\naWdfcmVnc1sxXTsKICAgICAgICByZWdzLT5fX1BUX1BBUk0zX1JFRyA9IG9y\naWdfcmVnc1syXTsKICAgICAgICByZWdzLT5fX1BUX1NZU0NBTExfUEFSTTRf\nUkVHID0gb3JpZ19yZWdzWzNdOwogICAgICAgIHJlZ3MtPl9fUFRfUEFSTTVf\nUkVHID0gb3JpZ19yZWdzWzRdOwogICAgfSBlbHNlIHsKICAgICAgICAvLyBP\nbmx5IGdyYW50IHRoZSBzY29wZWQgZHJpdmVyIGNhcGFiaWxpdHkgYWZ0ZXIg\ndGhlIHNlbGVjdGVkIHJvb3QKICAgICAgICAvLyBwcm9maWxlIGhhcyBiZWVu\nIGFwcGxpZWQgc3VjY2Vzc2Z1bGx5LgogICAgICAgIHN1X2ZkID0ga3N1X2lu\nc3RhbGxfc3VfZmQoKTsKICAgICAgICBpZiAoc3VfZmQgPCAwKSB7CiAgICAg\nICAgICAgIHByX3dhcm4oImluc3RhbGwgc3Ugc2Vzc2lvbiBmZCBmYWlsZWQ6\nICVkXG4iLCBzdV9mZCk7CiAgICAgICAgfQogICAgfQogICAgcmV0dXJuIHJl\ndDsKCmRvX29yaWdfZXhlY3ZlOgogICAgcmV0dXJuIGtzdV9zeXNjYWxsX3Rh\nYmxlW29yaWdfbnJdKHJlZ3MpOwp9Cgpsb25nIGtzdV9oYW5kbGVfZXhlY3Zl\nX3N1Y29tcGF0KGNvbnN0IGNoYXIgX191c2VyICoqZmlsZW5hbWVfdXNlciwg\naW50IG9yaWdfbnIsIHN0cnVjdCBwdF9yZWdzICpyZWdzKQp7CiAgICByZXR1\ncm4ga3N1X2hhbmRsZV9leGVjdmVfc3Vjb21wYXRfY29tbW9uKGZpbGVuYW1l\nX3VzZXIsIChjb25zdCBjaGFyIF9fdXNlciAqY29uc3QgX191c2VyICopUFRf\nUkVHU19QQVJNMihyZWdzKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAg\nICAgICAgICAgICAgICAgICAgUFRfUkVHU19QQVJNMyhyZWdzKSwgZmFsc2Us\nIG9yaWdfbnIsIHJlZ3MpOwp9Cgpsb25nIGtzdV9oYW5kbGVfZXhlY3ZlYXRf\nc3Vjb21wYXQoY29uc3QgY2hhciBfX3VzZXIgKipmaWxlbmFtZV91c2VyLCBp\nbnQgb3JpZ19uciwgc3RydWN0IHB0X3JlZ3MgKnJlZ3MpCnsKICAgIHJldHVy\nbiBrc3VfaGFuZGxlX2V4ZWN2ZV9zdWNvbXBhdF9jb21tb24oZmlsZW5hbWVf\ndXNlciwgKGNvbnN0IGNoYXIgX191c2VyICpjb25zdCBfX3VzZXIgKilQVF9S\nRUdTX1BBUk0zKHJlZ3MpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAg\nICAgICAgICAgICAgICAgICBQVF9SRUdTX1NZU0NBTExfUEFSTTQocmVncyks\nIHRydWUsIG9yaWdfbnIsIHJlZ3MpOwp9CgovLyBzdWNvbXBhdDogcGVybWl0\ndGVkIHByb2Nlc3MgY2FuIGV4ZWN1dGUgJ3N1JyB0byBnYWluIHJvb3QgYWNj\nZXNzLgp2b2lkIF9faW5pdCBrc3Vfc3Vjb21wYXRfaW5pdCgpCnsKICAgIGlm\nIChrc3VfcmVnaXN0ZXJfZmVhdHVyZV9oYW5kbGVyKCZzdV9jb21wYXRfaGFu\nZGxlcikpIHsKICAgICAgICBwcl9lcnIoIkZhaWxlZCB0byByZWdpc3RlciBz\ndV9jb21wYXQgZmVhdHVyZSBoYW5kbGVyXG4iKTsKICAgIH0KfQoKdm9pZCBf\nX2V4aXQga3N1X3N1Y29tcGF0X2V4aXQoKQp7CiAgICBrc3VfdW5yZWdpc3Rl\ncl9mZWF0dXJlX2hhbmRsZXIoS1NVX0ZFQVRVUkVfU1VfQ09NUEFUKTsKfQo=\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/feature/sucompat.c?ref=main","git":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/ad394f1ffd32523330edf31d5a9993abcbb3840e","html":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/feature/sucompat.c"}}
+#include "linux/file.h"
+#include "linux/fcntl.h"
+#include "linux/namei.h"
+#include <linux/compiler_types.h>
+#include <linux/preempt.h>
+#include <linux/printk.h>
+#include <linux/mm.h>
+#include <linux/version.h>
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0)
+#include <linux/pgtable.h>
+#else
+#include <asm/pgtable.h>
+#endif
+#include <linux/uaccess.h>
+#include <asm/current.h>
+#include <linux/cred.h>
+#include <linux/fs.h>
+#include <linux/types.h>
+#include <linux/version.h>
+#include <linux/sched/task_stack.h>
+#include <linux/ptrace.h>
+
+#include "arch.h"
+#include "policy/allowlist.h"
+#include "policy/feature.h"
+#include "klog.h" // IWYU pragma: keep
+#include "runtime/ksud.h"
+#include "feature/sucompat.h"
+#include "policy/app_profile.h"
+#include "hook/syscall_hook.h"
+#include "supercall/supercall.h"
+#include "sulog/event.h"
+#include "ksu.h"
+#include "util.h"
+
+#define SU_PATH "/system/bin/su"
+#define SH_PATH "/system/bin/sh"
+
+bool ksu_su_compat_enabled __read_mostly = true;
+
+static int su_compat_feature_get(u64 *value)
+{
+    *value = ksu_su_compat_enabled ? 1 : 0;
+    return 0;
+}
+
+static int su_compat_feature_set(u64 value)
+{
+    bool enable = value != 0;
+    ksu_su_compat_enabled = enable;
+    pr_info("su_compat: set to %d\n", enable);
+    return 0;
+}
+
+static const struct ksu_feature_handler su_compat_handler = {
+    .feature_id = KSU_FEATURE_SU_COMPAT,
+    .name = "su_compat",
+    .get_handler = su_compat_feature_get,
+    .set_handler = su_compat_feature_set,
+};
+
+static char __user *ksud_user_path(void)
+{
+    static const char ksud_path[] = KSUD_PATH;
+
+    return userspace_stack_buffer(ksud_path, sizeof(ksud_path));
+}
+
+static char __user *empty_user_path(void)
+{
+    return userspace_stack_buffer("", sizeof(""));
+}
+
+static const char su_path[] = SU_PATH;
+
+static bool is_ksud_exists()
+{
+    struct path path;
+
+    if (kern_path(KSUD_PATH, 0, &path) < 0) {
+        return false;
+    }
+    path_put(&path);
+    return true;
+}
+
+long ksu_handle_faccessat_sucompat(int orig_nr, struct pt_regs *regs)
+{
+    const char __user **filename_user, *orig_filename;
+    long ret;
+    const struct cred *old_cred;
+
+    if (!ksu_is_allow_uid_for_current(current_uid().val)) {
+        goto do_orig_facessat;
+    }
+
+    filename_user = (const char __user **)&PT_REGS_PARM2(regs);
+
+    char path[sizeof(su_path) + 1];
+    memset(path, 0, sizeof(path));
+    strncpy_from_user_nofault(path, *filename_user, sizeof(path));
+
+    if (unlikely(!memcmp(path, su_path, sizeof(su_path)))) {
+        old_cred = override_creds(ksu_cred);
+        if (is_ksud_exists()) {
+            pr_info("faccessat su->ksud!\n");
+            orig_filename = *filename_user;
+            *filename_user = ksud_user_path();
+            ret = ksu_syscall_table[orig_nr](regs);
+            revert_creds(old_cred);
+            *filename_user = orig_filename;
+            return ret;
+        } else {
+            revert_creds(old_cred);
+        }
+    }
+
+do_orig_facessat:
+    return ksu_syscall_table[orig_nr](regs);
+}
+
+long ksu_handle_stat_sucompat(int orig_nr, struct pt_regs *regs)
+{
+    const char __user **filename_user, *orig_filename;
+    long ret;
+    const struct cred *old_cred;
+
+    if (!ksu_is_allow_uid_for_current(current_uid().val)) {
+        goto do_orig_stat;
+    }
+
+    filename_user = (const char __user **)&PT_REGS_PARM2(regs);
+
+    char path[sizeof(su_path) + 1];
+    memset(path, 0, sizeof(path));
+    strncpy_from_user_nofault(path, *filename_user, sizeof(path));
+
+    if (unlikely(!memcmp(path, su_path, sizeof(su_path)))) {
+        old_cred = override_creds(ksu_cred);
+        if (is_ksud_exists()) {
+            pr_info("newfstatat su->ksud!\n");
+            orig_filename = *filename_user;
+            *filename_user = ksud_user_path();
+            ret = ksu_syscall_table[orig_nr](regs);
+            revert_creds(old_cred);
+            *filename_user = orig_filename;
+            return ret;
+        } else {
+            revert_creds(old_cred);
+        }
+    }
+
+do_orig_stat:
+    return ksu_syscall_table[orig_nr](regs);
+}
+
+static long ksu_handle_execve_sucompat_common(const char __user **filename_user,
+                                              const char __user *const __user *argv_user, unsigned long envp,
+                                              bool execveat, int orig_nr, struct pt_regs *regs)
+{
+    const char __user *fn;
+    struct ksu_sulog_pending_event *pending_sucompat = NULL;
+    char path[sizeof(su_path) + 1];
+    long ret, orig_regs[5];
+    unsigned long addr;
+    int su_fd = -1;
+    int tmp_fd;
+    struct file *ksud_file;
+    const struct cred *old_cred;
+
+    if (execveat && ((int)PT_REGS_SYSCALL_PARM1(regs) != AT_FDCWD || (int)PT_REGS_PARM5(regs) != 0))
+        goto do_orig_execve;
+
+    if (unlikely(!filename_user))
+        goto do_orig_execve;
+
+    if (!ksu_is_allow_uid_for_current(current_uid().val))
+        goto do_orig_execve;
+
+    addr = untagged_addr((unsigned long)*filename_user);
+    fn = (const char __user *)addr;
+    memset(path, 0, sizeof(path));
+
+    ret = strncpy_from_user(path, fn, sizeof(path));
+
+    if (ret < 0) {
+        pr_warn("Access filename when execve failed: %ld", ret);
+        goto do_orig_execve;
+    }
+
+    if (likely(memcmp(path, su_path, sizeof(su_path))))
+        goto do_orig_execve;
+
+    pr_info("sys_execve su found\n");
+
+    tmp_fd = get_unused_fd_flags(O_CLOEXEC);
+    if (tmp_fd < 0) {
+        pr_err("alloc tmp fd err: %d\n", tmp_fd);
+        goto do_orig_execve;
+    }
+
+    old_cred = override_creds(ksu_cred);
+    ksud_file = filp_open(KSUD_PATH, O_PATH, 0);
+    revert_creds(old_cred);
+    if (IS_ERR(ksud_file)) {
+        pr_err("open ksud err: %ld\n", PTR_ERR(ksud_file));
+        put_unused_fd(tmp_fd);
+        goto do_orig_execve;
+    }
+
+    fd_install(tmp_fd, ksud_file);
+
+    pending_sucompat = ksu_sulog_capture_sucompat(*filename_user, argv_user, GFP_KERNEL);
+    // execve(file, argv, environ)
+    // execveat(fd, file, argv, environ, flags)
+    orig_regs[0] = PT_REGS_SYSCALL_PARM1(regs);
+    orig_regs[1] = regs->__PT_PARM2_REG;
+    orig_regs[2] = regs->__PT_PARM3_REG;
+    orig_regs[3] = regs->__PT_SYSCALL_PARM4_REG;
+    orig_regs[4] = regs->__PT_PARM5_REG;
+    regs->__PT_PARM5_REG = AT_EMPTY_PATH;
+    regs->__PT_SYSCALL_PARM4_REG = envp;
+    regs->__PT_PARM3_REG = (unsigned long)argv_user;
+    regs->__PT_PARM2_REG = empty_user_path();
+    PT_REGS_SYSCALL_PARM1(regs) = tmp_fd;
+
+    ret = escape_with_root_profile();
+    if (ret) {
+        pr_err("escape_with_root_profile failed: %ld\n", ret);
+    }
+    ksu_sulog_emit_pending(pending_sucompat, ret, GFP_KERNEL);
+
+    ret = ksu_syscall_table[__NR_execveat](regs);
+    if (ret < 0) {
+        ksu_close_fd(tmp_fd);
+        PT_REGS_SYSCALL_PARM1(regs) = orig_regs[0];
+        regs->__PT_PARM2_REG = orig_regs[1];
+        regs->__PT_PARM3_REG = orig_regs[2];
+        regs->__PT_SYSCALL_PARM4_REG = orig_regs[3];
+        regs->__PT_PARM5_REG = orig_regs[4];
+    } else {
+        // Only grant the scoped driver capability after the selected root
+        // profile has been applied successfully.
+        su_fd = ksu_install_su_fd();
+        if (su_fd < 0) {
+            pr_warn("install su session fd failed: %d\n", su_fd);
+        }
+    }
+    return ret;
+
+do_orig_execve:
+    return ksu_syscall_table[orig_nr](regs);
+}
+
+long ksu_handle_execve_sucompat(const char __user **filename_user, int orig_nr, struct pt_regs *regs)
+{
+    return ksu_handle_execve_sucompat_common(filename_user, (const char __user *const __user *)PT_REGS_PARM2(regs),
+                                             PT_REGS_PARM3(regs), false, orig_nr, regs);
+}
+
+long ksu_handle_execveat_sucompat(const char __user **filename_user, int orig_nr, struct pt_regs *regs)
+{
+    return ksu_handle_execve_sucompat_common(filename_user, (const char __user *const __user *)PT_REGS_PARM3(regs),
+                                             PT_REGS_SYSCALL_PARM4(regs), true, orig_nr, regs);
+}
+
+// sucompat: permitted process can execute 'su' to gain root access.
+void __init ksu_sucompat_init()
+{
+    if (ksu_register_feature_handler(&su_compat_handler)) {
+        pr_err("Failed to register su_compat feature handler\n");
+    }
+}
+
+void __exit ksu_sucompat_exit()
+{
+    ksu_unregister_feature_handler(KSU_FEATURE_SU_COMPAT);
+}

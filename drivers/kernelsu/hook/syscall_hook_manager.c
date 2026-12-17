@@ -1,1 +1,283 @@
-{"name":"syscall_hook_manager.c","path":"kernelsu/hook/syscall_hook_manager.c","sha":"b8de1ebb770eb2bb01e3dec7687fe7b97f969202","size":8366,"url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/syscall_hook_manager.c?ref=main","html_url":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/syscall_hook_manager.c","git_url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/b8de1ebb770eb2bb01e3dec7687fe7b97f969202","download_url":"https://raw.githubusercontent.com/Kujang-Kernel/KernelSU-Tiann-414/main/kernelsu/hook/syscall_hook_manager.c","type":"file","content":"I2luY2x1ZGUgImxpbnV4L3ByaW50ay5oIgojaW5jbHVkZSA8bGludXgva3By\nb2Jlcy5oPgojaW5jbHVkZSA8bGludXgvdHJhY2Vwb2ludC5oPgojaW5jbHVk\nZSA8YXNtL3N5c2NhbGwuaD4KI2luY2x1ZGUgPGxpbnV4L3B0cmFjZS5oPgoj\naW5jbHVkZSA8bGludXgvc2xhYi5oPgojaW5jbHVkZSA8dHJhY2UvZXZlbnRz\nL3N5c2NhbGxzLmg+CgojaW5jbHVkZSA8bGludXgvdmVyc2lvbi5oPgojaW5j\nbHVkZSA8bGludXgvc2NoZWQvdGFza19zdGFjay5oPgojaW5jbHVkZSA8bGlu\ndXgvY29tcGF0Lmg+CgojaW5jbHVkZSAiYXJjaC5oIgojaW5jbHVkZSAiaW5m\ncmEvc3ltYm9sX3Jlc29sdmVyLmgiCiNpbmNsdWRlICJrbG9nLmgiIC8vIElX\nWVUgcHJhZ21hOiBrZWVwCiNpbmNsdWRlICJob29rL3N5c2NhbGxfaG9va19t\nYW5hZ2VyLmgiCiNpbmNsdWRlICJob29rL3RwX21hcmtlci5oIgojaW5jbHVk\nZSAiZmVhdHVyZS9zdWNvbXBhdC5oIgojaW5jbHVkZSAiaG9vay9zZXR1aWRf\naG9vay5oIgojaW5jbHVkZSAiaG9vay9zeXNjYWxsX2hvb2suaCIKI2luY2x1\nZGUgImhvb2svc3lzY2FsbF9ldmVudF9icmlkZ2UuaCIKI2lmIGRlZmluZWQo\nX19yaXNjdikKI2luY2x1ZGUgImhvb2svcmlzY3Y2NC9zeXNjYWxsX3JlZ3Mu\naCIKI2VuZGlmCgojaWYgZGVmaW5lZChDT05GSUdfSEFWRV9TWVNDQUxMX1RS\nQUNFUE9JTlRTKSAmJiBkZWZpbmVkKENPTkZJR19UUkFDRVBPSU5UUykKLy8g\nc3lzX2VudGVyIGhhbmRsZXI6IHJlZGlyZWN0IGhvb2tlZCBzeXNjYWxscyB0\nbyB0aGUgZGlzcGF0Y2hlcgpzdGF0aWMgdm9pZCBrc3Vfc3lzX2VudGVyX2hh\nbmRsZXIodm9pZCAqZGF0YSwgc3RydWN0IHB0X3JlZ3MgKnJlZ3MsIGxvbmcg\naWQpCnsKICAgIGlmICgha3N1X3Rhc2tfbWFya2VkKGN1cnJlbnQpKQogICAg\nICAgIHJldHVybjsKCiNpZiBkZWZpbmVkKF9feDg2XzY0X18pCiAgICBpZiAo\ndW5saWtlbHkoaW5fY29tcGF0X3N5c2NhbGwoKSkpCiNlbGlmIGRlZmluZWQo\nX19hYXJjaDY0X18pIHx8IGRlZmluZWQoX19yaXNjdikKICAgIGlmICh1bmxp\na2VseShpc19jb21wYXRfdGFzaygpKSkKI2VuZGlmCiAgICAgICAgcmV0dXJu\nOwoKICAgIGlmIChrc3VfZGlzcGF0Y2hlcl9uciA8IDApCiAgICAgICAgcmV0\ndXJuOwoKICAgIGlmIChrc3VfaGFzX3N5c2NhbGxfaG9vayhpZCkpIHsKICAg\nICAgICBzdHJ1Y3QgcHRfcmVncyAqY3VycmVudF9yZWdzID0gdGFza19wdF9y\nZWdzKGN1cnJlbnQpOwoKI2lmIGRlZmluZWQoX194ODZfNjRfXykKICAgICAg\nICAvLyBTdGFzaCB0aGUgb3JpZ2luYWwgc3lzY2FsbCBudW1iZXIgaW4gYXgu\nCiAgICAgICAgLy8gV2UgdXNlIGF4IGJlY2F1c2UgaXQgY3VycmVudGx5IGp1\nc3QgaG9sZHMgLUVOT1NZUyBhbmQgaXMgc2FmZSB0byBvdmVyd3JpdGUuCiAg\nICAgICAgY3VycmVudF9yZWdzLT5heCA9IGlkOwogICAgICAgIGN1cnJlbnRf\ncmVncy0+b3JpZ19heCA9IGtzdV9kaXNwYXRjaGVyX25yOwojZWxpZiBkZWZp\nbmVkKF9fYWFyY2g2NF9fKQogICAgICAgIFBUX1JFR1NfT1JJR19TWVNDQUxM\nKGN1cnJlbnRfcmVncykgPSBpZDsKICAgICAgICBjdXJyZW50X3JlZ3MtPnN5\nc2NhbGxubyA9IGtzdV9kaXNwYXRjaGVyX25yOwojZWxpZiBkZWZpbmVkKF9f\ncmlzY3YpCiAgICAgICAgLyogb3JpZ19hMCByZXRhaW5zIGFyZ3VtZW50IHpl\ncm87IGEwIGlzIHRoZSAtRU5PU1lTIHJldHVybiBzbG90LiAqLwogICAgICAg\nIGtzdV9yaXNjdl9yZWRpcmVjdF9zeXNjYWxsKGN1cnJlbnRfcmVncywgaWQs\nIGtzdV9kaXNwYXRjaGVyX25yKTsKI2VuZGlmCiAgICB9Cn0KCnN0YXRpYyBi\nb29sIHN5c19lbnRlcl9yZWdpc3RlcmVkOwoKI2lmZGVmIENPTkZJR19LUkVU\nUFJPQkVTCmVudW0gewogICAgVFBfQUREX1BST0JFLAogICAgVFBfUkVNT1ZF\nX1BST0JFLAogICAgVFBfUFJPQkVfQ09VTlQsCn07CgpzdGF0aWMgc3RydWN0\nIGtyZXRwcm9iZSAqdHBfcHJvYmVzOwpzdGF0aWMgdW5zaWduZWQgaW50IHBl\nbmRpbmdfY2hhbmdlczsKc3RhdGljIGJvb2wgdHJhY2tpbmc7CgpzdGF0aWMg\ndm9pZCB1cGRhdGVfbWFya2VyX21vZGVfbG9ja2VkKHZvaWQpCnsKICAgIHN0\ncnVjdCB0cmFjZXBvaW50X2Z1bmMgKmVudGVyOwogICAgYm9vbCBrc3Vfb25s\neV9saXN0ZW5lcjsKCiAgICBpZiAoIXRyYWNraW5nIHx8IHBlbmRpbmdfY2hh\nbmdlcykKICAgICAgICByZXR1cm47CgogICAgLy8gQm90aCBldmVudHMgc2hh\ncmUgb25lIHN5c2NhbGwgZmxhZywgZXZlbiB3aGVuIG9ubHkgc3lzX2V4aXQg\naGFzIGFub3RoZXIgbGlzdGVuZXIKICAgIHJjdV9yZWFkX2xvY2soKTsKICAg\nIGVudGVyID0gcmN1X2RlcmVmZXJlbmNlKF9fdHJhY2Vwb2ludF9zeXNfZW50\nZXIuZnVuY3MpOwogICAgLy8gZnVuY19hZGQoKSByZXNlcnZlcyBvbmUgZXh0\ncmEgc2xvdCBmb3IgYSBOVUxMIGZ1bmN0aW9uCiAgICAvLyBodHRwczovL2Fu\nZHJvaWQuZ29vZ2xlc291cmNlLmNvbS9rZXJuZWwvY29tbW9uLysvMWRiOTU5\nMzUyZjdiNTQ0MzA0YWQ4ZGQzOGNhYTEzYTc1Y2RlMzg4ZC9rZXJuZWwvdHJh\nY2Vwb2ludC5jIzIwNAogICAgLy8gQ2hlY2sgdGhhdCBlbnRlclswXS5mdW5j\nIGlzIG91cnMsIHRoZW4gdXNlIHRoZSBzYW1lIHRlc3QgYXMgbnJfZnVuY19z\ndGF0ZSgpCiAgICAvLyBBIE5VTEwgZW50ZXJbMV0uZnVuYyBtZWFucyB0aGVy\nZSBpcyBubyBzZWNvbmQgY2FsbGJhY2sKICAgIC8vIGh0dHBzOi8vYW5kcm9p\nZC5nb29nbGVzb3VyY2UuY29tL2tlcm5lbC9jb21tb24vKy8xZGI5NTkzNTJm\nN2I1NDQzMDRhZDhkZDM4Y2FhMTNhNzVjZGUzODhkL2tlcm5lbC90cmFjZXBv\naW50LmMjMzAxCiAgICBrc3Vfb25seV9saXN0ZW5lciA9IGZhbHNlOwogICAg\naWYgKGVudGVyICYmIFJFQURfT05DRShlbnRlclswXS5mdW5jKSA9PSBrc3Vf\nc3lzX2VudGVyX2hhbmRsZXIpIHsKICAgICAgICBrc3Vfb25seV9saXN0ZW5l\nciA9ICFSRUFEX09OQ0UoZW50ZXJbMV0uZnVuYykgJiYgIXJjdV9hY2Nlc3Nf\ncG9pbnRlcihfX3RyYWNlcG9pbnRfc3lzX2V4aXQuZnVuY3MpOwogICAgfQog\nICAgcmN1X3JlYWRfdW5sb2NrKCk7CgogICAga3N1X3NldF9vbmx5X2xpc3Rl\nbmVyX2xvY2tlZChrc3Vfb25seV9saXN0ZW5lcik7Cn0KCnN0YXRpYyBpbnQg\ndHBfY2hhbmdlX2JlZ2luKHN0cnVjdCBrcmV0cHJvYmVfaW5zdGFuY2UgKnJp\nLCBzdHJ1Y3QgcHRfcmVncyAqcmVncykKewogICAgc3RydWN0IHRyYWNlcG9p\nbnQgKnRwID0gKHN0cnVjdCB0cmFjZXBvaW50ICopUFRfUkVHU19QQVJNMShy\nZWdzKTsKICAgIHVuc2lnbmVkIGxvbmcgZmxhZ3M7CgogICAgaWYgKHRwICE9\nICZfX3RyYWNlcG9pbnRfc3lzX2VudGVyICYmIHRwICE9ICZfX3RyYWNlcG9p\nbnRfc3lzX2V4aXQpCiAgICAgICAgcmV0dXJuIDE7CgogICAgLy8gUmVzdG9y\nZSBhbGwgdGhyZWFkcyBiZWZvcmUgdGhlIGtlcm5lbCBwdWJsaXNoZXMgYSBu\nZXcgcHJvYmUKICAgIGtzdV90cF9tYXJrZXJfbG9jaygmZmxhZ3MpOwogICAg\ncGVuZGluZ19jaGFuZ2VzKys7CiAgICBrc3Vfc2V0X29ubHlfbGlzdGVuZXJf\nbG9ja2VkKGZhbHNlKTsKICAgIGtzdV90cF9tYXJrZXJfdW5sb2NrKCZmbGFn\ncyk7CiAgICByZXR1cm4gMDsKfQoKc3RhdGljIGludCB0cF9jaGFuZ2VfZW5k\nKHN0cnVjdCBrcmV0cHJvYmVfaW5zdGFuY2UgKnJpLCBzdHJ1Y3QgcHRfcmVn\ncyAqcmVncykKewogICAgdW5zaWduZWQgbG9uZyBmbGFnczsKCiAgICBrc3Vf\ndHBfbWFya2VyX2xvY2soJmZsYWdzKTsKICAgIHBlbmRpbmdfY2hhbmdlcy0t\nOwogICAgdXBkYXRlX21hcmtlcl9tb2RlX2xvY2tlZCgpOwogICAga3N1X3Rw\nX21hcmtlcl91bmxvY2soJmZsYWdzKTsKICAgIHJldHVybiAwOwp9CgpzdGF0\naWMgdm9pZCBmcmVlX3RwX3Byb2Jlcyh1bnNpZ25lZCBpbnQgY291bnQpCnsK\nICAgIHdoaWxlIChjb3VudCkKICAgICAgICB1bnJlZ2lzdGVyX2tyZXRwcm9i\nZSgmdHBfcHJvYmVzWy0tY291bnRdKTsKICAgIGtmcmVlKHRwX3Byb2Jlcyk7\nCiAgICB0cF9wcm9iZXMgPSBOVUxMOwp9CgpzdGF0aWMgdm9pZCByZW1vdmVf\ndHBfcHJvYmVzKHZvaWQpCnsKICAgIHVuc2lnbmVkIGxvbmcgZmxhZ3M7Cgog\nICAgaWYgKCF0cF9wcm9iZXMpCiAgICAgICAgcmV0dXJuOwoKICAgIGtzdV90\ncF9tYXJrZXJfbG9jaygmZmxhZ3MpOwogICAgdHJhY2tpbmcgPSBmYWxzZTsK\nICAgIGtzdV9zZXRfb25seV9saXN0ZW5lcl9sb2NrZWQoZmFsc2UpOwogICAg\na3N1X3RwX21hcmtlcl91bmxvY2soJmZsYWdzKTsKCiAgICBmcmVlX3RwX3By\nb2JlcyhUUF9QUk9CRV9DT1VOVCk7Cn0KCnN0YXRpYyB2b2lkIF9faW5pdCBp\nbml0X3RwX3Byb2Jlcyh2b2lkKQp7CiAgICBjb25zdCBjaGFyICphZGRfbmFt\nZSA9ICJ0cmFjZXBvaW50X2FkZF9mdW5jIjsKICAgIHVuc2lnbmVkIGludCBp\nOwogICAgaW50IHJldDsKCiAgICAvLyBMVE8gY2FuIGlubGluZSB0aGUgcHVi\nbGljIHJlZ2lzdHJhdGlvbiBmdW5jdGlvbnMgaW50byBmdHJhY2UgYW5kIEJQ\nRgogICAgLy8gR0tJIDUuMTAuNDMgaW5zdGVhZCBpbmxpbmVzIHRyYWNlcG9p\nbnRfYWRkX2Z1bmMgaW50byBpdHMgb25seSBjYWxsZXIKICAgIC8vIGh0dHBz\nOi8vYW5kcm9pZC5nb29nbGVzb3VyY2UuY29tL2tlcm5lbC9jb21tb24vKy8x\nNDJkNGIwY2UyNTVjMGZhZWVlNTZlYjc2Y2Q3ODllOWViY2Q5MzY1L2tlcm5l\nbC90cmFjZXBvaW50LmMjMzkwCiAgICBpZiAoIWZpbmRfa2VybmVsX3N5bWJv\nbF9leGFjdChhZGRfbmFtZSkpIHsKICAgICAgICAvLyBUaGUgcHJpbyBwcm9i\nZSBhbG9uZSB3b3VsZCBtaXNzIEJQRiB3aGVuIGl0IHVzZXMgdGhlIG1heV9l\neGlzdCBwYXRoCiAgICAgICAgaWYgKGZpbmRfa2VybmVsX3N5bWJvbF9leGFj\ndCgidHJhY2Vwb2ludF9wcm9iZV9yZWdpc3Rlcl9wcmlvX21heV9leGlzdCIp\nKQogICAgICAgICAgICBnb3RvIHNoYXJlZDsKICAgICAgICBhZGRfbmFtZSA9\nICJ0cmFjZXBvaW50X3Byb2JlX3JlZ2lzdGVyX3ByaW8iOwogICAgfQoKICAg\nIHRwX3Byb2JlcyA9IGtjYWxsb2MoVFBfUFJPQkVfQ09VTlQsIHNpemVvZigq\ndHBfcHJvYmVzKSwgR0ZQX0tFUk5FTCk7CiAgICBpZiAoIXRwX3Byb2JlcykK\nICAgICAgICBnb3RvIHNoYXJlZDsKCiAgICB0cF9wcm9iZXNbVFBfQUREX1BS\nT0JFXS5rcC5zeW1ib2xfbmFtZSA9IGFkZF9uYW1lOwogICAgdHBfcHJvYmVz\nW1RQX1JFTU9WRV9QUk9CRV0ua3Auc3ltYm9sX25hbWUgPSAidHJhY2Vwb2lu\ndF9wcm9iZV91bnJlZ2lzdGVyIjsKCiAgICAvLyBzeXNjYWxsX3JlZ2Z1bmMg\nbWlzc2VzIGFkZGl0aW9uYWwgcHJvYmVzIG9uIGFuIGFscmVhZHkgZW5hYmxl\nZCBldmVudAogICAgZm9yIChpID0gMDsgaSA8IFRQX1BST0JFX0NPVU5UOyBp\nKyspIHsKICAgICAgICBzdHJ1Y3Qga3JldHByb2JlICpycCA9ICZ0cF9wcm9i\nZXNbaV07CgogICAgICAgIHJwLT5lbnRyeV9oYW5kbGVyID0gdHBfY2hhbmdl\nX2JlZ2luOwogICAgICAgIHJwLT5oYW5kbGVyID0gdHBfY2hhbmdlX2VuZDsK\nICAgICAgICByZXQgPSByZWdpc3Rlcl9rcmV0cHJvYmUocnApOwogICAgICAg\nIGlmIChyZXQpIHsKICAgICAgICAgICAgcHJfd2FybigiaG9va19tYW5hZ2Vy\nOiBjYW5ub3QgdHJhY2sgJXM6ICVkXG4iLCBycC0+a3Auc3ltYm9sX25hbWUs\nIHJldCk7CiAgICAgICAgICAgIGZyZWVfdHBfcHJvYmVzKGkpOwogICAgICAg\nICAgICBnb3RvIHNoYXJlZDsKICAgICAgICB9CiAgICB9CiAgICByZXR1cm47\nCgpzaGFyZWQ6CiAgICBwcl93YXJuKCJob29rX21hbmFnZXI6IGNhbm5vdCB0\ncmFjayBzeXNjYWxsIHByb2Jlcywga2VlcGluZyBzeXNjYWxsIHRyYWNpbmcg\nZW5hYmxlZCBmb3IgYWxsIHRhc2tzXG4iKTsKfQoKc3RhdGljIHZvaWQgX19p\nbml0IHN0YXJ0X3RwX3RyYWNraW5nKHZvaWQpCnsKICAgIHVuc2lnbmVkIGxv\nbmcgZmxhZ3M7CgogICAgaWYgKCF0cF9wcm9iZXMpCiAgICAgICAgcmV0dXJu\nOwoKICAgIGtzdV90cF9tYXJrZXJfbG9jaygmZmxhZ3MpOwogICAgdHJhY2tp\nbmcgPSB0cnVlOwogICAgdXBkYXRlX21hcmtlcl9tb2RlX2xvY2tlZCgpOwog\nICAga3N1X3RwX21hcmtlcl91bmxvY2soJmZsYWdzKTsKfQojZWxzZQpzdGF0\naWMgdm9pZCBfX2luaXQgaW5pdF90cF9wcm9iZXModm9pZCkKewogICAgcHJf\nd2FybigiaG9va19tYW5hZ2VyOiBubyBrcmV0cHJvYmVzLCBrZWVwaW5nIHN5\nc2NhbGwgdHJhY2luZyBlbmFibGVkIGZvciBhbGwgdGFza3NcbiIpOwp9Cgpz\ndGF0aWMgaW5saW5lIHZvaWQgc3RhcnRfdHBfdHJhY2tpbmcodm9pZCkKewp9\nCnN0YXRpYyBpbmxpbmUgdm9pZCByZW1vdmVfdHBfcHJvYmVzKHZvaWQpCnsK\nfQojZW5kaWYKCnN0YXRpYyB2b2lkIF9faW5pdCBrc3VfcmVnaXN0ZXJfc3lz\nX2VudGVyKHZvaWQpCnsKICAgIGludCByZXQ7CgogICAgaW5pdF90cF9wcm9i\nZXMoKTsKICAgIGtzdV9tYXJrX3J1bm5pbmdfcHJvY2VzcygpOwojaWYgTElO\nVVhfVkVSU0lPTl9DT0RFID49IEtFUk5FTF9WRVJTSU9OKDUsIDAsIDApCiAg\nICByZXQgPSByZWdpc3Rlcl90cmFjZV9wcmlvX3N5c19lbnRlcihrc3Vfc3lz\nX2VudGVyX2hhbmRsZXIsIE5VTEwsIElOVF9NSU4pOwojZWxzZQogICAgcmV0\nID0gcmVnaXN0ZXJfdHJhY2Vfc3lzX2VudGVyKGtzdV9zeXNfZW50ZXJfaGFu\nZGxlciwgTlVMTCk7CiNlbmRpZgogICAgaWYgKHJldCkgewogICAgICAgIHBy\nX2VycigiaG9va19tYW5hZ2VyOiBmYWlsZWQgdG8gcmVnaXN0ZXIgc3lzX2Vu\ndGVyIHRyYWNlcG9pbnQ6ICVkXG4iLCByZXQpOwogICAgICAgIHJlbW92ZV90\ncF9wcm9iZXMoKTsKICAgICAgICBrc3VfdW5tYXJrX2FsbF9wcm9jZXNzKCk7\nCiAgICAgICAgcmV0dXJuOwogICAgfQoKICAgIHN5c19lbnRlcl9yZWdpc3Rl\ncmVkID0gdHJ1ZTsKICAgIHN0YXJ0X3RwX3RyYWNraW5nKCk7CiAgICBwcl9p\nbmZvKCJob29rX21hbmFnZXI6IHN5c19lbnRlciB0cmFjZXBvaW50IHJlZ2lz\ndGVyZWRcbiIpOwp9CiNlbmRpZgoKdm9pZCBfX2luaXQga3N1X3N5c2NhbGxf\naG9va19tYW5hZ2VyX2luaXQodm9pZCkKewogICAgcHJfaW5mbygiaG9va19t\nYW5hZ2VyOiBrc3VfaG9va19tYW5hZ2VyX2luaXQgY2FsbGVkXG4iKTsKCiAg\nICAvLyBSZWdpc3RlciBzeXNjYWxsIGhvb2tzIHZpYSBkaXNwYXRjaGVyCiAg\nICBrc3VfcmVnaXN0ZXJfc3lzY2FsbF9ob29rKF9fTlJfc2V0cmVzdWlkLCBr\nc3VfaG9va19zZXRyZXN1aWQpOwogICAga3N1X3JlZ2lzdGVyX3N5c2NhbGxf\naG9vayhfX05SX2V4ZWN2ZSwga3N1X2hvb2tfZXhlY3ZlKTsKICAgIGtzdV9y\nZWdpc3Rlcl9zeXNjYWxsX2hvb2soX19OUl9leGVjdmVhdCwga3N1X2hvb2tf\nZXhlY3ZlYXQpOwogICAga3N1X3JlZ2lzdGVyX3N5c2NhbGxfaG9vayhfX05S\nX25ld2ZzdGF0YXQsIGtzdV9ob29rX25ld2ZzdGF0YXQpOwogICAga3N1X3Jl\nZ2lzdGVyX3N5c2NhbGxfaG9vayhfX05SX2ZhY2Nlc3NhdCwga3N1X2hvb2tf\nZmFjY2Vzc2F0KTsKCiNpZiBkZWZpbmVkKENPTkZJR19IQVZFX1NZU0NBTExf\nVFJBQ0VQT0lOVFMpICYmIGRlZmluZWQoQ09ORklHX1RSQUNFUE9JTlRTKQog\nICAga3N1X3JlZ2lzdGVyX3N5c19lbnRlcigpOwojZW5kaWYKCiAgICBrc3Vf\nc2V0dWlkX2hvb2tfaW5pdCgpOwogICAga3N1X3N1Y29tcGF0X2luaXQoKTsK\nfQoKdm9pZCBfX2V4aXQga3N1X3N5c2NhbGxfaG9va19tYW5hZ2VyX2V4aXQo\ndm9pZCkKewogICAgcHJfaW5mbygiaG9va19tYW5hZ2VyOiBrc3VfaG9va19t\nYW5hZ2VyX2V4aXQgY2FsbGVkXG4iKTsKI2lmIGRlZmluZWQoQ09ORklHX0hB\nVkVfU1lTQ0FMTF9UUkFDRVBPSU5UUykgJiYgZGVmaW5lZChDT05GSUdfVFJB\nQ0VQT0lOVFMpCiAgICBpZiAoc3lzX2VudGVyX3JlZ2lzdGVyZWQpIHsKICAg\nICAgICByZW1vdmVfdHBfcHJvYmVzKCk7CiAgICAgICAgdW5yZWdpc3Rlcl90\ncmFjZV9zeXNfZW50ZXIoa3N1X3N5c19lbnRlcl9oYW5kbGVyLCBOVUxMKTsK\nICAgICAgICB0cmFjZXBvaW50X3N5bmNocm9uaXplX3VucmVnaXN0ZXIoKTsK\nICAgICAgICBrc3VfdW5tYXJrX2FsbF9wcm9jZXNzKCk7CiAgICAgICAgcHJf\naW5mbygiaG9va19tYW5hZ2VyOiBzeXNfZW50ZXIgdHJhY2Vwb2ludCB1bnJl\nZ2lzdGVyZWRcbiIpOwogICAgfQojZW5kaWYKCiAgICBrc3VfdW5yZWdpc3Rl\ncl9zeXNjYWxsX2hvb2soX19OUl9zZXRyZXN1aWQpOwogICAga3N1X3VucmVn\naXN0ZXJfc3lzY2FsbF9ob29rKF9fTlJfZXhlY3ZlKTsKICAgIGtzdV91bnJl\nZ2lzdGVyX3N5c2NhbGxfaG9vayhfX05SX2V4ZWN2ZWF0KTsKICAgIGtzdV91\nbnJlZ2lzdGVyX3N5c2NhbGxfaG9vayhfX05SX25ld2ZzdGF0YXQpOwogICAg\na3N1X3VucmVnaXN0ZXJfc3lzY2FsbF9ob29rKF9fTlJfZmFjY2Vzc2F0KTsK\nCiAgICBrc3Vfc3lzY2FsbF9ob29rX2V4aXQoKTsKCiAgICBrc3Vfc3Vjb21w\nYXRfZXhpdCgpOwogICAga3N1X3NldHVpZF9ob29rX2V4aXQoKTsKfQo=\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/syscall_hook_manager.c?ref=main","git":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/b8de1ebb770eb2bb01e3dec7687fe7b97f969202","html":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/syscall_hook_manager.c"}}
+#include "linux/printk.h"
+#include <linux/kprobes.h>
+#include <linux/tracepoint.h>
+#include <asm/syscall.h>
+#include <linux/ptrace.h>
+#include <linux/slab.h>
+#include <trace/events/syscalls.h>
+
+#include <linux/version.h>
+#include <linux/sched/task_stack.h>
+#include <linux/compat.h>
+
+#include "arch.h"
+#include "infra/symbol_resolver.h"
+#include "klog.h" // IWYU pragma: keep
+#include "hook/syscall_hook_manager.h"
+#include "hook/tp_marker.h"
+#include "feature/sucompat.h"
+#include "hook/setuid_hook.h"
+#include "hook/syscall_hook.h"
+#include "hook/syscall_event_bridge.h"
+#if defined(__riscv)
+#include "hook/riscv64/syscall_regs.h"
+#endif
+
+#if defined(CONFIG_HAVE_SYSCALL_TRACEPOINTS) && defined(CONFIG_TRACEPOINTS)
+// sys_enter handler: redirect hooked syscalls to the dispatcher
+static void ksu_sys_enter_handler(void *data, struct pt_regs *regs, long id)
+{
+    if (!ksu_task_marked(current))
+        return;
+
+#if defined(__x86_64__)
+    if (unlikely(in_compat_syscall()))
+#elif defined(__aarch64__) || defined(__riscv)
+    if (unlikely(is_compat_task()))
+#endif
+        return;
+
+    if (ksu_dispatcher_nr < 0)
+        return;
+
+    if (ksu_has_syscall_hook(id)) {
+        struct pt_regs *current_regs = task_pt_regs(current);
+
+#if defined(__x86_64__)
+        // Stash the original syscall number in ax.
+        // We use ax because it currently just holds -ENOSYS and is safe to overwrite.
+        current_regs->ax = id;
+        current_regs->orig_ax = ksu_dispatcher_nr;
+#elif defined(__aarch64__)
+        PT_REGS_ORIG_SYSCALL(current_regs) = id;
+        current_regs->syscallno = ksu_dispatcher_nr;
+#elif defined(__riscv)
+        /* orig_a0 retains argument zero; a0 is the -ENOSYS return slot. */
+        ksu_riscv_redirect_syscall(current_regs, id, ksu_dispatcher_nr);
+#endif
+    }
+}
+
+static bool sys_enter_registered;
+
+#ifdef CONFIG_KRETPROBES
+enum {
+    TP_ADD_PROBE,
+    TP_REMOVE_PROBE,
+    TP_PROBE_COUNT,
+};
+
+static struct kretprobe *tp_probes;
+static unsigned int pending_changes;
+static bool tracking;
+
+static void update_marker_mode_locked(void)
+{
+    struct tracepoint_func *enter;
+    bool ksu_only_listener;
+
+    if (!tracking || pending_changes)
+        return;
+
+    // Both events share one syscall flag, even when only sys_exit has another listener
+    rcu_read_lock();
+    enter = rcu_dereference(__tracepoint_sys_enter.funcs);
+    // func_add() reserves one extra slot for a NULL function
+    // https://android.googlesource.com/kernel/common/+/1db959352f7b544304ad8dd38caa13a75cde388d/kernel/tracepoint.c#204
+    // Check that enter[0].func is ours, then use the same test as nr_func_state()
+    // A NULL enter[1].func means there is no second callback
+    // https://android.googlesource.com/kernel/common/+/1db959352f7b544304ad8dd38caa13a75cde388d/kernel/tracepoint.c#301
+    ksu_only_listener = false;
+    if (enter && READ_ONCE(enter[0].func) == ksu_sys_enter_handler) {
+        ksu_only_listener = !READ_ONCE(enter[1].func) && !rcu_access_pointer(__tracepoint_sys_exit.funcs);
+    }
+    rcu_read_unlock();
+
+    ksu_set_only_listener_locked(ksu_only_listener);
+}
+
+static int tp_change_begin(struct kretprobe_instance *ri, struct pt_regs *regs)
+{
+    struct tracepoint *tp = (struct tracepoint *)PT_REGS_PARM1(regs);
+    unsigned long flags;
+
+    if (tp != &__tracepoint_sys_enter && tp != &__tracepoint_sys_exit)
+        return 1;
+
+    // Restore all threads before the kernel publishes a new probe
+    ksu_tp_marker_lock(&flags);
+    pending_changes++;
+    ksu_set_only_listener_locked(false);
+    ksu_tp_marker_unlock(&flags);
+    return 0;
+}
+
+static int tp_change_end(struct kretprobe_instance *ri, struct pt_regs *regs)
+{
+    unsigned long flags;
+
+    ksu_tp_marker_lock(&flags);
+    pending_changes--;
+    update_marker_mode_locked();
+    ksu_tp_marker_unlock(&flags);
+    return 0;
+}
+
+static void free_tp_probes(unsigned int count)
+{
+    while (count)
+        unregister_kretprobe(&tp_probes[--count]);
+    kfree(tp_probes);
+    tp_probes = NULL;
+}
+
+static void remove_tp_probes(void)
+{
+    unsigned long flags;
+
+    if (!tp_probes)
+        return;
+
+    ksu_tp_marker_lock(&flags);
+    tracking = false;
+    ksu_set_only_listener_locked(false);
+    ksu_tp_marker_unlock(&flags);
+
+    free_tp_probes(TP_PROBE_COUNT);
+}
+
+static void __init init_tp_probes(void)
+{
+    const char *add_name = "tracepoint_add_func";
+    unsigned int i;
+    int ret;
+
+    // LTO can inline the public registration functions into ftrace and BPF
+    // GKI 5.10.43 instead inlines tracepoint_add_func into its only caller
+    // https://android.googlesource.com/kernel/common/+/142d4b0ce255c0faeee56eb76cd789e9ebcd9365/kernel/tracepoint.c#390
+    if (!find_kernel_symbol_exact(add_name)) {
+        // The prio probe alone would miss BPF when it uses the may_exist path
+        if (find_kernel_symbol_exact("tracepoint_probe_register_prio_may_exist"))
+            goto shared;
+        add_name = "tracepoint_probe_register_prio";
+    }
+
+    tp_probes = kcalloc(TP_PROBE_COUNT, sizeof(*tp_probes), GFP_KERNEL);
+    if (!tp_probes)
+        goto shared;
+
+    tp_probes[TP_ADD_PROBE].kp.symbol_name = add_name;
+    tp_probes[TP_REMOVE_PROBE].kp.symbol_name = "tracepoint_probe_unregister";
+
+    // syscall_regfunc misses additional probes on an already enabled event
+    for (i = 0; i < TP_PROBE_COUNT; i++) {
+        struct kretprobe *rp = &tp_probes[i];
+
+        rp->entry_handler = tp_change_begin;
+        rp->handler = tp_change_end;
+        ret = register_kretprobe(rp);
+        if (ret) {
+            pr_warn("hook_manager: cannot track %s: %d\n", rp->kp.symbol_name, ret);
+            free_tp_probes(i);
+            goto shared;
+        }
+    }
+    return;
+
+shared:
+    pr_warn("hook_manager: cannot track syscall probes, keeping syscall tracing enabled for all tasks\n");
+}
+
+static void __init start_tp_tracking(void)
+{
+    unsigned long flags;
+
+    if (!tp_probes)
+        return;
+
+    ksu_tp_marker_lock(&flags);
+    tracking = true;
+    update_marker_mode_locked();
+    ksu_tp_marker_unlock(&flags);
+}
+#else
+static void __init init_tp_probes(void)
+{
+    pr_warn("hook_manager: no kretprobes, keeping syscall tracing enabled for all tasks\n");
+}
+
+static inline void start_tp_tracking(void)
+{
+}
+static inline void remove_tp_probes(void)
+{
+}
+#endif
+
+static void __init ksu_register_sys_enter(void)
+{
+    int ret;
+
+    init_tp_probes();
+    ksu_mark_running_process();
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0)
+    ret = register_trace_prio_sys_enter(ksu_sys_enter_handler, NULL, INT_MIN);
+#else
+    ret = register_trace_sys_enter(ksu_sys_enter_handler, NULL);
+#endif
+    if (ret) {
+        pr_err("hook_manager: failed to register sys_enter tracepoint: %d\n", ret);
+        remove_tp_probes();
+        ksu_unmark_all_process();
+        return;
+    }
+
+    sys_enter_registered = true;
+    start_tp_tracking();
+    pr_info("hook_manager: sys_enter tracepoint registered\n");
+}
+#endif
+
+void __init ksu_syscall_hook_manager_init(void)
+{
+    pr_info("hook_manager: ksu_hook_manager_init called\n");
+
+    // Register syscall hooks via dispatcher
+    ksu_register_syscall_hook(__NR_setresuid, ksu_hook_setresuid);
+    ksu_register_syscall_hook(__NR_execve, ksu_hook_execve);
+    ksu_register_syscall_hook(__NR_execveat, ksu_hook_execveat);
+    ksu_register_syscall_hook(__NR_newfstatat, ksu_hook_newfstatat);
+    ksu_register_syscall_hook(__NR_faccessat, ksu_hook_faccessat);
+
+#if defined(CONFIG_HAVE_SYSCALL_TRACEPOINTS) && defined(CONFIG_TRACEPOINTS)
+    ksu_register_sys_enter();
+#endif
+
+    ksu_setuid_hook_init();
+    ksu_sucompat_init();
+}
+
+void __exit ksu_syscall_hook_manager_exit(void)
+{
+    pr_info("hook_manager: ksu_hook_manager_exit called\n");
+#if defined(CONFIG_HAVE_SYSCALL_TRACEPOINTS) && defined(CONFIG_TRACEPOINTS)
+    if (sys_enter_registered) {
+        remove_tp_probes();
+        unregister_trace_sys_enter(ksu_sys_enter_handler, NULL);
+        tracepoint_synchronize_unregister();
+        ksu_unmark_all_process();
+        pr_info("hook_manager: sys_enter tracepoint unregistered\n");
+    }
+#endif
+
+    ksu_unregister_syscall_hook(__NR_setresuid);
+    ksu_unregister_syscall_hook(__NR_execve);
+    ksu_unregister_syscall_hook(__NR_execveat);
+    ksu_unregister_syscall_hook(__NR_newfstatat);
+    ksu_unregister_syscall_hook(__NR_faccessat);
+
+    ksu_syscall_hook_exit();
+
+    ksu_sucompat_exit();
+    ksu_setuid_hook_exit();
+}

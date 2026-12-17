@@ -1,1 +1,171 @@
-{"name":"pkg_observer.c","path":"kernelsu/manager/pkg_observer.c","sha":"3de62ba79a1e963fad292dfe66408d4dcd370fda","size":4420,"url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/manager/pkg_observer.c?ref=main","html_url":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/manager/pkg_observer.c","git_url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/3de62ba79a1e963fad292dfe66408d4dcd370fda","download_url":"https://raw.githubusercontent.com/Kujang-Kernel/KernelSU-Tiann-414/main/kernelsu/manager/pkg_observer.c","type":"file","content":"Ly8gU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0yLjAKI2luY2x1ZGUg\nPGxpbnV4L21vZHVsZS5oPgojaW5jbHVkZSA8bGludXgvZnMuaD4KI2luY2x1\nZGUgPGxpbnV4L25hbWVpLmg+CiNpbmNsdWRlIDxsaW51eC9mc25vdGlmeV9i\nYWNrZW5kLmg+CiNpbmNsdWRlIDxsaW51eC9zY2hlZC5oPgojaW5jbHVkZSA8\nbGludXgvc2xhYi5oPgojaW5jbHVkZSA8bGludXgvcmN1bGlzdC5oPgojaW5j\nbHVkZSA8bGludXgvdGFza193b3JrLmg+CiNpbmNsdWRlIDxsaW51eC92ZXJz\naW9uLmg+CiNpbmNsdWRlICJrbG9nLmgiIC8vIElXWVUgcHJhZ21hOiBrZWVw\nCiNpbmNsdWRlICJtYW5hZ2VyL3Rocm9uZV90cmFja2VyLmgiCgojaWYgTElO\nVVhfVkVSU0lPTl9DT0RFID49IEtFUk5FTF9WRVJTSU9OKDUsIDAsIDApCgoj\nZGVmaW5lIE1BU0tfU1lTVEVNIChGU19DUkVBVEUgfCBGU19NT1ZFIHwgRlNf\nRVZFTlRfT05fQ0hJTEQpCgpzdHJ1Y3Qgd2F0Y2hfZGlyIHsKICAgIGNvbnN0\nIGNoYXIgKnBhdGg7CiAgICB1MzIgbWFzazsKICAgIHN0cnVjdCBwYXRoIGtw\nYXRoOwogICAgc3RydWN0IGlub2RlICppbm9kZTsKICAgIHN0cnVjdCBmc25v\ndGlmeV9tYXJrICptYXJrOwp9OwoKc3RhdGljIHN0cnVjdCBmc25vdGlmeV9n\ncm91cCAqZzsKCnN0YXRpYyB2b2lkIGtzdV90cmFja190aHJvbmVfdHdfZnVu\nYyhzdHJ1Y3QgY2FsbGJhY2tfaGVhZCAqY2IpCnsKICAgIGtmcmVlKGNiKTsK\nICAgIC8vIFJ1bnMgYWZ0ZXIgZXhpdF9mcygpIGlmIHRoZSB0YXNrIGlzIGV4\naXRpbmc7IHBhdGggbG9va3VwcyB3b3VsZCBvb3BzCiAgICBpZiAoY3VycmVu\ndC0+ZmxhZ3MgJiBQRl9FWElUSU5HKQogICAgICAgIHJldHVybjsKICAgIHRy\nYWNrX3Rocm9uZShmYWxzZSk7Cn0KCi8vIE5ldmVyIHNjYW4gZnJvbSB0aGUg\nZnNub3RpZnkgaGFuZGxlcjogZnNub3RpZnlfbWFya19zcmN1IGFuZCB0aGUg\ncmVuYW1lJ3MgZGlyCi8vIGxvY2tzIHdvdWxkIGJlIGhlbGQgZm9yIHRoZSB3\naG9sZSBzY2FuLiBEZWZlciB3aXRoIHRhc2tfd29yaywgbm90IGEga3RocmVh\nZAovLyBvciBrd29ya2VyOiB0aGUgc2NhbiBtdXN0IGZpbmlzaCBiZWZvcmUg\ndGhlIHJlbmFtZSByZXR1cm5zLCBvciB0aGUgbWFuYWdlcgovLyBjYW4gYmUg\nb3BlbmVkIGJlZm9yZSBpdCBpcyBjcm93bmVkLCBhbmQgaXQgbXVzdCBydW4g\naW4gdGhlIHJlbmFtZXIncwovLyAoQW5kcm9pZCdzKSBuYW1lc3BhY2VzLCB3\naGljaCBkaWZmZXIgZnJvbSBpbml0X3Rhc2sncyBvbiBXU0EvV2F5ZHJvaWQu\nCnN0YXRpYyB2b2lkIGtzdV9kZWZlcl90cmFja190aHJvbmUodm9pZCkKewog\nICAgc3RydWN0IGNhbGxiYWNrX2hlYWQgKmNiOwoKICAgIGlmICghKGN1cnJl\nbnQtPmZsYWdzICYgUEZfS1RIUkVBRCkpIHsKICAgICAgICBjYiA9IGt6YWxs\nb2Moc2l6ZW9mKCpjYiksIEdGUF9LRVJORUwpOwogICAgICAgIGlmIChjYikg\newogICAgICAgICAgICBjYi0+ZnVuYyA9IGtzdV90cmFja190aHJvbmVfdHdf\nZnVuYzsKICAgICAgICAgICAgaWYgKCF0YXNrX3dvcmtfYWRkKGN1cnJlbnQs\nIGNiLCBUV0FfUkVTVU1FKSkKICAgICAgICAgICAgICAgIHJldHVybjsKICAg\nICAgICAgICAga2ZyZWUoY2IpOwogICAgICAgIH0KICAgIH0KICAgIHByX3dh\ncm4oImRlZmVyIHRyYWNrX3Rocm9uZSBmYWlsZWQsIHJ1biBpdCBpbmxpbmVc\nbiIpOwogICAgdHJhY2tfdGhyb25lKGZhbHNlKTsKfQoKc3RhdGljIGludCBr\nc3VfaGFuZGxlX2lub2RlX2V2ZW50KHN0cnVjdCBmc25vdGlmeV9tYXJrICpt\nYXJrLCB1MzIgbWFzaywgc3RydWN0IGlub2RlICppbm9kZSwgc3RydWN0IGlu\nb2RlICpkaXIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBj\nb25zdCBzdHJ1Y3QgcXN0ciAqZmlsZV9uYW1lLCB1MzIgY29va2llKQp7CiAg\nICBpZiAoIWZpbGVfbmFtZSkKICAgICAgICByZXR1cm4gMDsKICAgIGlmICht\nYXNrICYgRlNfSVNESVIpCiAgICAgICAgcmV0dXJuIDA7CiAgICBpZiAoZmls\nZV9uYW1lLT5sZW4gPT0gMTMgJiYgIW1lbWNtcChmaWxlX25hbWUtPm5hbWUs\nICJwYWNrYWdlcy5saXN0IiwgMTMpKSB7CiAgICAgICAgcHJfaW5mbygicGFj\na2FnZXMubGlzdCBkZXRlY3RlZDogJWRcbiIsIG1hc2spOwogICAgICAgIGtz\ndV9kZWZlcl90cmFja190aHJvbmUoKTsKICAgIH0KICAgIHJldHVybiAwOwp9\nCgpzdGF0aWMgdm9pZCBrc3VfZnJlZV9tYXJrKHN0cnVjdCBmc25vdGlmeV9t\nYXJrICptYXJrKQp7CiAgICBrZnJlZShtYXJrKTsKfQoKc3RhdGljIGNvbnN0\nIHN0cnVjdCBmc25vdGlmeV9vcHMga3N1X29wcyA9IHsKICAgIC5oYW5kbGVf\naW5vZGVfZXZlbnQgPSBrc3VfaGFuZGxlX2lub2RlX2V2ZW50LAogICAgLmZy\nZWVfbWFyayA9IGtzdV9mcmVlX21hcmssCn07CgpzdGF0aWMgaW50IGFkZF9t\nYXJrX29uX2lub2RlKHN0cnVjdCBpbm9kZSAqaW5vZGUsIHUzMiBtYXNrLCBz\ndHJ1Y3QgZnNub3RpZnlfbWFyayAqKm91dCkKewogICAgc3RydWN0IGZzbm90\naWZ5X21hcmsgKm07CgogICAgbSA9IGt6YWxsb2Moc2l6ZW9mKCptKSwgR0ZQ\nX0tFUk5FTCk7CiAgICBpZiAoIW0pCiAgICAgICAgcmV0dXJuIC1FTk9NRU07\nCgogICAgZnNub3RpZnlfaW5pdF9tYXJrKG0sIGcpOwogICAgbS0+bWFzayA9\nIG1hc2s7CgogICAgaWYgKGZzbm90aWZ5X2FkZF9pbm9kZV9tYXJrKG0sIGlu\nb2RlLCAwKSkgewogICAgICAgIGZzbm90aWZ5X3B1dF9tYXJrKG0pOwogICAg\nICAgIHJldHVybiAtRUlOVkFMOwogICAgfQogICAgKm91dCA9IG07CiAgICBy\nZXR1cm4gMDsKfQoKc3RhdGljIGludCB3YXRjaF9vbmVfZGlyKHN0cnVjdCB3\nYXRjaF9kaXIgKndkKQp7CiAgICBpbnQgcmV0ID0ga2Vybl9wYXRoKHdkLT5w\nYXRoLCBMT09LVVBfRk9MTE9XLCAmd2QtPmtwYXRoKTsKICAgIGlmIChyZXQp\nIHsKICAgICAgICBwcl9pbmZvKCJwYXRoIG5vdCByZWFkeTogJXMgKCVkKVxu\nIiwgd2QtPnBhdGgsIHJldCk7CiAgICAgICAgcmV0dXJuIHJldDsKICAgIH0K\nICAgIHdkLT5pbm9kZSA9IGRfaW5vZGUod2QtPmtwYXRoLmRlbnRyeSk7CiAg\nICBpaG9sZCh3ZC0+aW5vZGUpOwoKICAgIHJldCA9IGFkZF9tYXJrX29uX2lu\nb2RlKHdkLT5pbm9kZSwgd2QtPm1hc2ssICZ3ZC0+bWFyayk7CiAgICBpZiAo\ncmV0KSB7CiAgICAgICAgcHJfZXJyKCJBZGQgbWFyayBmYWlsZWQgZm9yICVz\nICglZClcbiIsIHdkLT5wYXRoLCByZXQpOwogICAgICAgIHBhdGhfcHV0KCZ3\nZC0+a3BhdGgpOwogICAgICAgIGlwdXQod2QtPmlub2RlKTsKICAgICAgICB3\nZC0+aW5vZGUgPSBOVUxMOwogICAgICAgIHJldHVybiByZXQ7CiAgICB9CiAg\nICBwcl9pbmZvKCJ3YXRjaGluZyAlc1xuIiwgd2QtPnBhdGgpOwogICAgcmV0\ndXJuIDA7Cn0KCnN0YXRpYyB2b2lkIHVud2F0Y2hfb25lX2RpcihzdHJ1Y3Qg\nd2F0Y2hfZGlyICp3ZCkKewogICAgaWYgKHdkLT5tYXJrKSB7CiAgICAgICAg\nZnNub3RpZnlfZGVzdHJveV9tYXJrKHdkLT5tYXJrLCBnKTsKICAgICAgICBm\nc25vdGlmeV9wdXRfbWFyayh3ZC0+bWFyayk7CiAgICAgICAgd2QtPm1hcmsg\nPSBOVUxMOwogICAgfQogICAgaWYgKHdkLT5pbm9kZSkgewogICAgICAgIGlw\ndXQod2QtPmlub2RlKTsKICAgICAgICB3ZC0+aW5vZGUgPSBOVUxMOwogICAg\nfQogICAgaWYgKHdkLT5rcGF0aC5kZW50cnkpIHsKICAgICAgICBwYXRoX3B1\ndCgmd2QtPmtwYXRoKTsKICAgICAgICBtZW1zZXQoJndkLT5rcGF0aCwgMCwg\nc2l6ZW9mKHdkLT5rcGF0aCkpOwogICAgfQp9CgpzdGF0aWMgc3RydWN0IHdh\ndGNoX2RpciBnX3dhdGNoID0geyAucGF0aCA9ICIvZGF0YS9zeXN0ZW0iLCAu\nbWFzayA9IE1BU0tfU1lTVEVNIH07CgppbnQga3N1X29ic2VydmVyX2luaXQo\ndm9pZCkKewogICAgaW50IHJldCA9IDA7CgojaWYgTElOVVhfVkVSU0lPTl9D\nT0RFID49IEtFUk5FTF9WRVJTSU9OKDYsIDAsIDApCiAgICBnID0gZnNub3Rp\nZnlfYWxsb2NfZ3JvdXAoJmtzdV9vcHMsIDApOwojZWxzZQogICAgZyA9IGZz\nbm90aWZ5X2FsbG9jX2dyb3VwKCZrc3Vfb3BzKTsKI2VuZGlmCiAgICBpZiAo\nSVNfRVJSKGcpKQogICAgICAgIHJldHVybiBQVFJfRVJSKGcpOwoKICAgIHJl\ndCA9IHdhdGNoX29uZV9kaXIoJmdfd2F0Y2gpOwogICAgcHJfaW5mbygib2Jz\nZXJ2ZXIgaW5pdCBkb25lXG4iKTsKICAgIHJldHVybiAwOwp9Cgp2b2lkIF9f\nZXhpdCBrc3Vfb2JzZXJ2ZXJfZXhpdCh2b2lkKQp7CiAgICB1bndhdGNoX29u\nZV9kaXIoJmdfd2F0Y2gpOwogICAgLy8gV2FpdCBmb3IgbWFyayBjYWxsYmFj\na3MgYmVmb3JlIG1vZHVsZSBjb2RlIGlzIGZyZWVkLgogICAgZnNub3RpZnlf\nZGVzdHJveV9ncm91cChnKTsKICAgIHByX2luZm8oIm9ic2VydmVyIGV4aXQg\nZG9uZVxuIik7Cn0KCiNlbHNlCmludCBrc3Vfb2JzZXJ2ZXJfaW5pdCh2b2lk\nKSB7IHJldHVybiAwOyB9CnZvaWQga3N1X29ic2VydmVyX2V4aXQodm9pZCkg\ne30KI2VuZGlmCg==\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/manager/pkg_observer.c?ref=main","git":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/3de62ba79a1e963fad292dfe66408d4dcd370fda","html":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/manager/pkg_observer.c"}}
+// SPDX-License-Identifier: GPL-2.0
+#include <linux/module.h>
+#include <linux/fs.h>
+#include <linux/namei.h>
+#include <linux/fsnotify_backend.h>
+#include <linux/sched.h>
+#include <linux/slab.h>
+#include <linux/rculist.h>
+#include <linux/task_work.h>
+#include <linux/version.h>
+#include "klog.h" // IWYU pragma: keep
+#include "manager/throne_tracker.h"
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0)
+
+#define MASK_SYSTEM (FS_CREATE | FS_MOVE | FS_EVENT_ON_CHILD)
+
+struct watch_dir {
+    const char *path;
+    u32 mask;
+    struct path kpath;
+    struct inode *inode;
+    struct fsnotify_mark *mark;
+};
+
+static struct fsnotify_group *g;
+
+static void ksu_track_throne_tw_func(struct callback_head *cb)
+{
+    kfree(cb);
+    // Runs after exit_fs() if the task is exiting; path lookups would oops
+    if (current->flags & PF_EXITING)
+        return;
+    track_throne(false);
+}
+
+// Never scan from the fsnotify handler: fsnotify_mark_srcu and the rename's dir
+// locks would be held for the whole scan. Defer with task_work, not a kthread
+// or kworker: the scan must finish before the rename returns, or the manager
+// can be opened before it is crowned, and it must run in the renamer's
+// (Android's) namespaces, which differ from init_task's on WSA/Waydroid.
+static void ksu_defer_track_throne(void)
+{
+    struct callback_head *cb;
+
+    if (!(current->flags & PF_KTHREAD)) {
+        cb = kzalloc(sizeof(*cb), GFP_KERNEL);
+        if (cb) {
+            cb->func = ksu_track_throne_tw_func;
+            if (!task_work_add(current, cb, TWA_RESUME))
+                return;
+            kfree(cb);
+        }
+    }
+    pr_warn("defer track_throne failed, run it inline\n");
+    track_throne(false);
+}
+
+static int ksu_handle_inode_event(struct fsnotify_mark *mark, u32 mask, struct inode *inode, struct inode *dir,
+                                  const struct qstr *file_name, u32 cookie)
+{
+    if (!file_name)
+        return 0;
+    if (mask & FS_ISDIR)
+        return 0;
+    if (file_name->len == 13 && !memcmp(file_name->name, "packages.list", 13)) {
+        pr_info("packages.list detected: %d\n", mask);
+        ksu_defer_track_throne();
+    }
+    return 0;
+}
+
+static void ksu_free_mark(struct fsnotify_mark *mark)
+{
+    kfree(mark);
+}
+
+static const struct fsnotify_ops ksu_ops = {
+    .handle_inode_event = ksu_handle_inode_event,
+    .free_mark = ksu_free_mark,
+};
+
+static int add_mark_on_inode(struct inode *inode, u32 mask, struct fsnotify_mark **out)
+{
+    struct fsnotify_mark *m;
+
+    m = kzalloc(sizeof(*m), GFP_KERNEL);
+    if (!m)
+        return -ENOMEM;
+
+    fsnotify_init_mark(m, g);
+    m->mask = mask;
+
+    if (fsnotify_add_inode_mark(m, inode, 0)) {
+        fsnotify_put_mark(m);
+        return -EINVAL;
+    }
+    *out = m;
+    return 0;
+}
+
+static int watch_one_dir(struct watch_dir *wd)
+{
+    int ret = kern_path(wd->path, LOOKUP_FOLLOW, &wd->kpath);
+    if (ret) {
+        pr_info("path not ready: %s (%d)\n", wd->path, ret);
+        return ret;
+    }
+    wd->inode = d_inode(wd->kpath.dentry);
+    ihold(wd->inode);
+
+    ret = add_mark_on_inode(wd->inode, wd->mask, &wd->mark);
+    if (ret) {
+        pr_err("Add mark failed for %s (%d)\n", wd->path, ret);
+        path_put(&wd->kpath);
+        iput(wd->inode);
+        wd->inode = NULL;
+        return ret;
+    }
+    pr_info("watching %s\n", wd->path);
+    return 0;
+}
+
+static void unwatch_one_dir(struct watch_dir *wd)
+{
+    if (wd->mark) {
+        fsnotify_destroy_mark(wd->mark, g);
+        fsnotify_put_mark(wd->mark);
+        wd->mark = NULL;
+    }
+    if (wd->inode) {
+        iput(wd->inode);
+        wd->inode = NULL;
+    }
+    if (wd->kpath.dentry) {
+        path_put(&wd->kpath);
+        memset(&wd->kpath, 0, sizeof(wd->kpath));
+    }
+}
+
+static struct watch_dir g_watch = { .path = "/data/system", .mask = MASK_SYSTEM };
+
+int ksu_observer_init(void)
+{
+    int ret = 0;
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 0, 0)
+    g = fsnotify_alloc_group(&ksu_ops, 0);
+#else
+    g = fsnotify_alloc_group(&ksu_ops);
+#endif
+    if (IS_ERR(g))
+        return PTR_ERR(g);
+
+    ret = watch_one_dir(&g_watch);
+    pr_info("observer init done\n");
+    return 0;
+}
+
+void __exit ksu_observer_exit(void)
+{
+    unwatch_one_dir(&g_watch);
+    // Wait for mark callbacks before module code is freed.
+    fsnotify_destroy_group(g);
+    pr_info("observer exit done\n");
+}
+
+#else
+int ksu_observer_init(void) { return 0; }
+void ksu_observer_exit(void) {}
+#endif

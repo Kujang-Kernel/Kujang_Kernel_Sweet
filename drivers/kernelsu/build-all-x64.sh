@@ -1,1 +1,68 @@
-{"name":"build-all-x64.sh","path":"kernelsu/build-all-x64.sh","sha":"cbc7e67b8d752446ced52a7bc0722a2e05444e57","size":2090,"url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/build-all-x64.sh?ref=main","html_url":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/build-all-x64.sh","git_url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/cbc7e67b8d752446ced52a7bc0722a2e05444e57","download_url":"https://raw.githubusercontent.com/Kujang-Kernel/KernelSU-Tiann-414/main/kernelsu/build-all-x64.sh","type":"file","content":"IyEvYmluL2Jhc2gKc2V0IC1lCgppZiBbIC16ICIkMSIgXTsgdGhlbgogICAg\nVEFSR0VUUz0iYW5kcm9pZDEyLTUuMTAgYW5kcm9pZDEzLTUuMTAgYW5kcm9p\nZDEzLTUuMTUgYW5kcm9pZDE0LTUuMTUgYW5kcm9pZDE0LTYuMSBhbmRyb2lk\nMTUtNi42IGFuZHJvaWQxNi02LjEyIGFuZHJvaWQxNy02LjE4IgogICAgI0tN\nSVM9ImFuZHJvaWQxNi02LjEyIgplbHNlCiAgICBUQVJHRVRTPSQxCmZpCgpL\nTUlTPShhbmRyb2lkMTItNS4xMCBhbmRyb2lkMTMtNS4xMCBhbmRyb2lkMTMt\nNS4xNSBhbmRyb2lkMTQtNS4xNSBhbmRyb2lkMTQtNi4xIGFuZHJvaWQxNS02\nLjYgYW5kcm9pZDE2LTYuMTIgYW5kcm9pZDE3LTYuMTgpCkNMQU5HUz0oY2xh\nbmctcjQxNjE4M2IgY2xhbmctcjQ1MDc4NGUgY2xhbmctcjQ1MDc4NGUgY2xh\nbmctcjQ4Nzc0N2MgY2xhbmctcjQ4Nzc0N2MgY2xhbmctcjUxMDkyOCBjbGFu\nZy1yNTM2MjI1IGNsYW5nLXI1OTYxMjUpClJVU1RTPShub25lIG5vbmUgbm9u\nZSBub25lIG5vbmUgbm9uZSBydXN0LTEuODIuMCBydXN0LTEuOTEuMS5wNCkK\nCiMgU29tZSBwYXRjaCBpcyByZXF1aXJlZCB0byB1c2Ugc2VwYXJhdGUgYnVp\nbGQgZGlyIHdoZW4gYnVpbGRpbmcgZm9yIGFuZHJvaWQxNi02LjEyLCBzZWU6\nCiMgaHR0cHM6Ly9naXRodWIuY29tLzVlYzFjZmYvZGRrI2xvY2FsLSVFNiVB\nOCVBMSVFNSVCQyU4RiVFNiU5RSU4NCVFNSVCQiVCQSVFOSU4MCU4MiVFNyU5\nNCVBOCVFNCVCQSU4RSVFNSVBNCU5QSVFNCVCOCVBQS10YXJnZXQtJUU3JTg5\nJTg4JUU2JTlDJUFDJUU3JTlBJTg0JUU1JTg2JTg1JUU2JUEwJUI4JUU2JUE4\nJUExJUU1JTlEJTk3CgpleHBvcnQgQVJDSD14ODZfNjQKZXhwb3J0IExMVk09\nMQpleHBvcnQgTExWTV9JQVM9MQoKZm9yIGkgaW4gIiR7IUtNSVNbQF19Ijsg\nZG8KICAgIGttaT0ke0tNSVNbaV19CiAgICBza2lwPXRydWUKICAgIGZvciB0\nIGluICRUQVJHRVRTOyBkbwogICAgICAgIGlmIFsgIiR0IiA9PSAiJGttaSIg\nXTsgdGhlbgogICAgICAgICAgICBza2lwPWZhbHNlCiAgICAgICAgICAgIGJy\nZWFrCiAgICAgICAgZmkKICAgIGRvbmUKICAgIGlmICRza2lwOyB0aGVuCiAg\nICAgICAgY29udGludWUKICAgIGZpCiAgICBjbGFuZ3Y9JHtDTEFOR1NbaV19\nCiAgICBydXN0dj0ke1JVU1RTW2ldfQogICAgZWNobyAiPT09PT09PT09PSBC\ndWlsZGluZyAka21pID09PT09PT09PT0iCiAgICBPRElSPSIkKHJlYWxwYXRo\nIC4pL291dC14NjQvJGttaSIKICAgIAogICAgT1JJR19QQVRIPSIkUEFUSCIK\nCiAgICBDTEFOR19QQVRIPSQocmVhbHBhdGggL29wdC9kZGsvY2xhbmcvIiRj\nbGFuZ3YiL2JpbikKICAgIE5FV19QQVRIPSRDTEFOR19QQVRICgogICAgaWYg\nWyAiJHJ1c3R2IiAhPSAibm9uZSIgXTsgdGhlbgogICAgICAgIFJVU1RfUEFU\nSD0kKHJlYWxwYXRoIC9vcHQvZGRrL3J1c3QvIiRydXN0diIvYmluKQogICAg\nICAgIE5FV19QQVRIPSRORVdfUEFUSDokUlVTVF9QQVRICiAgICBmaQogICAg\nZWNobyAiJE5FV19QQVRIIgoKICAgIE5FV19QQVRIPSRORVdfUEFUSDokUEFU\nSAogICAgZXhwb3J0IFBBVEg9JE5FV19QQVRICgogICAgT0RJUj0kKHJlYWxw\nYXRoIC4pL291dC14NjQvJGttaQogICAgTURJUj0kKHJlYWxwYXRoIC4pCiAg\nICBLRElSPS9vcHQvZGRrL2tkaXIteDY0LyRrbWkKCiAgICBpZiBbICIka21p\nIiA9PSAiYW5kcm9pZDE3LTYuMTgiIF07IHRoZW4KICAgICAgICBtYWtlIC1D\nICIkS0RJUiIgIk09JE1ESVIiICJNTz0kT0RJUiIgY29tcGlsZV9jb21tYW5k\ncy5qc29uIG1vZHVsZXMgQ09ORklHX0tTVT1tIENPTkZJR19LU1VfWDg2X1BB\nVENIX1NZU0NBTExfRElTUEFUQ0hFUj15CiAgICBlbHNlCiAgICAgICAgbWFr\nZSAtQyAiJEtESVIiICJNPSRPRElSIiAic3JjPSRNRElSIiBjb21waWxlX2Nv\nbW1hbmRzLmpzb24gbW9kdWxlcyBDT05GSUdfS1NVPW0gQ09ORklHX0tTVV9Y\nODZfUEFUQ0hfU1lTQ0FMTF9ESVNQQVRDSEVSPXkKICAgIGZpCgogICAgZXhw\nb3J0IFBBVEg9IiRPUklHX1BBVEgiCiAgICBlY2hvICIiCmRvbmUKCmVjaG8g\nIj09PT09PT09PT0gRmluYWwgb3V0cHV0ID09PT09PT09PT0iCmxzIC1sIG91\ndC14NjQvKi9rZXJuZWxzdS5rbwo=\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/build-all-x64.sh?ref=main","git":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/cbc7e67b8d752446ced52a7bc0722a2e05444e57","html":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/build-all-x64.sh"}}
+#!/bin/bash
+set -e
+
+if [ -z "$1" ]; then
+    TARGETS="android12-5.10 android13-5.10 android13-5.15 android14-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18"
+    #KMIS="android16-6.12"
+else
+    TARGETS=$1
+fi
+
+KMIS=(android12-5.10 android13-5.10 android13-5.15 android14-5.15 android14-6.1 android15-6.6 android16-6.12 android17-6.18)
+CLANGS=(clang-r416183b clang-r450784e clang-r450784e clang-r487747c clang-r487747c clang-r510928 clang-r536225 clang-r596125)
+RUSTS=(none none none none none none rust-1.82.0 rust-1.91.1.p4)
+
+# Some patch is required to use separate build dir when building for android16-6.12, see:
+# https://github.com/5ec1cff/ddk#local-%E6%A8%A1%E5%BC%8F%E6%9E%84%E5%BB%BA%E9%80%82%E7%94%A8%E4%BA%8E%E5%A4%9A%E4%B8%AA-target-%E7%89%88%E6%9C%AC%E7%9A%84%E5%86%85%E6%A0%B8%E6%A8%A1%E5%9D%97
+
+export ARCH=x86_64
+export LLVM=1
+export LLVM_IAS=1
+
+for i in "${!KMIS[@]}"; do
+    kmi=${KMIS[i]}
+    skip=true
+    for t in $TARGETS; do
+        if [ "$t" == "$kmi" ]; then
+            skip=false
+            break
+        fi
+    done
+    if $skip; then
+        continue
+    fi
+    clangv=${CLANGS[i]}
+    rustv=${RUSTS[i]}
+    echo "========== Building $kmi =========="
+    ODIR="$(realpath .)/out-x64/$kmi"
+    
+    ORIG_PATH="$PATH"
+
+    CLANG_PATH=$(realpath /opt/ddk/clang/"$clangv"/bin)
+    NEW_PATH=$CLANG_PATH
+
+    if [ "$rustv" != "none" ]; then
+        RUST_PATH=$(realpath /opt/ddk/rust/"$rustv"/bin)
+        NEW_PATH=$NEW_PATH:$RUST_PATH
+    fi
+    echo "$NEW_PATH"
+
+    NEW_PATH=$NEW_PATH:$PATH
+    export PATH=$NEW_PATH
+
+    ODIR=$(realpath .)/out-x64/$kmi
+    MDIR=$(realpath .)
+    KDIR=/opt/ddk/kdir-x64/$kmi
+
+    if [ "$kmi" == "android17-6.18" ]; then
+        make -C "$KDIR" "M=$MDIR" "MO=$ODIR" compile_commands.json modules CONFIG_KSU=m CONFIG_KSU_X86_PATCH_SYSCALL_DISPATCHER=y
+    else
+        make -C "$KDIR" "M=$ODIR" "src=$MDIR" compile_commands.json modules CONFIG_KSU=m CONFIG_KSU_X86_PATCH_SYSCALL_DISPATCHER=y
+    fi
+
+    export PATH="$ORIG_PATH"
+    echo ""
+done
+
+echo "========== Final output =========="
+ls -l out-x64/*/kernelsu.ko

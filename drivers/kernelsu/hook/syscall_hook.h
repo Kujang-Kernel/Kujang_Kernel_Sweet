@@ -1,1 +1,55 @@
-{"name":"syscall_hook.h","path":"kernelsu/hook/syscall_hook.h","sha":"ee295023df7e9b77a98cefd6626e27680e905e63","size":2375,"url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/syscall_hook.h?ref=main","html_url":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/syscall_hook.h","git_url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/ee295023df7e9b77a98cefd6626e27680e905e63","download_url":"https://raw.githubusercontent.com/Kujang-Kernel/KernelSU-Tiann-414/main/kernelsu/hook/syscall_hook.h","type":"file","content":"I2lmbmRlZiBfX0tTVV9IX0tTVV9TWVNDQUxMX0hPT0sKI2RlZmluZSBfX0tT\nVV9IX0tTVV9TWVNDQUxMX0hPT0sKI2luY2x1ZGUgPGFzbS9zeXNjYWxsLmg+\nCgojaWYgZGVmaW5lZChfX3g4Nl82NF9fKQp0eXBlZGVmIHN5c19jYWxsX3B0\ncl90IHN5c2NhbGxfZm5fdDsKI2VsaWYgZGVmaW5lZChfX3Jpc2N2KQp0eXBl\nZGVmIGxvbmcgKCpzeXNjYWxsX2ZuX3QpKGNvbnN0IHN0cnVjdCBwdF9yZWdz\nICopOwojZWxpZiBkZWZpbmVkKF9fYWFyY2g2NF9fKQp0eXBlZGVmIGxvbmcg\nKCpzeXNjYWxsX2ZuX3QpKGNvbnN0IHN0cnVjdCBwdF9yZWdzICopOwojZW5k\naWYKCmV4dGVybiBzeXNjYWxsX2ZuX3QgKmtzdV9zeXNjYWxsX3RhYmxlOwoK\nLy8gRGlzcGF0Y2hlciBzbG90IG51bWJlciBpbiBzeXNjYWxsIHRhYmxlCmV4\ndGVybiBpbnQga3N1X2Rpc3BhdGNoZXJfbnI7CgovLyBTeXNjYWxsIGhvb2sg\naGFuZGxlciB0eXBlLgovLyBvcmlnX25yOiB0aGUgb3JpZ2luYWwgc3lzY2Fs\nbCBudW1iZXIgYmVmb3JlIHJlZGlyZWN0aW9uCi8vIHJlZ3M6IHRoZSBvcmln\naW5hbCBwdF9yZWdzIGZyb20gdXNlcnNwYWNlCi8vIEhhbmRsZXIgaXMgcmVz\ncG9uc2libGUgZm9yIGNhbGxpbmcga3N1X3N5c2NhbGxfdGFibGVbb3JpZ19u\ncl0ocmVncykgaWYgbmVlZGVkLgp0eXBlZGVmIGxvbmcgKCprc3Vfc3lzY2Fs\nbF9ob29rX2ZuKShpbnQgb3JpZ19uciwgY29uc3Qgc3RydWN0IHB0X3JlZ3Mg\nKnJlZ3MpOwoKLy8gLS0tIERpc3BhdGNoZXItYmFzZWQgaG9vayBBUEkgKHJl\nZ2lzdGVyL3VucmVnaXN0ZXIpIC0tLQovLyBSZWdpc3RlciBhIGhhbmRsZXIg\naW50byB0aGUgZGlzcGF0Y2hlcidzIHJvdXRpbmcgdGFibGUgZm9yIHN5c2Nh\nbGwgQG5yLgovLyBXaGVuIGEgbWFya2VkIHByb2Nlc3MgaW52b2tlcyBzeXNj\nYWxsIEBuciwgdGhlIHN5c19lbnRlciB0cmFjZXBvaW50IHJlZGlyZWN0cwov\nLyBpdCB0byB0aGUgdW5pZmllZCBkaXNwYXRjaGVyLCB3aGljaCBsb29rcyB1\ncCBAZm4gYnkgQG5yIGFuZCBjYWxscyBpdC4KLy8gRG9lcyBOT1QgbW9kaWZ5\nIHRoZSBzeXNjYWxsIHRhYmxlIGl0c2VsZiDigJQgdGhlIGRpc3BhdGNoZXIg\nc2xvdCBpcyBzaGFyZWQuCi8vIFJldHVybnMgMCBvbiBzdWNjZXNzLCAtRUVY\nSVNUIGlmIGFscmVhZHkgcmVnaXN0ZXJlZCwgLUVJTlZBTCBpZiBuciBpbnZh\nbGlkLgppbnQga3N1X3JlZ2lzdGVyX3N5c2NhbGxfaG9vayhpbnQgbnIsIGtz\ndV9zeXNjYWxsX2hvb2tfZm4gZm4pOwoKLy8gUmVtb3ZlIGEgaGFuZGxlciBm\ncm9tIHRoZSBkaXNwYXRjaGVyJ3Mgcm91dGluZyB0YWJsZSBmb3Igc3lzY2Fs\nbCBAbnIuCi8vIFRoZSBzeXNjYWxsIHRhYmxlIGlzIG5vdCB0b3VjaGVkIOKA\nlCBvbmx5IHRoZSBkaXNwYXRjaGVyIHN0b3BzIHJvdXRpbmcgQG5yLgp2b2lk\nIGtzdV91bnJlZ2lzdGVyX3N5c2NhbGxfaG9vayhpbnQgbnIpOwoKLy8gQ2hl\nY2sgaWYgYSBoYW5kbGVyIGlzIHJlZ2lzdGVyZWQgaW4gdGhlIGRpc3BhdGNo\nZXIgZm9yIHN5c2NhbGwgQG5yLgpib29sIGtzdV9oYXNfc3lzY2FsbF9ob29r\nKGludCBucik7CgovLyAtLS0gRGlyZWN0IHN5c2NhbGwgdGFibGUgcGF0Y2hp\nbmcgQVBJIChob29rL3VuaG9vaykgLS0tCi8vIERpcmVjdGx5IG92ZXJ3cml0\nZSBzeXNjYWxsX3RhYmxlW0Bucl0gd2l0aCBAZm4gdXNpbmcgZml4bWFwICsg\nc3RvcF9tYWNoaW5lLgovLyBTYXZlcyB0aGUgb3JpZ2luYWwgaGFuZGxlciB0\nbyAqQG9sZCAoaWYgbm9uLU5VTEwpIGFuZCByZWNvcmRzIHRoZSBlbnRyeQov\nLyBmb3IgcmVzdG9yYXRpb24gYXQgbW9kdWxlIGV4aXQuIFVzZSB0aGlzIGZv\nciBib290LXRpbWUgaG9va3MgdGhhdCByZXBsYWNlCi8vIGEgcmVhbCBzeXNj\nYWxsIGVudHJ5IChlLmcuIGtzdWQgaG9va2luZyBfX05SX2V4ZWN2ZS9fX05S\nX3JlYWQvX19OUl9mc3RhdCkuCnZvaWQga3N1X3N5c2NhbGxfdGFibGVfaG9v\nayhpbnQgbnIsIHN5c2NhbGxfZm5fdCBmbiwgc3lzY2FsbF9mbl90ICpvbGQp\nOwoKLy8gUmVzdG9yZSBzeXNjYWxsX3RhYmxlW0Bucl0gdG8gaXRzIG9yaWdp\nbmFsIHZhbHVlIHJlY29yZGVkIGJ5Ci8vIGtzdV9zeXNjYWxsX3RhYmxlX2hv\nb2soKSwgYW5kIHJlbW92ZSB0aGUgZW50cnkgZnJvbSB0aGUgdHJhY2tpbmcg\nbGlzdC4KLy8gVXNlIHRoaXMgdG8gY2xlYW5seSB1bmRvIGEgZGlyZWN0IGhv\nb2sgd2hlbiBpdCBpcyBubyBsb25nZXIgbmVlZGVkCi8vIChlLmcuIGtzdWQg\ndW5ob29raW5nIF9fTlJfcmVhZCBhZnRlciBpbml0LnJjIGluamVjdGlvbiBp\ncyBkb25lKS4Kdm9pZCBrc3Vfc3lzY2FsbF90YWJsZV91bmhvb2soaW50IG5y\nKTsKCnZvaWQga3N1X3N5c2NhbGxfaG9va19pbml0KHZvaWQpOwp2b2lkIGtz\ndV9zeXNjYWxsX2hvb2tfZXhpdCh2b2lkKTsKCiNlbmRpZgo=\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/syscall_hook.h?ref=main","git":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/ee295023df7e9b77a98cefd6626e27680e905e63","html":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/syscall_hook.h"}}
+#ifndef __KSU_H_KSU_SYSCALL_HOOK
+#define __KSU_H_KSU_SYSCALL_HOOK
+#include <asm/syscall.h>
+
+#if defined(__x86_64__)
+typedef sys_call_ptr_t syscall_fn_t;
+#elif defined(__riscv)
+typedef long (*syscall_fn_t)(const struct pt_regs *);
+#elif defined(__aarch64__)
+typedef long (*syscall_fn_t)(const struct pt_regs *);
+#endif
+
+extern syscall_fn_t *ksu_syscall_table;
+
+// Dispatcher slot number in syscall table
+extern int ksu_dispatcher_nr;
+
+// Syscall hook handler type.
+// orig_nr: the original syscall number before redirection
+// regs: the original pt_regs from userspace
+// Handler is responsible for calling ksu_syscall_table[orig_nr](regs) if needed.
+typedef long (*ksu_syscall_hook_fn)(int orig_nr, const struct pt_regs *regs);
+
+// --- Dispatcher-based hook API (register/unregister) ---
+// Register a handler into the dispatcher's routing table for syscall @nr.
+// When a marked process invokes syscall @nr, the sys_enter tracepoint redirects
+// it to the unified dispatcher, which looks up @fn by @nr and calls it.
+// Does NOT modify the syscall table itself — the dispatcher slot is shared.
+// Returns 0 on success, -EEXIST if already registered, -EINVAL if nr invalid.
+int ksu_register_syscall_hook(int nr, ksu_syscall_hook_fn fn);
+
+// Remove a handler from the dispatcher's routing table for syscall @nr.
+// The syscall table is not touched — only the dispatcher stops routing @nr.
+void ksu_unregister_syscall_hook(int nr);
+
+// Check if a handler is registered in the dispatcher for syscall @nr.
+bool ksu_has_syscall_hook(int nr);
+
+// --- Direct syscall table patching API (hook/unhook) ---
+// Directly overwrite syscall_table[@nr] with @fn using fixmap + stop_machine.
+// Saves the original handler to *@old (if non-NULL) and records the entry
+// for restoration at module exit. Use this for boot-time hooks that replace
+// a real syscall entry (e.g. ksud hooking __NR_execve/__NR_read/__NR_fstat).
+void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old);
+
+// Restore syscall_table[@nr] to its original value recorded by
+// ksu_syscall_table_hook(), and remove the entry from the tracking list.
+// Use this to cleanly undo a direct hook when it is no longer needed
+// (e.g. ksud unhooking __NR_read after init.rc injection is done).
+void ksu_syscall_table_unhook(int nr);
+
+void ksu_syscall_hook_init(void);
+void ksu_syscall_hook_exit(void);
+
+#endif

@@ -1,1 +1,156 @@
-{"name":"tp_marker.c","path":"kernelsu/hook/tp_marker.c","sha":"96eb6bc58747974b9c76d8ca633e9eab799794c3","size":3842,"url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/tp_marker.c?ref=main","html_url":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/tp_marker.c","git_url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/96eb6bc58747974b9c76d8ca633e9eab799794c3","download_url":"https://raw.githubusercontent.com/Kujang-Kernel/KernelSU-Tiann-414/main/kernelsu/hook/tp_marker.c","type":"file","content":"I2luY2x1ZGUgImhvb2svdHBfbWFya2VyLmgiCgojaW5jbHVkZSA8bGludXgv\nY3JlZC5oPgojaW5jbHVkZSA8bGludXgvc3BpbmxvY2suaD4KI2luY2x1ZGUg\nPGxpbnV4L3ZlcnNpb24uaD4KI2luY2x1ZGUgPGxpbnV4L3NjaGVkL3NpZ25h\nbC5oPgoKI2luY2x1ZGUgInBvbGljeS9hbGxvd2xpc3QuaCIKI2luY2x1ZGUg\nInNlbGludXgvc2VsaW51eC5oIgoKc3RhdGljIERFRklORV9TUElOTE9DSyh0\ncmFjZXBvaW50X3JlZ19sb2NrKTsKc3RhdGljIGJvb2wga3N1X29ubHlfbGlz\ndGVuZXI7Cgp2b2lkIGtzdV90cF9tYXJrZXJfbG9jayh1bnNpZ25lZCBsb25n\nICpmbGFncykKewogICAgc3Bpbl9sb2NrX2lycXNhdmUoJnRyYWNlcG9pbnRf\ncmVnX2xvY2ssICpmbGFncyk7Cn0KCnZvaWQga3N1X3RwX21hcmtlcl91bmxv\nY2sodW5zaWduZWQgbG9uZyAqZmxhZ3MpCnsKICAgIHNwaW5fdW5sb2NrX2ly\ncXJlc3RvcmUoJnRyYWNlcG9pbnRfcmVnX2xvY2ssICpmbGFncyk7Cn0KCnN0\nYXRpYyB2b2lkIHNldF9zeXNjYWxsX3RyYWNlcG9pbnQoc3RydWN0IHRhc2tf\nc3RydWN0ICp0LCBib29sIGVuYWJsZSkKewojaWYgTElOVVhfVkVSU0lPTl9D\nT0RFID49IEtFUk5FTF9WRVJTSU9OKDUsIDExLCAwKQogICAgaWYgKGVuYWJs\nZSkKICAgICAgICBzZXRfdGFza19zeXNjYWxsX3dvcmsodCwgU1lTQ0FMTF9U\nUkFDRVBPSU5UKTsKICAgIGVsc2UKICAgICAgICBjbGVhcl90YXNrX3N5c2Nh\nbGxfd29yayh0LCBTWVNDQUxMX1RSQUNFUE9JTlQpOwojZWxzZQogICAgaWYg\nKGVuYWJsZSkKICAgICAgICBzZXRfdHNrX3RocmVhZF9mbGFnKHQsIFRJRl9T\nWVNDQUxMX1RSQUNFUE9JTlQpOwogICAgZWxzZQogICAgICAgIGNsZWFyX3Rz\na190aHJlYWRfZmxhZyh0LCBUSUZfU1lTQ0FMTF9UUkFDRVBPSU5UKTsKI2Vu\nZGlmCn0KCnZvaWQga3N1X3NldF9vbmx5X2xpc3RlbmVyX2xvY2tlZChib29s\nIG9ubHlfbGlzdGVuZXIpCnsKICAgIHN0cnVjdCB0YXNrX3N0cnVjdCAqcCwg\nKnQ7CgogICAgaWYgKGtzdV9vbmx5X2xpc3RlbmVyID09IG9ubHlfbGlzdGVu\nZXIpCiAgICAgICAgcmV0dXJuOwoKICAgIC8vIFByZXNlcnZlIG1hbnVhbCBt\nYXJrcyB3aGVuIGFub3RoZXIgbGlzdGVuZXIgam9pbnMgb3IgbGVhdmVzCiAg\nICBXUklURV9PTkNFKGtzdV9vbmx5X2xpc3RlbmVyLCBvbmx5X2xpc3RlbmVy\nKTsKICAgIHJlYWRfbG9jaygmdGFza2xpc3RfbG9jayk7CiAgICBmb3JfZWFj\naF9wcm9jZXNzX3RocmVhZCAocCwgdCkgewogICAgICAgIHNldF9zeXNjYWxs\nX3RyYWNlcG9pbnQodCwgIW9ubHlfbGlzdGVuZXIgfHwga3N1X3Rhc2tfbWFy\na2VkKHQpKTsKICAgIH0KICAgIHJlYWRfdW5sb2NrKCZ0YXNrbGlzdF9sb2Nr\nKTsKfQoKdm9pZCBrc3VfbWFya190YXNrKHN0cnVjdCB0YXNrX3N0cnVjdCAq\ndCwgYm9vbCBtYXJrKQp7CiAgICBpZiAobWFyaykKICAgICAgICBzZXRfdHNr\nX3RocmVhZF9mbGFnKHQsIFRJRl9LU1VfU1lTQ0FMTF9UUkFDRVBPSU5UX1JF\nRElSRUNUKTsKICAgIGVsc2UKICAgICAgICBjbGVhcl90c2tfdGhyZWFkX2Zs\nYWcodCwgVElGX0tTVV9TWVNDQUxMX1RSQUNFUE9JTlRfUkVESVJFQ1QpOwoK\nICAgIGlmIChSRUFEX09OQ0Uoa3N1X29ubHlfbGlzdGVuZXIpKQogICAgICAg\nIHNldF9zeXNjYWxsX3RyYWNlcG9pbnQodCwgbWFyayk7Cn0KCnZvaWQga3N1\nX3VubWFya19jdXJyZW50KHZvaWQpCnsKICAgIHVuc2lnbmVkIGxvbmcgZmxh\nZ3M7CgogICAgLy8gRG8gbm90IGNsZWFyIHRoZSBzaGFyZWQgZmxhZyB3aGls\nZSBhbm90aGVyIGxpc3RlbmVyIGpvaW5zCiAgICBrc3VfdHBfbWFya2VyX2xv\nY2soJmZsYWdzKTsKICAgIGtzdV9tYXJrX3Rhc2soY3VycmVudCwgZmFsc2Up\nOwogICAga3N1X3RwX21hcmtlcl91bmxvY2soJmZsYWdzKTsKfQoKLy8gUHJv\nY2VzcyBtYXJraW5nIG1hbmFnZW1lbnQKc3RhdGljIHZvaWQgaGFuZGxlX3By\nb2Nlc3NfbWFyayhib29sIG1hcmspCnsKICAgIHN0cnVjdCB0YXNrX3N0cnVj\ndCAqcCwgKnQ7CgogICAgcmVhZF9sb2NrKCZ0YXNrbGlzdF9sb2NrKTsKICAg\nIGZvcl9lYWNoX3Byb2Nlc3NfdGhyZWFkIChwLCB0KSB7CiAgICAgICAga3N1\nX21hcmtfdGFzayh0LCBtYXJrKTsKICAgIH0KICAgIHJlYWRfdW5sb2NrKCZ0\nYXNrbGlzdF9sb2NrKTsKfQoKdm9pZCBrc3VfbWFya19hbGxfcHJvY2Vzcyh2\nb2lkKQp7CiAgICBoYW5kbGVfcHJvY2Vzc19tYXJrKHRydWUpOwp9Cgp2b2lk\nIGtzdV91bm1hcmtfYWxsX3Byb2Nlc3Modm9pZCkKewogICAgaGFuZGxlX3By\nb2Nlc3NfbWFyayhmYWxzZSk7Cn0KCnZvaWQga3N1X21hcmtfcnVubmluZ19w\ncm9jZXNzKHZvaWQpCnsKICAgIHN0cnVjdCB0YXNrX3N0cnVjdCAqcCwgKnQ7\nCiAgICB1bnNpZ25lZCBsb25nIGZsYWdzOwoKICAgIGtzdV90cF9tYXJrZXJf\nbG9jaygmZmxhZ3MpOwogICAgcmVhZF9sb2NrKCZ0YXNrbGlzdF9sb2NrKTsK\nICAgIGZvcl9lYWNoX3Byb2Nlc3NfdGhyZWFkIChwLCB0KSB7CiAgICAgICAg\naWYgKHQtPnBpZCAhPSAxICYmICF0LT5tbSkgewogICAgICAgICAgICAvLyBz\na2lwIGtlcm5lbCB0aHJlYWRzLCBidXQgYWx3YXlzIGFsbG93IHBpZCAxCiAg\nICAgICAgICAgIGNvbnRpbnVlOwogICAgICAgIH0KICAgICAgICBjb25zdCBz\ndHJ1Y3QgY3JlZCAqY3JlZCA9IGdldF90YXNrX2NyZWQodCk7CiAgICAgICAg\naW50IHVpZCA9IGNyZWQtPnVpZC52YWw7CiAgICAgICAgYm9vbCBrc3Vfcm9v\ndF9wcm9jZXNzID0gdWlkID09IDAgJiYgaXNfdGFza19rc3VfZG9tYWluKGNy\nZWQpOwogICAgICAgIGJvb2wgaXNfenlnb3RlX3Byb2Nlc3MgPSBpc196eWdv\ndGUoY3JlZCk7CiAgICAgICAgYm9vbCBpc19zaGVsbCA9IHVpZCA9PSAyMDAw\nOwogICAgICAgIC8vIGJlZm9yZSBib290IGNvbXBsZXRlZCwgd2Ugc2hhbGwg\nbWFyayBpbml0IGZvciBtYXJraW5nIHp5Z290ZQogICAgICAgIGJvb2wgaXNf\naW5pdCA9IHQtPnBpZCA9PSAxOwogICAgICAgIGtzdV9tYXJrX3Rhc2sodCwg\na3N1X3Jvb3RfcHJvY2VzcyB8fCBpc196eWdvdGVfcHJvY2VzcyB8fCBpc19z\naGVsbCB8fCBpc19pbml0IHx8IGtzdV9pc19hbGxvd191aWQodWlkKSk7CiAg\nICAgICAgcHV0X2NyZWQoY3JlZCk7CiAgICB9CiAgICByZWFkX3VubG9jaygm\ndGFza2xpc3RfbG9jayk7CiAgICBrc3VfdHBfbWFya2VyX3VubG9jaygmZmxh\nZ3MpOwp9CgovLyBHZXQgdGFzayBtYXJrIHN0YXR1cwovLyBSZXR1cm5zOiAx\nIGlmIG1hcmtlZCwgMCBpZiBub3QgbWFya2VkLCAtRVNSQ0ggaWYgdGFzayBu\nb3QgZm91bmQKaW50IGtzdV9nZXRfdGFza19tYXJrKHBpZF90IHBpZCkKewog\nICAgc3RydWN0IHRhc2tfc3RydWN0ICp0YXNrOwogICAgaW50IG1hcmtlZCA9\nIC1FU1JDSDsKCiAgICByY3VfcmVhZF9sb2NrKCk7CiAgICB0YXNrID0gZmlu\nZF90YXNrX2J5X3ZwaWQocGlkKTsKICAgIGlmICh0YXNrKQogICAgICAgIG1h\ncmtlZCA9IGtzdV90YXNrX21hcmtlZCh0YXNrKTsKICAgIHJjdV9yZWFkX3Vu\nbG9jaygpOwoKICAgIHJldHVybiBtYXJrZWQ7Cn0KCi8vIFNldCB0YXNrIG1h\ncmsgc3RhdHVzCi8vIFJldHVybnM6IDAgb24gc3VjY2VzcywgLUVTUkNIIGlm\nIHRhc2sgbm90IGZvdW5kCmludCBrc3Vfc2V0X3Rhc2tfbWFyayhwaWRfdCBw\naWQsIGJvb2wgbWFyaykKewogICAgc3RydWN0IHRhc2tfc3RydWN0ICp0YXNr\nOwogICAgaW50IHJldCA9IC1FU1JDSDsKCiAgICByY3VfcmVhZF9sb2NrKCk7\nCiAgICB0YXNrID0gZmluZF90YXNrX2J5X3ZwaWQocGlkKTsKICAgIGlmICh0\nYXNrKSB7CiAgICAgICAga3N1X21hcmtfdGFzayh0YXNrLCBtYXJrKTsKICAg\nICAgICByZXQgPSAwOwogICAgfQogICAgcmN1X3JlYWRfdW5sb2NrKCk7Cgog\nICAgcmV0dXJuIHJldDsKfQo=\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/tp_marker.c?ref=main","git":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/96eb6bc58747974b9c76d8ca633e9eab799794c3","html":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/tp_marker.c"}}
+#include "hook/tp_marker.h"
+
+#include <linux/cred.h>
+#include <linux/spinlock.h>
+#include <linux/version.h>
+#include <linux/sched/signal.h>
+
+#include "policy/allowlist.h"
+#include "selinux/selinux.h"
+
+static DEFINE_SPINLOCK(tracepoint_reg_lock);
+static bool ksu_only_listener;
+
+void ksu_tp_marker_lock(unsigned long *flags)
+{
+    spin_lock_irqsave(&tracepoint_reg_lock, *flags);
+}
+
+void ksu_tp_marker_unlock(unsigned long *flags)
+{
+    spin_unlock_irqrestore(&tracepoint_reg_lock, *flags);
+}
+
+static void set_syscall_tracepoint(struct task_struct *t, bool enable)
+{
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
+    if (enable)
+        set_task_syscall_work(t, SYSCALL_TRACEPOINT);
+    else
+        clear_task_syscall_work(t, SYSCALL_TRACEPOINT);
+#else
+    if (enable)
+        set_tsk_thread_flag(t, TIF_SYSCALL_TRACEPOINT);
+    else
+        clear_tsk_thread_flag(t, TIF_SYSCALL_TRACEPOINT);
+#endif
+}
+
+void ksu_set_only_listener_locked(bool only_listener)
+{
+    struct task_struct *p, *t;
+
+    if (ksu_only_listener == only_listener)
+        return;
+
+    // Preserve manual marks when another listener joins or leaves
+    WRITE_ONCE(ksu_only_listener, only_listener);
+    read_lock(&tasklist_lock);
+    for_each_process_thread (p, t) {
+        set_syscall_tracepoint(t, !only_listener || ksu_task_marked(t));
+    }
+    read_unlock(&tasklist_lock);
+}
+
+void ksu_mark_task(struct task_struct *t, bool mark)
+{
+    if (mark)
+        set_tsk_thread_flag(t, TIF_KSU_SYSCALL_TRACEPOINT_REDIRECT);
+    else
+        clear_tsk_thread_flag(t, TIF_KSU_SYSCALL_TRACEPOINT_REDIRECT);
+
+    if (READ_ONCE(ksu_only_listener))
+        set_syscall_tracepoint(t, mark);
+}
+
+void ksu_unmark_current(void)
+{
+    unsigned long flags;
+
+    // Do not clear the shared flag while another listener joins
+    ksu_tp_marker_lock(&flags);
+    ksu_mark_task(current, false);
+    ksu_tp_marker_unlock(&flags);
+}
+
+// Process marking management
+static void handle_process_mark(bool mark)
+{
+    struct task_struct *p, *t;
+
+    read_lock(&tasklist_lock);
+    for_each_process_thread (p, t) {
+        ksu_mark_task(t, mark);
+    }
+    read_unlock(&tasklist_lock);
+}
+
+void ksu_mark_all_process(void)
+{
+    handle_process_mark(true);
+}
+
+void ksu_unmark_all_process(void)
+{
+    handle_process_mark(false);
+}
+
+void ksu_mark_running_process(void)
+{
+    struct task_struct *p, *t;
+    unsigned long flags;
+
+    ksu_tp_marker_lock(&flags);
+    read_lock(&tasklist_lock);
+    for_each_process_thread (p, t) {
+        if (t->pid != 1 && !t->mm) {
+            // skip kernel threads, but always allow pid 1
+            continue;
+        }
+        const struct cred *cred = get_task_cred(t);
+        int uid = cred->uid.val;
+        bool ksu_root_process = uid == 0 && is_task_ksu_domain(cred);
+        bool is_zygote_process = is_zygote(cred);
+        bool is_shell = uid == 2000;
+        // before boot completed, we shall mark init for marking zygote
+        bool is_init = t->pid == 1;
+        ksu_mark_task(t, ksu_root_process || is_zygote_process || is_shell || is_init || ksu_is_allow_uid(uid));
+        put_cred(cred);
+    }
+    read_unlock(&tasklist_lock);
+    ksu_tp_marker_unlock(&flags);
+}
+
+// Get task mark status
+// Returns: 1 if marked, 0 if not marked, -ESRCH if task not found
+int ksu_get_task_mark(pid_t pid)
+{
+    struct task_struct *task;
+    int marked = -ESRCH;
+
+    rcu_read_lock();
+    task = find_task_by_vpid(pid);
+    if (task)
+        marked = ksu_task_marked(task);
+    rcu_read_unlock();
+
+    return marked;
+}
+
+// Set task mark status
+// Returns: 0 on success, -ESRCH if task not found
+int ksu_set_task_mark(pid_t pid, bool mark)
+{
+    struct task_struct *task;
+    int ret = -ESRCH;
+
+    rcu_read_lock();
+    task = find_task_by_vpid(pid);
+    if (task) {
+        ksu_mark_task(task, mark);
+        ret = 0;
+    }
+    rcu_read_unlock();
+
+    return ret;
+}

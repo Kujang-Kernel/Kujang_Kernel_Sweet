@@ -1,1 +1,28 @@
-{"name":"tp_marker.h","path":"kernelsu/hook/tp_marker.h","sha":"65489fba549dceaf696fa1f517824b89e04c02f1","size":804,"url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/tp_marker.h?ref=main","html_url":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/tp_marker.h","git_url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/65489fba549dceaf696fa1f517824b89e04c02f1","download_url":"https://raw.githubusercontent.com/Kujang-Kernel/KernelSU-Tiann-414/main/kernelsu/hook/tp_marker.h","type":"file","content":"I2lmbmRlZiBfX0tTVV9IX1RQX01BUktFUgojZGVmaW5lIF9fS1NVX0hfVFBf\nTUFSS0VSCgojaW5jbHVkZSA8bGludXgvc2NoZWQuaD4KI2luY2x1ZGUgPGxp\nbnV4L3RocmVhZF9pbmZvLmg+CgovLyBLZWVwIEtTVSBtYXJrcyBzZXBhcmF0\nZSBmcm9tIHRoZSBzeXNjYWxsIGZsYWcgc2hhcmVkIGJ5IGFsbCB0cmFjZXBv\naW50IHVzZXJzCiNkZWZpbmUgVElGX0tTVV9TWVNDQUxMX1RSQUNFUE9JTlRf\nUkVESVJFQ1QgNjIKCnN0YXRpYyBpbmxpbmUgYm9vbCBrc3VfdGFza19tYXJr\nZWQoc3RydWN0IHRhc2tfc3RydWN0ICp0KQp7CiAgICByZXR1cm4gdGVzdF90\nc2tfdGhyZWFkX2ZsYWcodCwgVElGX0tTVV9TWVNDQUxMX1RSQUNFUE9JTlRf\nUkVESVJFQ1QpOwp9Cgp2b2lkIGtzdV9tYXJrX3Rhc2soc3RydWN0IHRhc2tf\nc3RydWN0ICp0LCBib29sIG1hcmspOwp2b2lkIGtzdV91bm1hcmtfY3VycmVu\ndCh2b2lkKTsKdm9pZCBrc3VfbWFya19hbGxfcHJvY2Vzcyh2b2lkKTsKdm9p\nZCBrc3VfdW5tYXJrX2FsbF9wcm9jZXNzKHZvaWQpOwp2b2lkIGtzdV9tYXJr\nX3J1bm5pbmdfcHJvY2Vzcyh2b2lkKTsKCmludCBrc3VfZ2V0X3Rhc2tfbWFy\nayhwaWRfdCBwaWQpOwppbnQga3N1X3NldF90YXNrX21hcmsocGlkX3QgcGlk\nLCBib29sIG1hcmspOwoKdm9pZCBrc3VfdHBfbWFya2VyX2xvY2sodW5zaWdu\nZWQgbG9uZyAqZmxhZ3MpOwp2b2lkIGtzdV90cF9tYXJrZXJfdW5sb2NrKHVu\nc2lnbmVkIGxvbmcgKmZsYWdzKTsKdm9pZCBrc3Vfc2V0X29ubHlfbGlzdGVu\nZXJfbG9ja2VkKGJvb2wgb25seV9saXN0ZW5lcik7CgojZW5kaWYK\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/tp_marker.h?ref=main","git":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/65489fba549dceaf696fa1f517824b89e04c02f1","html":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/tp_marker.h"}}
+#ifndef __KSU_H_TP_MARKER
+#define __KSU_H_TP_MARKER
+
+#include <linux/sched.h>
+#include <linux/thread_info.h>
+
+// Keep KSU marks separate from the syscall flag shared by all tracepoint users
+#define TIF_KSU_SYSCALL_TRACEPOINT_REDIRECT 62
+
+static inline bool ksu_task_marked(struct task_struct *t)
+{
+    return test_tsk_thread_flag(t, TIF_KSU_SYSCALL_TRACEPOINT_REDIRECT);
+}
+
+void ksu_mark_task(struct task_struct *t, bool mark);
+void ksu_unmark_current(void);
+void ksu_mark_all_process(void);
+void ksu_unmark_all_process(void);
+void ksu_mark_running_process(void);
+
+int ksu_get_task_mark(pid_t pid);
+int ksu_set_task_mark(pid_t pid, bool mark);
+
+void ksu_tp_marker_lock(unsigned long *flags);
+void ksu_tp_marker_unlock(unsigned long *flags);
+void ksu_set_only_listener_locked(bool only_listener);
+
+#endif

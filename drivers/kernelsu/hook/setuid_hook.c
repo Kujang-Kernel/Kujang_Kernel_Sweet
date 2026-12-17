@@ -1,1 +1,64 @@
-{"name":"setuid_hook.c","path":"kernelsu/hook/setuid_hook.c","sha":"f178275a41405d6b9aa64b6a1c4155c93fa5f748","size":1755,"url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/setuid_hook.c?ref=main","html_url":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/setuid_hook.c","git_url":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/f178275a41405d6b9aa64b6a1c4155c93fa5f748","download_url":"https://raw.githubusercontent.com/Kujang-Kernel/KernelSU-Tiann-414/main/kernelsu/hook/setuid_hook.c","type":"file","content":"I2luY2x1ZGUgPGxpbnV4L2NvbXBpbGVyLmg+CiNpbmNsdWRlIDxsaW51eC92\nZXJzaW9uLmg+CiNpbmNsdWRlIDxsaW51eC9zbGFiLmg+CiNpbmNsdWRlIDxs\naW51eC90YXNrX3dvcmsuaD4KI2luY2x1ZGUgPGxpbnV4L3RocmVhZF9pbmZv\nLmg+CiNpbmNsdWRlIDxsaW51eC9zZWNjb21wLmg+CiNpbmNsdWRlIDxsaW51\neC9wcmludGsuaD4KI2luY2x1ZGUgPGxpbnV4L3NjaGVkLmg+CiNpbmNsdWRl\nIDxsaW51eC9zY2hlZC9zaWduYWwuaD4KI2luY2x1ZGUgPGxpbnV4L3N0cmlu\nZy5oPgojaW5jbHVkZSA8bGludXgvdHlwZXMuaD4KI2luY2x1ZGUgPGxpbnV4\nL3VhY2Nlc3MuaD4KI2luY2x1ZGUgPGxpbnV4L3VpZGdpZC5oPgoKI2luY2x1\nZGUgInBvbGljeS9hbGxvd2xpc3QuaCIKI2luY2x1ZGUgImhvb2svc2V0dWlk\nX2hvb2suaCIKI2luY2x1ZGUgImtsb2cuaCIgLy8gSVdZVSBwcmFnbWE6IGtl\nZXAKI2luY2x1ZGUgIm1hbmFnZXIvbWFuYWdlcl9pZGVudGl0eS5oIgojaW5j\nbHVkZSAiaW5mcmEvc2VjY29tcF9jYWNoZS5oIgojaW5jbHVkZSAic3VwZXJj\nYWxsL3N1cGVyY2FsbC5oIgojaW5jbHVkZSAiaG9vay90cF9tYXJrZXIuaCIK\nI2luY2x1ZGUgImZlYXR1cmUva2VybmVsX3Vtb3VudC5oIgoKaW50IGtzdV9o\nYW5kbGVfc2V0cmVzdWlkKHVpZF90IG9sZF91aWQsIHVpZF90IG5ld191aWQp\nCnsKICAgIC8vIHdlIHJlbHkgb24gdGhlIGZhY3QgdGhhdCB6eWdvdGUgYWx3\nYXlzIGNhbGwgc2V0cmVzdWlkKDMpIHdpdGggc2FtZSB1aWRzCgogICAgaWYg\nKHVubGlrZWx5KGlzX3VpZF9tYW5hZ2VyKG5ld191aWQpKSkgewogICAgICAg\nIHNwaW5fbG9ja19pcnEoJmN1cnJlbnQtPnNpZ2hhbmQtPnNpZ2xvY2spOwog\nICAgICAgIGtzdV9zZWNjb21wX2FsbG93X2NhY2hlKGN1cnJlbnQtPnNlY2Nv\nbXAuZmlsdGVyLCBfX05SX3JlYm9vdCk7CiAgICAgICAgc3Bpbl91bmxvY2tf\naXJxKCZjdXJyZW50LT5zaWdoYW5kLT5zaWdsb2NrKTsKCiAgICAgICAga3N1\nX21hcmtfdGFzayhjdXJyZW50LCB0cnVlKTsKICAgICAgICBrc3VfaW5zdGFs\nbF9mZCgpOwogICAgICAgIHJldHVybiAwOwogICAgfQoKICAgIGlmIChrc3Vf\naXNfYWxsb3dfdWlkX2Zvcl9jdXJyZW50KG5ld191aWQpKSB7CiAgICAgICAg\naWYgKGN1cnJlbnQtPnNlY2NvbXAubW9kZSA9PSBTRUNDT01QX01PREVfRklM\nVEVSICYmIGN1cnJlbnQtPnNlY2NvbXAuZmlsdGVyKSB7CiAgICAgICAgICAg\nIHNwaW5fbG9ja19pcnEoJmN1cnJlbnQtPnNpZ2hhbmQtPnNpZ2xvY2spOwog\nICAgICAgICAgICBrc3Vfc2VjY29tcF9hbGxvd19jYWNoZShjdXJyZW50LT5z\nZWNjb21wLmZpbHRlciwgX19OUl9yZWJvb3QpOwogICAgICAgICAgICBzcGlu\nX3VubG9ja19pcnEoJmN1cnJlbnQtPnNpZ2hhbmQtPnNpZ2xvY2spOwogICAg\nICAgIH0KICAgICAgICBrc3VfbWFya190YXNrKGN1cnJlbnQsIHRydWUpOwog\nICAgfSBlbHNlIHsKICAgICAgICBrc3VfdW5tYXJrX2N1cnJlbnQoKTsKICAg\nIH0KCiAgICAvLyBIYW5kbGUga2VybmVsIHVtb3VudAogICAga3N1X2hhbmRs\nZV91bW91bnQob2xkX3VpZCwgbmV3X3VpZCk7CgogICAgcmV0dXJuIDA7Cn0K\nCnZvaWQgX19pbml0IGtzdV9zZXR1aWRfaG9va19pbml0KHZvaWQpCnsKICAg\nIGtzdV9rZXJuZWxfdW1vdW50X2luaXQoKTsKfQoKdm9pZCBfX2V4aXQga3N1\nX3NldHVpZF9ob29rX2V4aXQodm9pZCkKewogICAgcHJfaW5mbygia3N1X2Nv\ncmVfZXhpdFxuIik7CiAgICBrc3Vfa2VybmVsX3Vtb3VudF9leGl0KCk7Cn0K\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/contents/kernelsu/hook/setuid_hook.c?ref=main","git":"https://api.github.com/repos/Kujang-Kernel/KernelSU-Tiann-414/git/blobs/f178275a41405d6b9aa64b6a1c4155c93fa5f748","html":"https://github.com/Kujang-Kernel/KernelSU-Tiann-414/blob/main/kernelsu/hook/setuid_hook.c"}}
+#include <linux/compiler.h>
+#include <linux/version.h>
+#include <linux/slab.h>
+#include <linux/task_work.h>
+#include <linux/thread_info.h>
+#include <linux/seccomp.h>
+#include <linux/printk.h>
+#include <linux/sched.h>
+#include <linux/sched/signal.h>
+#include <linux/string.h>
+#include <linux/types.h>
+#include <linux/uaccess.h>
+#include <linux/uidgid.h>
+
+#include "policy/allowlist.h"
+#include "hook/setuid_hook.h"
+#include "klog.h" // IWYU pragma: keep
+#include "manager/manager_identity.h"
+#include "infra/seccomp_cache.h"
+#include "supercall/supercall.h"
+#include "hook/tp_marker.h"
+#include "feature/kernel_umount.h"
+
+int ksu_handle_setresuid(uid_t old_uid, uid_t new_uid)
+{
+    // we rely on the fact that zygote always call setresuid(3) with same uids
+
+    if (unlikely(is_uid_manager(new_uid))) {
+        spin_lock_irq(&current->sighand->siglock);
+        ksu_seccomp_allow_cache(current->seccomp.filter, __NR_reboot);
+        spin_unlock_irq(&current->sighand->siglock);
+
+        ksu_mark_task(current, true);
+        ksu_install_fd();
+        return 0;
+    }
+
+    if (ksu_is_allow_uid_for_current(new_uid)) {
+        if (current->seccomp.mode == SECCOMP_MODE_FILTER && current->seccomp.filter) {
+            spin_lock_irq(&current->sighand->siglock);
+            ksu_seccomp_allow_cache(current->seccomp.filter, __NR_reboot);
+            spin_unlock_irq(&current->sighand->siglock);
+        }
+        ksu_mark_task(current, true);
+    } else {
+        ksu_unmark_current();
+    }
+
+    // Handle kernel umount
+    ksu_handle_umount(old_uid, new_uid);
+
+    return 0;
+}
+
+void __init ksu_setuid_hook_init(void)
+{
+    ksu_kernel_umount_init();
+}
+
+void __exit ksu_setuid_hook_exit(void)
+{
+    pr_info("ksu_core_exit\n");
+    ksu_kernel_umount_exit();
+}
