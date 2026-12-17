@@ -78,3 +78,13 @@
 - static initialization on fn ptr w/ _Generic fails compilation on custom clang 17~20 (e.g. neutron 17), workaround is to declare as nullptr and then init before use. codegen is same.
 
 
+
+
+## Selective port audit — 18 Des 2026 (OpenCode)
+
+- Upstream tiann main: `6f02d301` (15 Des), tag terbaru `v3.3.2` / versionCode `32767`, UAPI masih **7**.
+- Commit kernel terbaru (`6f02d301` — pisahkan KSU mark dari `TIF_SYSCALL_TRACEPOINT`) **tidak diterapkan**: menyentuh `hook/tp_marker.c/.h`, `hook/syscall_hook_manager.c`, `hook/syscall_event_bridge.c`, yang **tidak ada** di snapshot 4.14 106-file kita (driver memakai syscall-table / branch-link hook).
+- Audit per-file: 64 file bernama sama antara upstream `kernel/` dan `drivers/kernelsu/`, hanya 4 yang identik; selisih selebihnya adalah SUSFS glue + struktur lama. Full swap sudah terbukti gagal di SELinux 4.14 (`struct selinux_state.policy`) pada 14 Des.
+- Fix penting v3.3.2 (UID policy/UAPI 7, init.rc bind-mount, SELinux hide parsing, file ref balance, symbol lookup) **sudah ada** di snapshot produksi sesuai audit 9–14 Des.
+- **Kesimpulan: tidak ada patch selective yang aman & belum hadir untuk 4.14 saat ini.** Driver produksi sengaja tidak diubah.
+- Branch ini dipakai hanya untuk baseline build verifikasi `v2.4.1-33602` bertanggal 18 Des. Produksi tetap `no_kprofil` / `kujang_susfs_full` / `Kujang-X-Personal` / `kujang_miui`.
