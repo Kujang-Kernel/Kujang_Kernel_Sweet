@@ -1,8 +1,11 @@
 #include <linux/types.h>
 #include <linux/version.h>
 #include <linux/cred.h>
+#include <linux/fs.h>
 #ifndef __KSU_H_SELINUX
 #define __KSU_H_SELINUX
+
+struct inode_security_struct;
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)) || defined(KSU_COMPAT_HAS_SELINUX_STATE)
 #define KSU_COMPAT_USE_SELINUX_STATE
@@ -57,5 +60,12 @@ void setup_ksu_cred();
 void escape_to_root_for_adb_root();
 
 extern u32 ksu_file_sid;
+
+/* GKI 6.x helpers are not present on 4.14; i_security is the direct equivalent. */
+static inline int ksu_selinux_inode_init(void) { return 0; }
+static inline struct inode_security_struct *ksu_selinux_inode(struct inode *inode)
+{
+	return inode ? (struct inode_security_struct *)inode->i_security : NULL;
+}
 
 #endif
