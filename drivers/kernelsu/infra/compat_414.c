@@ -14,7 +14,12 @@
 #include <linux/uaccess.h>
 
 #include "arch.h"
-#include "klog.h" // IWYU pragma: keep
+#include "klog.h" // IWU pragma: keep
+
+/* Not declared in this kernel's <linux/syscalls.h>. */
+extern int ksys_close(unsigned int fd);
+extern long ksys_unshare(unsigned long unshare_flags);
+extern int ksys_setns(int fd, int nstype);
 
 #if LINUX_VERSION_CODE < KERNEL_VERSION(5, 9, 0)
 __weak int path_mount(const char *dev_name, struct path *path,
