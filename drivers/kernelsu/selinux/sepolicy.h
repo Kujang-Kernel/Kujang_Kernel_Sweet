@@ -5,6 +5,7 @@
 
 #include "ss/policydb.h"
 
+#include <linux/version.h>
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)
 struct selinux_policy *ksu_dup_sepolicy(struct selinux_policy *old_pol);
 
