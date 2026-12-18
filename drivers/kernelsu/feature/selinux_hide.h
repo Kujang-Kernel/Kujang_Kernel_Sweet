@@ -21,7 +21,7 @@
 void ksu_selinux_hide_init();
 void ksu_selinux_hide_exit();
 
-static int sepol_expected_argc(u32 cmd);
+int sepol_expected_argc(u32 cmd);
 
 // flex array
 struct ksu_hide_buf {
