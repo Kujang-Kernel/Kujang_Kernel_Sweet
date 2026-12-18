@@ -25,6 +25,25 @@
 #define __cleanup(x) __attribute__((cleanup(x)))
 #endif
 
+#ifndef constexpr
+#define constexpr const
+#endif
+
+#ifndef memcmp_inline
+#define memcmp_inline(cs, ct, count) __builtin_memcmp((cs), (ct), (count))
+#endif
+
+#ifdef TIF_SECCOMP
+#define ksu_is_seccomp_enabled() test_thread_flag(TIF_SECCOMP)
+#else
+#define ksu_is_seccomp_enabled() (!!current->seccomp.mode)
+#endif
+
+/* Stubs for downstream helpers whose full implementation is not ported yet. */
+static inline int patch_ro_slot(uintptr_t slot, uintptr_t new_ptr) { return -ENOSYS; }
+static inline void ksu_init_slow_avc_audit_hook(void) { }
+static bool ksu_vfs_read_hook;
+
 #ifndef assume
 #define assume(x) do { if (!(x)) __builtin_unreachable(); } while (0)
 #endif
