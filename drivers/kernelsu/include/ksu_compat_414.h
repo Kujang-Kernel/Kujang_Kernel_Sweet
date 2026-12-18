@@ -21,6 +21,10 @@
 #define nullptr ((void *)0)
 #endif
 
+#ifndef __cleanup
+#define __cleanup(x) __attribute__((cleanup(x)))
+#endif
+
 #ifndef assume
 #define assume(x) do { if (!(x)) __builtin_unreachable(); } while (0)
 #endif
