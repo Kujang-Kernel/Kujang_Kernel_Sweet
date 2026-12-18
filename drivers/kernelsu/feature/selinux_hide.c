@@ -1,4 +1,5 @@
 #include "selinux_hide.h"
+#include "ksu_compat_414.h"
 #include "infra/symbol_resolver.h"
 #include "linux/jump_label.h"
 #include "linux/rcupdate.h"

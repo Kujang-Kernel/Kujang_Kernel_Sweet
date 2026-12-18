@@ -55,8 +55,7 @@ kernelsu-objs += supercall/supercall.o
 
 kernelsu-objs += feature/adb_root.o
 
-# staged 4.14 port: selinux_hide glue pending, object disabled
-# kernelsu-objs += feature/selinux_hide.o
+kernelsu-objs += feature/selinux_hide.o
 kernelsu-objs += feature/shell_su_adb_only.o
 
 ifdef KBUILD_EXTMOD

@@ -5,6 +5,7 @@
 
 #include "policy/allowlist.h"
 #include "policy/feature.h"
+#include "feature/selinux_hide.h"
 #include "klog.h" // IWYU pragma: keep
 #include "runtime/ksud_boot.h"
 #include "runtime/ksud.h"
@@ -30,7 +31,7 @@ void on_post_fs_data(void)
     ksu_observer_init();
     // Sanity check for safe mode only needs early-boot input samples.
     ksu_stop_input_hook_runtime();
-    /* staged 4.14 port: selinux_hide disabled pending glue port */
+    ksu_selinux_hide_handle_post_fs_data();
     // retry forced features which failed at second stage
     ksu_feature_apply_forced();
 }
@@ -69,5 +70,5 @@ void on_boot_completed(void)
     ksu_boot_completed = true;
     pr_info("on_boot_completed!\n");
     track_throne(true);
-    /* staged 4.14 port: selinux_hide disabled pending glue port */
+    ksu_selinux_hide_drop_backup_if_unused();
 }

@@ -14,14 +14,12 @@
 #include "linux/lsm_audit.h" // IWYU pragma: keep
 #include "xfrm.h"
 #include <linux/stop_machine.h>
+#include "feature/selinux_hide.h"
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)
 #define SELINUX_POLICY_INSTEAD_SELINUX_SS
 #endif
 
 #define ALL NULL
-
-/* staged 4.14 port: selinux_hide glue disabled, keep callers compiling */
-static inline void ksu_add_shit_to_list(u32 cmd, const char *args[]) { }
 
 #if ((!defined(KSU_COMPAT_USE_SELINUX_STATE)) || LINUX_VERSION_CODE >= KERNEL_VERSION(6, 4, 0))
 extern int avc_ss_reset(u32 seqno);
