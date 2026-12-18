@@ -195,7 +195,7 @@ static __nocfi ssize_t ksu_selinux_transaction_write(struct file *file, const ch
 		pr_info("selinux_hide: selinux_transaction_write: destroy: %s \n", kbuf);
 		replace_after_second_colon(kbuf, len); // revisit me!
 		buf = (const char __user *)current->mm->start_stack;
-		!!copy_to_user(buf, kbuf, size);
+		!!copy_to_user((void __user *)buf, kbuf, size);
 	}
 
 	ssize_t ret = selinux_transaction_write_fn(file, buf, size, pos);
