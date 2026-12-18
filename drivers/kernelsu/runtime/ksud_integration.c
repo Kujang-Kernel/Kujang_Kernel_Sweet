@@ -1,4 +1,3 @@
-#include "feature/selinux_hide.h"
 #include <linux/rcupdate.h>
 #include <linux/slab.h>
 #include <linux/mm.h>
@@ -163,7 +162,7 @@ void ksu_handle_execveat_ksud(const char *path, struct user_arg_ptr *argv)
         if (!init_second_stage_executed && check_argv(*argv, 1, "second_stage", buf, sizeof(buf))) {
             pr_info("/system/bin/init second_stage executed\n");
             ksu_preinit_release();
-            ksu_selinux_hide_handle_second_stage();
+            /* staged 4.14 port: selinux_hide disabled pending glue port */
             apply_kernelsu_rules();
             cache_sid();
             setup_ksu_cred();
