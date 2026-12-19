@@ -13,19 +13,19 @@ MDIR := $(realpath $(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
 $(info -- KDIR: $(KDIR))
 $(info -- MDIR: $(MDIR))
 
-# compliant to last upstream kernel change as of 4fa3fc726
+# compliant to upstream Tiann v3.3.2 / aa2bf79f1 (selective 4.14 port; 6f02d3014 tracepoint rework intentionally skipped)
 # Base version = KernelSU official. Downstream versions are derived from it
 # with an offset, so bumping KSU_VERSION moves every manager together.
 # Change an individual *_OFFSET only if one fork needs a different bump.
-KSU_VERSION := 32747
-KSU_VERSION_TAG := v3.3.1
+KSU_VERSION := 32767
+KSU_VERSION_TAG := v3.3.2
 KSU_VERSION_FULL := $(KSU_VERSION_TAG)-$(KSU_VERSION)
 
-KSU_KSUN_OFFSET := 670
-KSU_BKSU_OFFSET := 2575
-KSU_KAZESU_OFFSET := 2410
-KSU_FINASU_OFFSET := 856
-KSU_SUKISU_OFFSET := 2350
+KSU_KSUN_OFFSET := 650
+KSU_BKSU_OFFSET := 2555
+KSU_KAZESU_OFFSET := 2390
+KSU_FINASU_OFFSET := 836
+KSU_SUKISU_OFFSET := 2330
 
 # KernelSU-Next
 KSU_KSUN_VERSION := $(shell echo $$(($(KSU_VERSION) + $(KSU_KSUN_OFFSET))))
