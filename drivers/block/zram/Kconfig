@@ -55,6 +55,28 @@ config ZRAM_MEMORY_TRACKING
 
 	  See Documentation/blockdev/zram.txt for more information.
 
+config ZRAM_SIZE_OVERRIDE
+	bool "Modify zram size from cmdline"
+	depends on ZRAM
+	default n
+	help
+	  Allow hard-overriding the zram disksize via the kernel
+	  command line parameter "zram.override=<GB>".
+
+	  When enabled:
+	    - The zram disksize is fixed to <GB> gigabytes, or 2 GB
+	      if the parameter is absent.
+	    - Any write to /sys/block/zramX/disksize from userspace
+	      is silently ignored (the size stays locked).
+	    - Valid range is 1..64 GB; out-of-range values fall back
+	      to the default and log an error.
+
+	  This is useful for enforcing a fixed zram size across
+	  kernel updates (e.g. via AnyKernel3 patch), bypassing
+	  init scripts that try to set disksize from userspace.
+
+	  If unsure, say N.
+
 config ZRAM_DEFAULT_COMP_ALGORITHM
 	string "Default ZRAM algorithm"
 	default "lz4"
