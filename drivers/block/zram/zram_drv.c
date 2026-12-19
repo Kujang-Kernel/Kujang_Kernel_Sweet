@@ -33,6 +33,9 @@
 #include <linux/sysfs.h>
 #include <linux/debugfs.h>
 #include <linux/cpuhotplug.h>
+#ifdef CONFIG_ZRAM_SIZE_OVERRIDE
+#include <linux/init.h>
+#endif
 
 #include "zram_drv.h"
 
@@ -1863,6 +1866,35 @@ static void zram_reset_device(struct zram *zram)
 	reset_bdev(zram);
 }
 
+#ifdef CONFIG_ZRAM_SIZE_OVERRIDE
+/* Set default size to 2 GB when no cmdline input. */
+unsigned int zram_override = 2;
+
+/* Read cmdline input for override. */
+static int __init read_zram_override(char *s)
+{
+	unsigned long val;
+
+	if (!s)
+		return 0;
+
+	if (kstrtoul(s, 0, &val)) {
+		pr_err("zram.override: invalid value: '%s'\n", s);
+		return 0;
+	}
+
+	if (val == 0 || val > 64) {
+		pr_err("zram.override: value outside the range: %lu\n", val);
+		return 0;
+	}
+
+	zram_override = val;
+	pr_info("zram.override = %u GB\n", zram_override);
+	return 0;
+}
+early_param("zram.override", read_zram_override);
+#endif
+
 static ssize_t disksize_store(struct device *dev,
 		struct device_attribute *attr, const char *buf, size_t len)
 {
@@ -1871,9 +1903,16 @@ static ssize_t disksize_store(struct device *dev,
 	struct zram *zram = dev_to_zram(dev);
 	int err;
 
+#ifdef CONFIG_ZRAM_SIZE_OVERRIDE
+	disksize = (u64)SZ_1G * zram_override;
+#else
 	disksize = memparse(buf, NULL);
+#endif
 	if (!disksize)
 		return -EINVAL;
+#ifdef CONFIG_ZRAM_SIZE_OVERRIDE
+	pr_info("ZRAM size overridden to %llu\n", disksize);
+#endif
 
 	down_write(&zram->init_lock);
 	if (init_done(zram)) {
