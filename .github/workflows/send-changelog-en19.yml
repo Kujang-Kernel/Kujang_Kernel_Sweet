@@ -10,7 +10,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Send banner + English changelog (19 Dec)
+      - name: Send banner + full English changelog (19 Dec)
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -19,6 +19,6 @@ jobs:
           RESP="$(curl -fsS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" \
             -F "chat_id=${CHAT}" \
             -F "photo=@telegram/banner-22122026.jpg" \
-            -F "caption=$(cat telegram/caption-en19.txt)")"
+            --form-string "caption=$(cat telegram/caption-en19.txt)")"
           echo "$RESP"
           echo "$RESP" | grep -q '"ok":true'
