@@ -1,0 +1,17 @@
+#Kujang #Kernel #SM6150 #Sweet
+Kujang X Kernel | Android 13-17
+Updated: 19/12/26
+
+Kernel:
+• KernelSU base updated to v3.3.2 (32767), pulled directly from Tiann upstream.
+• FinaSU reporting kept at v2.4.1-33603; all downstream manager versions unchanged.
+• UAPI 7, UID policy snapshots and fresh SUSFS symbol hiding retained.
+• 4.14 hook shims, governor, charging and DTBO work untouched.
+• Builds: KSU-AOSP and Non-KSU.
+
+Special thanks to @MasMasBertelur, @slipzsix and @AmbadeuZ 😊
+
+By @Zain_servicer
+Follow @Tobrut_Exotic
+
+wait for the next update to stay up to date
