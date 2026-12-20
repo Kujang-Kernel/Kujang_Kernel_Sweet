@@ -1,0 +1,24 @@
+name: Edit Kujang X Changelog EN (add download link)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  edit:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Edit caption message 1053
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -e
+          RESP="$(curl -fsS -X POST "https://api.telegram.org/bot${TOKEN}/editMessageCaption" \
+            --form-string "chat_id=${CHAT}" \
+            --form-string "message_id=1053" \
+            --form-string "caption=$(cat telegram/caption-en19-link.txt)")"
+          echo "$RESP"
+          echo "$RESP" | grep -q '"ok":true'
