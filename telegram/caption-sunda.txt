@@ -1,0 +1,21 @@
+#Kujang #Kernel #SM6150 #Sweet
+Kujang X Kernel | Android 13-17
+Update: 22/12/26
+
+Kernel:
+• KernelSU naik ka v3.3.2 (32767) ti Tiann.
+• Dynamic manager FinaSU diport sacara selektif; UAPI 7 tetep.
+• Hook 4.14 jeung SUSFS dipertahankeun, teu bootloop.
+
+FinaSU:
+• Versi kernel: v2.5.0-33747.
+• Manager jeung ksud: v2.1.0 (uapi 7).
+• NoMount internal: API 24.
+
+Jaringan:
+• Isolasi jaringan teu diaktipkeun.
+
+Branch: Kujang-X-Personal, kujang_susfs_full, kujang_miui, no_kprofil.
+
+Hatur nuhun @MasMasBertelur @slipzsix @AmbadeuZ 😊
+By @Zain_servicer
