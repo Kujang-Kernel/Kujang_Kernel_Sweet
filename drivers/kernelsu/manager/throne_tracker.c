@@ -46,6 +46,13 @@ static void crown_manager(const char *apk, struct list_head *uid_data)
 		if (test_extra_pkgs(np->package) || strncmp(np->package, KSU_PACKAGE_NAME, KSU_MAX_PACKAGE_NAME) == 0) {
 			pr_info("Crowning manager: uid=%d\n", np->uid);
 			ksu_set_manager_appid(np->uid);
+#ifdef CONFIG_KSU_DYNAMIC_MANAGER
+			{
+				struct apk_sign_match match;
+				if (match_apk_signature((char *)apk, &match))
+					ksu_dynamic_manager_note_scanned(np->uid, np->package, &match);
+			}
+#endif
 			break;
 		}
 	}

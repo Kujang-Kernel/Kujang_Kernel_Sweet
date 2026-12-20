@@ -222,6 +222,51 @@ static const __u8 KSU_UMOUNT_WIPE = 0; /* ignore everything and wipe list */
 static const __u8 KSU_UMOUNT_ADD = 1; /* add entry (path + flags) */
 static const __u8 KSU_UMOUNT_DEL = 2; /* delete entry, strcmp */
 
+
+#define KSU_DYNAMIC_MANAGER_MAX_SIGNS 64
+#define KSU_DYNAMIC_MANAGER_MAX_APPS 64
+
+struct ksu_dynamic_manager_sign {
+    __u32 size;
+    __u32 version_code;
+    char hash[65];
+};
+struct ksu_dynamic_manager_cmd {
+    __u32 count;
+    __aligned_u64 signs;
+};
+#define KSU_DYNAMIC_MANAGER_FLAG_PRESET (1U << 0)
+#define KSU_DYNAMIC_MANAGER_FLAG_TRUSTED (1U << 1)
+#define KSU_DYNAMIC_MANAGER_FLAG_GRANTED (1U << 2)
+struct ksu_dynamic_manager_compat {
+    __u32 apk_version;
+    __u32 version;
+    __u32 uapi_version;
+    char version_full[64];
+};
+struct ksu_dynamic_manager_compat_cmd {
+    __u32 appid;
+    __u32 write;
+    __aligned_u64 revision;
+    char package[KSU_MAX_PACKAGE_NAME];
+    char hash[65];
+    struct ksu_dynamic_manager_compat compat;
+};
+struct ksu_dynamic_manager_app {
+    __u32 appid;
+    __u32 flags;
+};
+struct ksu_get_dynamic_managers_cmd {
+    __u32 count;
+    __u32 total_count;
+    __aligned_u64 apps;
+};
+struct ksu_dynamic_manager_grants_cmd {
+    __u32 count;
+    __u32 reserved;
+    __aligned_u64 appids;
+};
+
 /* IOCTL command definitions */
 static const __u32 KSU_IOCTL_GRANT_ROOT = _IOC(_IOC_NONE, 'K', 1, 0);
 static const __u32 KSU_IOCTL_GET_INFO = _IOR('K', 2, struct ksu_get_info_cmd);
@@ -251,6 +296,7 @@ static const __u32 KSU_IOCTL_SET_INIT_PGRP = _IO('K', 19);
 static const __u32 KSU_IOCTL_GET_SULOG_FD = _IOW('K', 20, struct ksu_get_sulog_fd_cmd);
 static const __u32 KSU_IOCTL_DISABLE_ESCAPE_TO_ROOT = _IO('K', 21);
 static const __u32 KSU_IOCTL_LOOKUP_SYMBOLS = _IOW('K', 22, struct ksu_lookup_symbols_cmd);
+static const __u32 KSU_IOCTL_DYNAMIC_MANAGER_COMPAT = _IOWR('K', 37, struct ksu_dynamic_manager_compat_cmd);
 static const __u32 KSU_IOCTL_CHECK_FASTBOOTD = _IOC(_IOC_READ, 'K', 23, 0);
 static const __u32 KSU_IOCTL_GET_UID_POLICY_SNAPSHOT = _IOWR('K', 24, struct ksu_get_uid_policy_snapshot_cmd);
 static const __u32 KSU_IOCTL_GET_UID_POLICY_EVENT_FD = _IOW('K', 25, struct ksu_get_uid_policy_event_fd_cmd);

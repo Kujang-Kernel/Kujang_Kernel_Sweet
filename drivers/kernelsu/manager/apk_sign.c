@@ -482,6 +482,44 @@ const char *ksu_get_manager_version_full(void)
 	}
 }
 
+
+#ifdef CONFIG_KSU_DYNAMIC_MANAGER
+static const struct {
+	u32 size;
+	const char *hash;
+	const char *name;
+} dm_known_signs[] = {
+	{ 0x363, "4359c171f32543394cbc23ef908c4bb94cad7c8087002ba164c8230948c21549", "KernelSU" },
+	{ 0x3e6, "79e590113c4c4c0c222978e413a5faa801666957b1212a328e46c00c69821bf7", "KernelSU-Next" },
+	{ 0x377, "d3469712b6214462764a1d8d3e5cbe1d6819a0b629791b9f4101867821f1df64", "BakaSU" },
+	{ 0x2cc, "2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458", "FinaSU" },
+	{ 0x51c, "d91ed440459ff575f9bbdb0b294f8d679b1591a37538aafcf1d0073da5dbe968", "KAZESU" },
+	{ 0x35c, "947ae944f3de4ed4c21a7e4f7953ecf351bfa2b36239da37a34111ad29993eef", "SukiSU" },
+	{ EXPECTED_SIZE, EXPECTED_HASH, "KernelSU" },
+};
+
+bool match_apk_signature(char *path, struct apk_sign_match *match)
+{
+	unsigned int i;
+
+	if (!match)
+		return false;
+	for (i = 0; i < sizeof(dm_known_signs) / sizeof(dm_known_signs[0]); i++) {
+		if (!check_v2_signature(path, dm_known_signs[i].size, dm_known_signs[i].hash))
+			continue;
+		memset(match, 0, sizeof(*match));
+		match->index = (int)i;
+		match->trusted = true;
+		match->preset = true;
+		match->size = dm_known_signs[i].size;
+		strscpy(match->hash, dm_known_signs[i].hash, sizeof(match->hash));
+		match->name = dm_known_signs[i].name;
+		return true;
+	}
+	return false;
+}
+#endif
+
 bool is_manager_apk(char *path)
 {
 	enum ksu_manager_type type = ksu_detect_manager_apk(path);

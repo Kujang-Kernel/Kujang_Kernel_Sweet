@@ -51,6 +51,7 @@
 #include "policy/feature.h"
 #include "manager/apk_sign.h"
 #include "manager/manager_identity.h"
+#include "manager/dynamic_manager.h"
 #include "manager/throne_tracker.h"
 #include "supercall/internal.h"
 #include "supercall/supercall.h"
@@ -113,6 +114,7 @@
 #include "policy/feature.c"
 #include "manager/apk_sign.c"
 #include "manager/pkg_observer.c"
+#include "manager/dynamic_manager.c"
 #include "manager/throne_tracker.c"
 
 #include "supercall/perm.c"
@@ -280,6 +282,10 @@ static int __init kernelsu_init(void)
 
 	ksu_allowlist_init();
 	ksu_throne_tracker_init();
+#ifdef CONFIG_KSU_DYNAMIC_MANAGER
+	ksu_dynamic_manager_init();
+	ksu_dynamic_manager_load();
+#endif
 
 #ifdef CONFIG_KSU_SUSFS
     susfs_init();

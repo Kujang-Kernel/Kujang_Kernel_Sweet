@@ -4,6 +4,16 @@
 #include <linux/types.h>
 #include <linux/compiler.h>
 
+struct apk_sign_match {
+	int index;
+	bool trusted;
+	bool preset;
+	bool dynamic;
+	u32 size;
+	char hash[65];
+	const char *name;
+};
+
 enum ksu_manager_type {
 	KSU_MANAGER_UNKNOWN = 0,
 	KSU_MANAGER_KSUN,
@@ -15,6 +25,7 @@ enum ksu_manager_type {
 };
 
 bool is_manager_apk(char *path);
+bool match_apk_signature(char *path, struct apk_sign_match *match);
 enum ksu_manager_type ksu_detect_manager_apk(char *path);
 void ksu_set_manager_type(enum ksu_manager_type type);
 enum ksu_manager_type ksu_get_manager_type(void);

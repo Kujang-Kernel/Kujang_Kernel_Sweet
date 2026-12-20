@@ -942,6 +942,22 @@ static int do_get_uid_policy_snapshot(void __user *arg) { return ksu_uid_policy_
 static int do_get_uid_policy_event_fd(void __user *arg) { return ksu_uid_policy_get_event_fd(arg); }
 
 // IOCTL handlers mapping table
+
+#ifdef CONFIG_KSU_DYNAMIC_MANAGER
+static int do_dynamic_manager_compat(void __user *arg)
+{
+	struct ksu_dynamic_manager_compat_cmd cmd;
+	int ret;
+
+	if (copy_from_user(&cmd, arg, sizeof(cmd)))
+		return -EFAULT;
+	ret = ksu_dynamic_manager_compat(&cmd);
+	if (ret)
+		return ret;
+	return copy_to_user(arg, &cmd, sizeof(cmd)) ? -EFAULT : 0;
+}
+#endif
+
 static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
 	{ .cmd = KSU_IOCTL_GRANT_ROOT, .name = "GRANT_ROOT", .handler = do_grant_root, .perm_check = allowed_for_su  },
 	{ .cmd = KSU_IOCTL_GET_INFO, .name = "GET_INFO", .handler = do_get_info, .perm_check = always_allow },
@@ -968,6 +984,9 @@ static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
 	{ .cmd = KSU_IOCTL_GET_SULOG_FD, .name = "GET_SULOG_FD", .handler = do_get_sulog_fd, .perm_check = only_root },
 	{ .cmd = KSU_IOCTL_DISABLE_ESCAPE_TO_ROOT, .name = "DISABLE_ESCAPE_TO_ROOT", .handler = do_disable_escape_to_root, .perm_check = only_root, .allow_su_session = true },
 	{ .cmd = KSU_IOCTL_LOOKUP_SYMBOLS, .name = "LOOKUP_SYMBOLS", .handler = do_lookup_symbols, .perm_check = only_root },
+#ifdef CONFIG_KSU_DYNAMIC_MANAGER
+	{ .cmd = KSU_IOCTL_DYNAMIC_MANAGER_COMPAT, .name = "DYNAMIC_MANAGER_COMPAT", .handler = do_dynamic_manager_compat, .perm_check = manager_or_root },
+#endif
 	{ .cmd = KSU_IOCTL_GET_HOOK_MODE, .name = "GET_HOOK_MODE", .handler = do_get_hook_mode, .perm_check = manager_or_root },
 	{ .cmd = KSU_IOCTL_GET_VERSION_TAG, .name = "GET_VERSION_TAG", .handler = do_get_version_tag, .perm_check = manager_or_root },
 	{ .cmd = KSU_IOCTL_HOOK_TYPE, .name = "HOOK_TYPE", .handler = do_get_hook_type, .perm_check = manager_or_root },

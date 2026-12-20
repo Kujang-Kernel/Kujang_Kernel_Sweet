@@ -38,6 +38,14 @@ config KSU_TAMPER_SYSCALL_TABLE
 	  complies with Clang CFI.
 	  Verified on 3.0 ~ 7.1.
 
+config KSU_DYNAMIC_MANAGER
+	bool "Enable FinaSU dynamic manager support"
+	depends on KSU && !KSU_DISABLE_MANAGER
+	default y
+	help
+	  Track manager candidates by APK signature and expose per-app
+	  version compatibility overrides to the manager.
+
 config KSU_DISABLE_32BIT_HOOKS
 	bool "disable 32-bit symbol hooking"
 	depends on KSU
