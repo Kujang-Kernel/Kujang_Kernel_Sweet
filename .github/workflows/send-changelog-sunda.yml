@@ -1,0 +1,24 @@
+name: Send Kujang X Changelog (Sunda)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Send banner + Kujang X changelog (Sunda)
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -e
+          RESP="$(curl -fsS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" \
+            -F "chat_id=${CHAT}" \
+            -F "photo=@telegram/banner-22122026.jpg" \
+            -F "caption=$(cat telegram/caption-sunda.txt)")"
+          echo "$RESP"
+          echo "$RESP" | grep -q '"ok":true'
