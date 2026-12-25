@@ -8,8 +8,8 @@ on:
         required: true
         type: string
       message:
-        description: Changelog lengkap (plain text)
-        required: true
+        description: Optional second plain-text message
+        required: false
         type: string
 
 jobs:
@@ -34,10 +34,12 @@ jobs:
             --form-string "caption=${CAPTION}")"
           echo "PHOTO: $R1"
           echo "$R1" | grep -q '"ok":true' || exit 1
-          printf '%s' "$MESSAGE" > /tmp/message.txt
-          R2="$(curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${CHAT}" \
-            --data-urlencode "text@/tmp/message.txt" \
-            --data-urlencode "disable_web_page_preview=true")"
-          echo "TEXT: $R2"
-          echo "$R2" | grep -q '"ok":true' || exit 1
+          if [ -n "$MESSAGE" ]; then
+            printf '%s' "$MESSAGE" > /tmp/message.txt
+            R2="$(curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${CHAT}" \
+              --data-urlencode "text@/tmp/message.txt" \
+              --data-urlencode "disable_web_page_preview=true")"
+            echo "TEXT: $R2"
+            echo "$R2" | grep -q '"ok":true' || exit 1
+          fi
