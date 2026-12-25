@@ -1,0 +1,31 @@
+name: Send File (Ngacapruk)
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: Repo-relative path of file to send
+        required: true
+        type: string
+
+jobs:
+  send:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Kirim dokumen ke Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FILE: ${{ inputs.file }}
+        run: |
+          set -e
+          test -f "$FILE"
+          RESP="$(curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendDocument" \
+            -F "chat_id=${CHAT}" \
+            -F "document=@${FILE}" \
+            -F "disable_content_type_detection=true")"
+          echo "$RESP" | grep -q '"ok":true' || { echo "$RESP"; exit 1; }
+          echo "$RESP"
