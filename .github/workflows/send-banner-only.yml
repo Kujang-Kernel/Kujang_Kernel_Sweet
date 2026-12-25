@@ -1,0 +1,31 @@
+name: Send Banner Only (Ngacapruk)
+
+on:
+  workflow_dispatch:
+    inputs:
+      caption:
+        description: Full caption in Markdown (banner photo)
+        required: true
+        type: string
+
+jobs:
+  send:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Send banner + caption
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CAPTION: ${{ inputs.caption }}
+        run: |
+          set -e
+          RESP="$(curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendPhoto" \
+            -F "chat_id=${CHAT}" \
+            -F "photo=@telegram/banner.jpg" \
+            -F "parse_mode=Markdown" \
+            --form-string "caption=${CAPTION}")"
+          echo "$RESP"
+          echo "$RESP" | grep -q '"ok":true' || exit 1
